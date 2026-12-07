@@ -5495,3 +5495,69 @@ Sources:
 - The existing PoC1 workspace still pins v1.21.3 according to the prior project log. No local files or installations were inspected or changed in this upstream review.
 
 **Overall assessment:** no new official MediaMTX release was found. The most important new evidence is the strengthened recorder-drift/data-loss report and the separate H.264 packet-loss/DTS recovery gap. There are promising upstream PRs, but the recorder and lost-frame recovery proposals remain unmerged. The interlaced MBAFF fix is merged only into mediacommon main and is not in the current released dependency. No implementation or architecture choice is made here.
+
+## 2026-12-07 — Weekly MediaMTX upstream review
+
+Review scope: official releases through 2026-12-07, tagged v1.22.1 source, v1.21.4 comparison, release notes, current relevant issues, and GitHub security advisories. This entry is additive; prior findings remain in force.
+
+### Release status and versioned source
+
+- Latest official release is **MediaMTX v1.22.1**, published 2026-12-03 at signed commit [1ac538a](https://github.com/bluenviron/mediamtx/commit/1ac538a). v1.22.0 was released 2026-12-02 at [b6e9d90](https://github.com/bluenviron/mediamtx/commit/b6e9d90). This supersedes the previously logged v1.21.4 release status; the isolated PoC1 workspace's previously logged v1.21.3 pin has not been changed.
+- Compared v1.21.4 to v1.22.1 through GitHub: 76 commits ahead. Tagged v1.22.1 go.mod pins gohlslib v2.4.9, gortmplib v1.0.7, gortsplib v5.7.1, mediacommon v2.10.1 and Pion WebRTC v4.2.29 (v1.21.4 had gohlslib v2.4.8, gortmplib v1.0.6, gortsplib v5.7.0, mediacommon v2.10.0 and Pion WebRTC v4.2.26).
+- v1.22.1's only listed patch-release fix is WebRTC audio receive handling: an audio RTP reorder buffer now handles out-of-order/lost packets without panic ([#6607](https://github.com/bluenviron/mediamtx/issues/6607), [#6329](https://github.com/bluenviron/mediamtx/pull/6329)). This is an audio receive-path crash fix, not evidence of video reader queue isolation or independent backpressure.
+- v1.22.0 adds Control API reader listing/get endpoints, readerCount, forwardDestCount, and per-path recording status ([#6500](https://github.com/bluenviron/mediamtx/pull/6500), [#6557](https://github.com/bluenviron/mediamtx/pull/6557)). These improve observability but do not measure whether one reader stalls another.
+- v1.22.0 also bounds/cancels playback and Control API recording reads and limits playback listing to 16 segments at a time ([#6564](https://github.com/bluenviron/mediamtx/pull/6564), [#6446](https://github.com/bluenviron/mediamtx/pull/6446), [#6447](https://github.com/bluenviron/mediamtx/pull/6447)); this is resource protection for slow storage/client disconnects, not a recorder write-integrity fix.
+- v1.22.0 contains the merged H.264 MBAFF interlaced-B-frame DTS fix from mediacommon #413, now present via mediacommon v2.10.1. It fixes MBAFF frame-picture POC/DTS handling; PAFF field pictures with B-frames remain outside that fix. This advances the prior entry's status from merged-but-not-released to **released in v1.22.0**.
+- v1.22.0 includes fMP4 write-path memory-copy reduction (mediacommon #417). This is a performance/allocation improvement, not proof of better restart/first-segment integrity.
+- v1.22.0's release notes include an H.265 RTP decoder fix for cameras omitting marker bits (gortsplib #1227). No evidence that this resolves the previously logged multiple-PPS (#6269) or placeholder SPS/PPS first fMP4 segment (#6465) reports.
+- v1.22.0 adds an SRT plaintext packet dump when dumpPackets is enabled ([#6526](https://github.com/bluenviron/mediamtx/pull/6526)). Treat generated dumps as sensitive even if the SRT stream itself is encrypted.
+
+### HIGH — WebRTC shared UDP socket remains a reader-isolation concern
+
+- The shared-socket concern now has a follow-up report, [MediaMTX #6571](https://github.com/bluenviron/mediamtx/issues/6571), opened 2026-11-27 and still in Backlog at review time. It reports that a weak-Wi-Fi reader can fill the single UDP socket send buffer used by all WebRTC sessions, stalling an Ethernet reader too. In the reporter's Raspberry Pi 5/Linux test, shared socket/default buffer averaged 22.7 fps with 157 freezes; shared socket/4 MB buffer stalled almost completely for about 38 seconds; one UDP socket per session delivered 25 fps with zero freezes. These are reporter measurements on Linux/ARM64, not independently reproduced on JudoReplayKit's Windows PC.
+- The v1.22.1 tagged WebRTC server source still creates one UDP listener and ice.NewUDPMuxDefault when webrtcLocalUDPAddress is configured, and the same mux is supplied to PeerConnections. The proposed per-session socket behavior is not a released option. The released udpWriteBufferSize remains a shared socket buffer control, not reader isolation.
+- Severity: high relevance to the requirement that replay cannot impair live display. Do not infer the Linux report's exact impact on Windows; the architecture-level shared-mux behavior is directly visible in tagged source.
+
+### HIGH — H.264 loss recovery / recording continuity remains unresolved
+
+- [MediaMTX #6332](https://github.com/bluenviron/mediamtx/issues/6332) remains open. Its FFmpeg-only reproducer drops 12 consecutive H.264 frames in a B-frame stream; RTMP/SRT readers close with “too many reordered frames” while the publisher remains connected. The issue also contains reports of real SRT loss and copied H.264 segments that fail strict decode due to missing reference pictures.
+- Candidate fixes previously logged (#394 frame_num-based loss detection and MediaMTX #5714 reset/recovery at next IDR) have not become a released general recovery guarantee in v1.22.1. The issue's own evidence explains that frame_num detection has limits and a DTS-extractor reset can keep a reader alive while still forwarding pictures with missing references. Keep connection continuity, bitstream decodability, and archive integrity as separate test outcomes.
+- The recorder drift-reset/data-loss evidence in #6304/#5550 and candidate PRs #6305/#6451/#6516 remain a previously logged unresolved risk; no released fix was identified in v1.22.1. This is carried forward, not claimed as a new discovery.
+
+### H.264 recovery point SEI and H.265 / fMP4
+
+- The v1.22.0 release includes the H.264 recovery-point-SEI handling change from MediaMTX #6349: RTMP output and fMP4 recorder now use H.264 random-access detection that recognizes recovery-point SEI, and the unit remuxer prepends SPS/PPS accordingly. This is a released improvement for streams using I-slices plus recovery-point SEI rather than IDR. It does not settle multiple-PPS or first-segment placeholder SPS/PPS.
+- H.265 hvcC generation correction was already in v1.21.4 (mediacommon #404); it is not new. v1.22.0 adds H.265 RTP access-unit boundary handling for sources omitting marker bits (gortsplib #1227).
+- The fMP4 memory-copy reduction in mediacommon #417 is released in v1.22.0. It is not a change to recording-container recovery semantics.
+
+### Playback compatibility
+
+- [MediaMTX #6575](https://github.com/bluenviron/mediamtx/issues/6575), opened 2026-11-28, reports /get MP4/fMP4 playback fails immediately in Safari/macOS/iOS because the playback endpoint returns HTTP 200 with Accept-Ranges: none for a Range probe that Safari expects to receive as 206. Chrome and Firefox reportedly work. Issue remains a report, not a verified universal browser limitation or a fix. Relevant if the replay UI relies on Safari/iOS; less directly relevant to the Windows/Chrome/Edge target.
+- No released seek/range support was identified in the tagged playback endpoint.
+
+### Security — MODERATE; baseline v1.21.3 is affected if Control API is exposed
+
+- New advisory [GHSA-wfrm-qvx9-vhqc](https://github.com/bluenviron/mediamtx/security/advisories/GHSA-wfrm-qvx9-vhqc), published 2026-12-05, rates this Moderate. Versions >=0.23.0 and <1.21.4 are affected; patched versions are >=1.21.4. When Control API is enabled, API configuration responses in v1.21.3 could expose HLS CDN secrets, WebRTC ICE credentials, SRT passphrases, WHEP/WHIP tokens and credentials embedded in source/forward/auth URLs. The Control API is disabled by default. If such a v1.21.3 API was accessible to untrusted callers, upgrading alone does not invalidate already disclosed secrets; rotate potentially exposed credentials.
+- v1.21.4 already includes redaction fixes #6482/#6483/#6484. This newly clarifies why the previously recorded v1.21.3 candidate is security-sensitive if API exposure is not strictly local/trusted.
+- v1.22.0 further hardens HTTP stream redirects against control-character open redirects (#6520), fixes matched-path legacy credential enforcement (#6578), and rejects malformed/non-finite configuration values. No additional newer advisory beyond GHSA-wfrm-qvx9-vhqc was found in the advisory list reviewed.
+- Official release artifacts publish checksums and GitHub attestations. MediaMTX remains MIT; the tagged v1.22.1 LICENSE was not observed to change in the reviewed comparison. This is not a full transitive dependency license audit.
+
+### Deployment and remaining unchanged findings
+
+- v1.22.1 go.mod requires Go 1.27.0 and continues to publish standalone binaries; no Windows amd64 breaking change was identified in the release notes. v1.22.0 stops publishing ARMv6 Docker images, which does not affect the documented Windows x64 target.
+- v1.22.0 deprecates the metrics id label and administrative-service CORS allow-origin settings; it recommends using the Control API for detailed reader/session inspection and a reverse proxy for browser access to administrative endpoints.
+- The shared WebRTC UDP mux remains in tagged source; per-reader queue/discard semantics are not proven isolated.
+- Previously logged #6304/#5550 recorder drift, #6269 multiple PPS, #6465 placeholder SPS/PPS, #6237 LL-HLS PART-TARGET and #6454 long-running GC report remain distinct previously documented matters unless upstream status changes. No new runtime test was run.
+- Review was upstream-only. No code, local installation, service, configuration, recording, or protected folder was changed. No architecture or implementation decision is made.
+
+Primary sources:
+- https://github.com/bluenviron/mediamtx/releases/tag/v1.22.1
+- https://github.com/bluenviron/mediamtx/releases/tag/v1.22.0
+- https://github.com/bluenviron/mediamtx/compare/v1.21.4...v1.22.1
+- https://github.com/bluenviron/mediamtx/blob/v1.22.1/go.mod
+- https://github.com/bluenviron/mediamtx/blob/v1.22.1/internal/servers/webrtc/server.go
+- https://github.com/bluenviron/mediamtx/issues/6571
+- https://github.com/bluenviron/mediamtx/issues/6575
+- https://github.com/bluenviron/mediamtx/issues/6332
+- https://github.com/bluenviron/mediamtx/issues/6304
+- https://github.com/bluenviron/mediamtx/security/advisories/GHSA-wfrm-qvx9-vhqc
