@@ -5561,3 +5561,57 @@ Primary sources:
 - https://github.com/bluenviron/mediamtx/issues/6332
 - https://github.com/bluenviron/mediamtx/issues/6304
 - https://github.com/bluenviron/mediamtx/security/advisories/GHSA-wfrm-qvx9-vhqc
+
+## 2026-12-14 — Weekly MediaMTX upstream review
+
+### Release status and scope
+
+- Latest official release verified on 2026-12-14 remains **MediaMTX v1.22.1**, signed release commit [1ac538a](https://github.com/bluenviron/mediamtx/commit/1ac538a), published 2026-12-03. No newer official release was found. The review also inspected upstream main commits through 2026-12-13; these are **unreleased** and must not be treated as fixes available in v1.22.1.
+- Re-read tagged v1.22.1 `go.mod` and WebRTC server source. It pins Go 1.27.0, gohlslib v2.4.9, gortmplib v1.0.7, gortsplib v5.7.1, mediacommon v2.10.1 and Pion WebRTC v4.2.29. The tagged WebRTC server still creates one UDP listener and one `ice.NewUDPMuxDefault` when `webrtcLocalUDPAddress` is configured, then shares that mux among sessions. The released UDP write-buffer setting is not per-reader isolation.
+- Official release list and current tagged source were checked directly. No new release or new official advisory affecting v1.22.1 was identified in this run. This does not constitute a complete transitive dependency vulnerability audit.
+
+### HIGH — WebRTC late NACK retransmissions can be discarded
+
+- New report [MediaMTX #6641](https://github.com/bluenviron/mediamtx/issues/6641), opened 2026-12-06, reports freezes in WHEP viewers at 12–14 Mbps H.264 1080p60. The reporter attributes this to two independent fixed 64-packet windows: Pion SRTP replay protection and MediaMTX's video RTP reorder buffer. Retransmitted packets arriving 65–115 ms later (roughly 100–200 packets later at the reported bitrate) are rejected by both mechanisms.
+- The report includes a comparison: stock v1.22.1 Firefox playback reportedly froze 0.5–5.5 seconds per 20-second run, with longest freezes up to 2 seconds; a fork changing both windows to 1024 reported 0.1–0.3 seconds frozen. These are reporter-run Linux amd64 measurements and a proposed fork patch, not an upstream fix or independent JudoReplayKit/Windows reproduction.
+- The report is directly relevant to replay smoothness and keyframe wait/recovery. Increasing only one window reportedly did not help because the other still discards the retransmission. No implementation choice is made here; record it as a new high-priority validation item.
+
+### HIGH — fMP4 playback startup can become very slow on Windows HDD
+
+- New report [MediaMTX #6640](https://github.com/bluenviron/mediamtx/issues/6640), opened 2026-12-06, is specifically reproduced on Windows amd64 with v1.22.1. With one-hour fMP4 segments and one-second parts, `/get` walks and parses every part from the segment beginning up to the requested start.
+- Reporter measurements on a Windows 10 HDD recording 12 cameras: cold-cache time-to-first-byte for a 60-second request starting 30 minutes into a closed segment was median 4.95 s for one camera, 40.85 s for four cameras, and 103.65 s for twelve cameras. The reporter's forked seek approach reduced these to 2.26 s, 8.94 s and 19.32 s respectively; these are report/fork results, not an upstream merge or runtime test by this project.
+- This is particularly relevant to immediate replay and multi-camera concurrency. It is a playback-read latency issue, not evidence that the underlying recordings are corrupt. The proposed seek/buffer implementation remains a user-supplied fork, not a released fix.
+
+### Unreleased main changes — timestamp and malformed H.264 SEI handling
+
+- Upstream main commit [848db06d](https://github.com/bluenviron/mediamtx/commit/848db06d3406f561553c6b030b7d3a550a49f8e7), dated 2026-12-13, changes H.264/H.265 RTP decoder interfaces to return the timestamp associated with the completed access unit. The commit explains that for RTSP streams where access units are delimited by timestamp changes rather than RTP marker bits, decoders return the previous unit when processing the next packet; using the current packet timestamp can therefore mis-time the previous unit. The change updates multiple protocol paths. This is a relevant timestamp correctness fix on main, **not included in v1.22.1**, and not yet runtime-proven in this project.
+- Upstream main commit [ca724bd3](https://github.com/bluenviron/mediamtx/commit/ca724bd34ba194bd592d7b2127313e17a08bcd38), dated 2026-12-13, filters malformed H.264 SEI NAL units in the unit remuxer for HLS/MoQ output. Its tests demonstrate removal of a malformed SEI while preserving a well-formed SEI. This does not mean all SEI is removed and should not be confused with the previously released H.264 recovery-point SEI support. It is an unreleased defensive browser-compatibility change.
+- Main commit [55cd824f](https://github.com/bluenviron/mediamtx/commit/55cd824f11f2621fec57cd9f6d3ae2cd593c348c) changes missing-recording responses from error logging to no-log 404 responses; operational logging only, not a recording recovery fix.
+
+### Other new upstream reports
+
+- [MediaMTX #6676](https://github.com/bluenviron/mediamtx/issues/6676), opened 2026-12-12, reports the MoQ HTTP/3 listener using an autogenerated certificate despite a configured certificate. The report is Linux Docker/MoQ-specific and not evidence of a WebRTC/HLS certificate problem. No fix verified.
+- [MediaMTX #6642](https://github.com/bluenviron/mediamtx/issues/6642) proposes passing recording-session metadata to record-segment hooks. It is an open feature request with no implementation/merge; not a current JudoReplayKit blocker.
+- The current issue listing also includes #6575 (Safari /get range behavior), #6571 (per-session UDP socket request), #6332 (H.264 reordered-frame loss), and #6304/#5550 recorder timestamp/drift reports. These are previously logged findings and are carried forward without being presented as new fixes or discoveries.
+
+### Security, deployment, licensing, and unchanged items
+
+- No new official MediaMTX security advisory was identified in this run. Previously recorded GHSA-wfrm-qvx9-vhqc remains relevant to versions before v1.21.4 when Control API is exposed; v1.22.1 is beyond its patched threshold. The separate open-redirect correction is already present in the v1.22.0 line and is not new this week.
+- v1.22.1 remains a standalone cross-platform executable; no new Windows amd64 or Linux deployment-breaking change was identified. Tagged MediaMTX licensing remains MIT; no license change was identified. No full license audit of all transitive dependencies was performed.
+- No released change was found this week proving per-reader WebRTC queue/discard isolation, resolving recorder drift/data loss, fixing first-segment placeholder SPS/PPS (#6465), or resolving multiple-PPS (#6269). H.264/H.265 B-frame, SPS/PPS, GOP/IDR and recovery behavior still require format-specific runtime validation.
+- Upstream reports and source changes are not runtime-proven JudoReplayKit behavior. No local or project runtime test was run.
+
+### Process boundary
+
+This was an upstream-only review. No code, local installation, service, configuration, recording, or protected folder was changed. No architecture or implementation decision was made. The isolated PoC1 workspace's recorded version pin was not changed.
+
+Primary sources:
+- https://github.com/bluenviron/mediamtx/releases
+- https://github.com/bluenviron/mediamtx/blob/v1.22.1/go.mod
+- https://github.com/bluenviron/mediamtx/blob/v1.22.1/internal/servers/webrtc/server.go
+- https://github.com/bluenviron/mediamtx/issues/6641
+- https://github.com/bluenviron/mediamtx/issues/6640
+- https://github.com/bluenviron/mediamtx/issues/6676
+- https://github.com/bluenviron/mediamtx/commit/848db06d3406f561553c6b030b7d3a550a49f8e7
+- https://github.com/bluenviron/mediamtx/commit/ca724bd34ba194bd592d7b2127313e17a08bcd38
+- https://github.com/bluenviron/mediamtx/security/advisories
