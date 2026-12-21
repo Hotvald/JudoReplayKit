@@ -5615,3 +5615,48 @@ Primary sources:
 - https://github.com/bluenviron/mediamtx/commit/848db06d3406f561553c6b030b7d3a550a49f8e7
 - https://github.com/bluenviron/mediamtx/commit/ca724bd34ba194bd592d7b2127313e17a08bcd38
 - https://github.com/bluenviron/mediamtx/security/advisories
+
+## 2026-12-21 — Weekly MediaMTX upstream review
+
+### Release status and verification scope
+
+- Latest official MediaMTX release checked on 2026-12-21 remains **v1.22.1**, signed release commit [1ac538a](https://github.com/bluenviron/mediamtx/commit/1ac538a), published 2026-12-03. No v1.22.2 or v1.23.0 release was found in the official release listing. The review therefore distinguishes v1.22.1 tagged behavior from newer changes merged into upstream `main` on 2026-12-15 through 2026-12-21.
+- Rechecked the current upstream `main` go.mod. It now includes gohlslib v2.4.10, gortsplib v5.8.0, mediacommon v2.11.0, Pion WebRTC v4.2.30, Pion ICE v4.4.10 and a gosrt pseudo-version containing the SRT timestamp-wrap fix. These are main-branch dependency selections, not a released MediaMTX binary.
+- Rechecked tagged v1.22.1 WebRTC server source: it still creates one UDP listener and one `ice.NewUDPMuxDefault` and supplies the shared mux to sessions when `webrtcLocalUDPAddress` is configured. No released per-session UDP socket or per-reader queue isolation was found.
+
+### HIGH — new H.264 DTS extractor report: valid hierarchical B-frame stream can exceed reorder limit
+
+- New upstream issue [MediaMTX #6754](https://github.com/bluenviron/mediamtx/issues/6754), opened 2026-12-21, reports v1.22.1 on Linux amd64 with a progressive 1280x720p50 H.264 High@3.2 stream, POC type 0, SPS bitstream restriction `max_num_reorder_frames = 4` and a hierarchical B-pyramid containing 16 B-frames. The reporter says a P-frame can arrive 17 pictures ahead and the DTS extractor estimates roughly 15–16 reordered frames although the SPS declares a maximum reorder depth of 4.
+- The report suggests honoring SPS `max_num_reorder_frames` / `max_dec_frame_buffering`, increasing the internal limit, or preserving input DTS where available, and recovering from discontinuities instead of failing the muxer. However, the sample is private and not attached; the issue has no packet dump, logs or complete reproduction steps. Treat this as a credible but not independently reproduced compatibility report, not a confirmed general defect for all hierarchical-B encoders.
+- Direct source check corroborates an important limitation: tagged/current mediacommon H.264 `dts_extractor.go` still declares a hard-coded `maxReorderedFrames = 10`; v2.11.0 does not change this limit or show handling of SPS `max_num_reorder_frames` in the inspected extractor. The report therefore identifies a potentially relevant encoder profile not covered by the current guard. This could cause a reader/muxer error for some valid streams and is high priority for camera-profile compatibility testing.
+- This is distinct from the previously logged #6332 packet-loss/discontinuity problem: #6754 describes a reported valid hierarchical B-frame sequence without claiming packet loss. Keep both findings separate. No runtime test was run by JudoReplayKit.
+
+### Merged upstream main changes — not yet released
+
+- [Commit d240572f / MediaMTX #6735](https://github.com/bluenviron/mediamtx/commit/d240572fe1ce59b5cb1e8c1b67fd3e5bb4511605), merged 2026-12-20, updates gosrt to a post-v0.13.0 revision containing the ACKACK timestamp-wrap correction. The upstream commit states gosrt v0.13.0 misreads ACKACK timestamps at the 2^32 microsecond wrap and can cause multi-second SRT reader stalls about every 71.6 minutes. This is relevant only if an ingest or reader path uses SRT; it is not evidence of an RTSP/WebRTC issue. The fix is on main and is not included in the v1.22.1 release.
+- [Commit 0127b632 / PR #6755](https://github.com/bluenviron/mediamtx/commit/0127b6324b581efb6d3400dcd800b7c94b012a31), merged 2026-12-21, updates gortsplib to v5.8.0, gohlslib to v2.4.10 and mediacommon to v2.11.0. This is a dependency update on main; do not infer a specific JudoReplayKit fix solely from the version bumps. The inspected mediacommon v2.11.0 H.264 DTS extractor still has the hard-coded reorder limit described above.
+- [Commit 7f205a5c / PR #6738](https://github.com/bluenviron/mediamtx/commit/7f205a5c3719f0a574b172cc357144368a4f115b), merged 2026-12-20, adds Control API `includeRecordings=true` behavior so offline paths with existing recording segments can be listed / fetched. This improves archive observability; it does not verify that files are decodable or complete.
+- [Commit bdc86336 / PR #6749](https://github.com/bluenviron/mediamtx/commit/bdc8633638c06b748e034472ed31a35c4a5ef3b9), merged 2026-12-21, restricts remote JWKS keys to keys marked for signing / verification. This is authentication hardening on main, not yet a released fix.
+- [Commit 80ac3b4b / PR #6737](https://github.com/bluenviron/mediamtx/commit/80ac3b4bda5a4568fa82a96a91d3f29d9c4390b8), merged 2026-12-20, tightens HTTP POST origin checks when Fetch Metadata is absent. This is relevant security hardening for browser-facing administrative endpoints, but remains unreleased in the reviewed version.
+
+### Security, deployment, licensing, and previously known risks
+
+- No new official MediaMTX security advisory published after the previous review was identified in the advisory listings checked. Existing advisories remain relevant according to their affected-version ranges: credential disclosure before v1.21.4; open redirect before v1.22.0; playback authorization issue before v1.21.2; and earlier Control API CSRF / malformed H.264 and H.265 configuration / MoQ advisories. v1.22.1 is beyond the patched versions for those listed issues, but this is not a full transitive dependency vulnerability audit.
+- Main's JWKS and CORS changes are source-level hardening changes, not advisories or released fixes. The MIT license in the v1.22.1 tag remains unchanged. No new Windows amd64 or Linux standalone-binary deployment blocker was identified.
+- Previously logged WebRTC shared UDP mux / lack of reader isolation, delayed NACK discard report #6641, Windows fMP4 playback startup report #6640, recorder drift/data-loss reports #6304/#5550, H.264 loss recovery #6332, multiple PPS #6269, first-segment placeholder SPS/PPS #6465, and LL-HLS #6237 remain carry-forward findings; no released resolution was verified this week.
+- No new release was found, so no change to the candidate baseline is proposed. No runtime behavior is claimed as proven on JudoReplayKit hardware.
+
+### Process boundary
+
+This was an upstream-only review and additive project-log update. No application code, local installation, service, configuration, recording, or protected folder was changed. No architecture or implementation decision was made, and no local PoC1 version pin was changed.
+
+Primary sources:
+- https://github.com/bluenviron/mediamtx/releases
+- https://github.com/bluenviron/mediamtx/issues/6754
+- https://github.com/bluenviron/mediacommon/blob/v2.11.0/pkg/codecs/h264/dts_extractor.go
+- https://github.com/bluenviron/mediamtx/commit/d240572fe1ce59b5cb1e8c1b67fd3e5bb4511605
+- https://github.com/bluenviron/mediamtx/commit/0127b6324b581efb6d3400dcd800b7c94b012a31
+- https://github.com/bluenviron/mediamtx/commit/7f205a5c3719f0a574b172cc357144368a4f115b
+- https://github.com/bluenviron/mediamtx/commit/bdc8633638c06b748e034472ed31a35c4a5ef3b9
+- https://github.com/bluenviron/mediamtx/commit/80ac3b4bda5a4568fa82a96a91d3f29d9c4390b8
+- https://github.com/bluenviron/mediamtx/security/advisories
