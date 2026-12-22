@@ -6000,3 +6000,65 @@ Gemini, Mistral and DeepSeek reviews remain in the project decision context. The
 - Do not launch, copy, edit or repurpose `D:\JudoReplayKit` or `D:\JudoReplayKit_Rev8_Test`. Do not assume the USB app is the Rev.9 implementation baseline.
 - Next step is to reconcile the approved Rev.9 implementation plan and current PoC1 milestone: establish whether an integrated Rev.9 application source tree has yet been created in another approved isolated location. Until its exact location and identity are established, continue only with read-only discovery and the already-approved isolated PoC1 work.
 - Gemini, Mistral and DeepSeek remain independent reviewers; their reviews and the approved Rev.9 requirements remain in force. No technical scope or architecture change is made by this entry.
+
+## 2026-12-22 — Cross-document project and test-history audit; duplicate-test prevention register
+
+**Source:** Read-only review of the current PROJECT-LOG.md (all 6,003 lines), TEST-LOG.md, DECISIONS.md, REV9-REQUIREMENTS-DRAFT.md, AI-HANDOFF.md, KNOWN-ISSUES.md, and REV9-THREE-WAY-COMPARISON.md, plus the already recorded 2026-12-22 user-provided local inventory.
+**Scope:** Documentation audit only. No local files, USB contents, services, configurations, processes or recordings were changed. No tests were rerun.
+
+### Cross-document findings
+
+- PROJECT-LOG.md is the chronological source of project decisions, reviewer input, technical research, PoC setup and test evidence.
+- TEST-LOG.md is explicitly titled Test Log — Rev.8. Its November 6–8 entries are historical Rev.8 tests and diagnostics, not Rev.9 M1 test results. Its test-discipline rule says not to repeat checks without a concrete reason such as a relevant code/configuration change or newly observed regression.
+- DECISIONS.md and approved Rev.9 Requirements Draft 0.4 govern product behavior. Draft 0.4 defines acceptance tests as initially NOT RUN; later evidence in PROJECT-LOG closes only the specific PoC checks actually performed.
+- AI-HANDOFF.md requires contributors to read shared history, preserve safety boundaries and record contributions/disagreements. Gemini, Mistral and DeepSeek remain reviewers, not parallel implementation authorities.
+- The three-way comparison is advisory technical review, not a substitute for owner approval or executed test evidence.
+- The governing source-location decision remains: Rev.9 is an independent implementation in C:\JudoReplayKit_Rev9_Dev, not derived from the USB installation. The local inventory found no integrated app source tree in that workspace. The USB application and Rev.8 test folders remain protected reference/installations, not candidates to launch, copy or modify without a separate explicit decision.
+
+### Tests already completed — do not repeat without a stated trigger
+
+**Rev.9 PoC1 / tool and media pipeline**
+1. PoC1 preflight and Tool Setup v0.3 completed; temporary PowerShell execution-policy override was confirmed cleared.
+2. Runtime version checks passed; MediaMTX v1.21.3 and the installed FFmpeg build were verified. FFmpeg executable path and SHA-256 were verified on 2026-12-22.
+3. Synthetic MP4 encode, FFprobe inspection and full FFmpeg decode passed (2026-11-17).
+4. Synthetic RTSP publish and continuous MediaMTX recording/segment creation passed (2026-11-18).
+5. MediaMTX Playback authentication and /list test passed (2026-11-18).
+6. Authenticated archived Playback /get retrieval passed (2026-11-18); retrieved MP4 FFprobe and full decode passed.
+7. On 2026-12-22, a previously timing-out archived Playback /list and /get sequence succeeded after the explicitly approved controlled restart of the isolated Recording and Playback servers. The archived MP4 was inspected with FFprobe, fully decoded with FFmpeg (exit 0), and browser-tested: video, audible audio and forward/backward seeking all confirmed.
+8. The active-recording test used a synthetic publisher. Playback /list returned HTTP 200 while the publisher was active. A corresponding /get output file was created during publisher runtime; FFprobe and full FFmpeg decode passed. The retrieval script printed status 0, which is not a valid HTTP status; do not repeat this test merely to obtain a tidier status unless exact HTTP response evidence is required for a defined acceptance gate.
+9. The active-retrieval MP4 was opened in the browser. User confirmed video, audio and forward/backward seeking. This closes standalone browser validation of that retrieved file.
+
+**Rev.8 historical tests — do not confuse with Rev.9**
+- Rev.8 startup/web endpoint, process/listener, recording file growth, MediaMTX/Caddy playback-list and media GET checks, MP4 header check, and browser picture observation are recorded in TEST-LOG.md.
+- Rev.8 replay UI failure and its diagnostics (including the list time-boundary mismatch, route analysis, archive lookback and source inspection) are historical findings. They are not a reason to rerun Rev.8 tests or touch the protected Rev.8 installation. Any future Rev.9 test must be designed against Rev.9 requirements and its own isolated source/runtime.
+
+### Remaining tests / gates — not yet passed
+
+These are distinct from the completed PoC1 media-file tests. Do not mark them passed based on MediaMTX API, FFprobe, decode or standalone browser-file playback:
+
+1. Integrated Rev.9 application source and launch path: not located/verified. No in-app test can be run until an approved isolated Rev.9 application source tree and exact launch procedure are identified.
+2. In-app live view plus replay overlay: not tested.
+3. In-app replay pause, seek and slow motion: not tested. Standalone MP4 seeking is not equivalent.
+4. Bookmarks: correct currently viewed media timestamp, shared event reference/per-camera mapping, durable persistence across browser/application restart, and recovery have not been tested.
+5. Configurable recording destination: not tested through an integrated application workflow.
+6. No automatic deletion: configuration currently shows recordDeleteAfter: 0s; this is evidence of the current PoC MediaMTX setting, not a dedicated end-to-end application acceptance test of the owner's no-deletion requirement.
+7. Two-camera behavior and measured alignment/uncertainty: not tested; the active M1 synthetic test used one stream.
+8. Live Delay 1–5 seconds: not tested end-to-end. M1 only requires the architecture/design placeholder at this stage; full selection remains a later validation item.
+9. Live/recording non-interference under replay load, long-run stability, recovery, storage-full behavior, installation portability, security and release/licensing gates: not closed by the current M1 PoC tests.
+10. Exact decoded-frame stepping: explicitly retained for M2 feasibility/validation; HTML5 seek is not proof of one-actual-decoded-frame stepping.
+
+### Duplicate-test prevention rule from this audit onward
+
+Before proposing any command or test:
+- Match it against the completed-test register above and the dated evidence in PROJECT-LOG.md.
+- If the same behavior already passed under the same relevant configuration/version and no code/configuration/environment change or regression is present, do not rerun it.
+- If a test is necessary because a specific gate remains open, name that gate, explain exactly what the new test proves that prior evidence does not, and keep the test to the smallest isolated scope.
+- Do not repeat archived MP4 probe/decode/browser tests, synthetic MP4 encode/decode, baseline RTSP recording, Playback authentication/listing, or archived /get retrieval as generic health checks.
+- A repeat is permitted only for a documented reason: relevant source/config/version change, reproducible regression, missing evidence required by an explicit gate (for example exact /get HTTP status), or a materially different test condition. Record the reason before execution and the result immediately after.
+- Never repeat Rev.8 tests by touching D:\JudoReplayKit_Rev8_Test or the protected USB installation. Do not use production recordings.
+
+### Next action
+
+The next action is not another media-server test. It is to reconcile the implementation plan and locate/establish the approved isolated Rev.9 application source tree, using read-only discovery first. Once the source exists and is identified, inspect it before planning only the still-open in-app acceptance gates above.
+
+**Reviewer continuity:** Gemini, Mistral and DeepSeek reviews remain in the project context. This audit makes no new architecture choice and does not change the approved Rev.9 requirements or M1 scope.
