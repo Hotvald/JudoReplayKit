@@ -6120,3 +6120,51 @@ This section is the current operational snapshot. If it conflicts with older his
 ## Documentation maintenance rule
 
 At the end of each material work session, update this current status/storage index and the relevant dated history/test/decision documents in the same project documentation workflow. Record exact paths, whether a location is verified or merely a candidate, what was inspected, what was changed, and what remains unknown. Keep Gemini, DeepSeek and Mistral review context available; do not claim their approval unless a review actually occurred.
+
+
+# MANDATORY DOCUMENTATION ACCEPTANCE REQUIREMENT — OWNER DIRECTIVE — 2026-12-22
+
+The project owner has made the following a HARD REQUIREMENT, not an optional preference:
+
+**The project log must be sufficiently complete and self-contained that a person or AI with no prior knowledge of JudoReplayKit can continue the project by reading the log alone, without needing to ask follow-up questions or consult prior chat conversations.**
+
+This requirement governs all future project work and documentation updates. A short status note is not sufficient if it leaves the next person unable to proceed.
+
+## Required contents for a self-contained handover
+
+The current log and its explicitly linked, version-controlled companion documents must collectively provide all information needed to continue, with no undocumented dependency on chat history:
+
+1. Project identity, purpose, intended users/outcomes, terminology, scope, non-goals and acceptance criteria.
+2. Current phase and authoritative status: completed, passed, failed, blocked, not started, deferred and not yet verified. Distinguish evidence from assumptions.
+3. Canonical workspace and repository locations, exact paths, file/folder roles, source-of-truth designation, and the status of each location (verified, candidate, historical, protected).
+4. Architecture and data/media flow, component responsibilities, interfaces, ports, protocols, configuration files and relevant version/build information.
+5. Decisions and approvals, including date, decision owner, rationale, alternatives considered, consequences and any unresolved disagreement.
+6. Reproducible test records: purpose, prerequisites, exact commands/procedure, environment and versions, expected result, actual result, exit/HTTP status where meaningful, evidence location, date and operator/confirmation. Record failed, partial and inconclusive tests as such.
+7. Defects, risks, limitations, security/privacy concerns, licensing/distribution gates, dependencies and workarounds.
+8. Explicit preservation boundaries: protected installations, forbidden paths/actions, credentials handling and change-control requirements.
+9. AI reviewer handover: Gemini, Mistral and DeepSeek findings, recommendations, disagreements, disposition and whether an item is accepted, rejected or pending. Never imply approval without evidence.
+10. A precise next-action section with the next task, reason, exact working directory, exact tool/window, safe commands or procedure, expected output, stop conditions and what to do with the result.
+11. A duplicate-test prevention record explaining what has already been tested and the specific conditions that justify any retest.
+12. A change history that makes it possible to understand what changed, when, why, by whom and where the evidence is recorded.
+
+## Mandatory handover quality gate
+
+Before ending a material work session, the author must review the log as if they were a new engineer with no access to any chat history. Ask:
+
+- Can I identify the correct project, current approved scope and current status?
+- Can I find every relevant source, configuration, tool, output, evidence file and document from exact paths?
+- Can I distinguish Rev.9 from Rev.8 and production/legacy material?
+- Can I reproduce or understand each material test without guessing?
+- Can I see what must not be touched and which changes require owner approval?
+- Can I understand all material decisions and AI reviewer positions?
+- Can I execute the next safe step without asking the previous operator what to do?
+
+If any answer is no, the handover is incomplete. Resolve the documentation gap before declaring the session properly handed over. If a fact is unknown, explicitly write **UNKNOWN / NOT VERIFIED**, identify what is needed to verify it, and do not invent or silently infer it.
+
+## Documentation change control
+
+- Update the current status/storage index and the relevant detailed log or companion document whenever material status, path, decision, test evidence, issue or next action changes.
+- Keep historical entries; correct them by adding dated clarifications rather than silently rewriting history.
+- Keep PROJECT-LOG.md as the entry point and authoritative chronological handover. Companion documents must be explicitly identified and linked, with their purpose explained.
+- Do not claim that the project is fully documented merely because an update was committed. Apply the handover quality gate above.
+- This owner directive supersedes any weaker or less complete documentation practice.
