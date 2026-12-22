@@ -1,8 +1,8 @@
 # JudoReplayKit Rev.9 — Requirements Specification
 
-**Date:** 2026-11-08  
-**Version:** 0.4  
-**Status:** DRAFT 0.4 — FINAL OWNER-APPROVAL CANDIDATE; NOT APPROVED FOR IMPLEMENTATION  
+**Original date:** 2026-11-08  
+**Version:** 0.5 (2026-12-22 owner clarifications)  
+**Status:** Consolidated Rev.9 product-requirements baseline — Draft 0.4 was approved by the owner on 2026-11-08; the 2026-12-22 amendments below are owner-approved individually. Goal 1 consolidated baseline is awaiting final owner sign-off. This document does not approve architecture or implementation technology.  
 **Purpose:** Define the product requirements and acceptance basis for a clean, independent Rev.9 implementation. Rev.9 is not a repair or continuation of Rev.8 architecture.
 
 ## Document authority and interpretation
@@ -14,9 +14,9 @@ Requirement labels:
 - **OPEN** — requires later owner decision, feasibility study or reference-environment test.
 - **OBSERVED Rev.8** — historical symptom/evidence only; not proof of cause and not a Rev.9 design instruction.
 
-This draft incorporates the owner decisions recorded in `DECISIONS.md` through 2026-11-08 and the project history in `PROJECT-LOG.md`. Where an earlier note conflicts with a later explicit owner clarification, the later clarification controls. Bookmarks are markers, not fixed-length clips; the earlier 30-second pre-roll/15-second post-roll idea is withdrawn. Draft 0.4 incorporates the owner's final clarifications on live-edge replay, two-camera bookmarks, independent per-camera frame stepping, slow motion, Live Delay and safe storage-full behavior.
+The specification preserves the owner's approval of Draft 0.4 on 2026-11-08 and incorporates subsequent explicit owner decisions recorded through 2026-12-22 in `DECISIONS.md` and `PROJECT-LOG.md`. Where an earlier note conflicts with a later explicit owner clarification, the later clarification controls. Bookmarks are markers, not fixed-length clips; the earlier 30-second pre-roll/15-second post-roll idea is withdrawn. Draft 0.4 incorporates the owner's final clarifications on live-edge replay, two-camera bookmarks, independent per-camera frame stepping, slow motion, Live Delay and safe storage-full behavior.
 
-All acceptance tests are initially **NOT RUN**. No architecture, numeric performance threshold, security default, protocol, data format or implementation technology is approved by this draft. No implementation may begin until the owner approves a numbered final specification.
+All acceptance tests remain **NOT RUN** unless separately supported by recorded test evidence. Product requirements and owner-approved defaults in this document do not select architecture, protocol, data format, database, media server, dependency or implementation technology. The owner-approved OD-1–OD-4 decisions remain authoritative. Goal 1 consolidated baseline approval is distinct from Goal 2/3 technical gates and does not itself authorize coding.
 
 ## 1. Product purpose and priority
 
@@ -138,7 +138,8 @@ Requirements:
 - **DERIVED:** Play/pause labels and states must be truthful. Paused replay cannot drift or snap to live. Seeking and frame stepping affect replay only.
 - **OPEN feasibility gate:** Prototype and verify exact decoded-frame stepping for each supported camera/media/browser combination, including supported frame rates and variable-frame-rate behavior. If exact stepping cannot be reliably delivered, report the limitation and obtain owner approval before weakening the requirement. Do not silently downgrade to best-effort.
 - **CONFIRMED:** Instant Replay supports slow-motion playback as well as normal playback, pause, seek and frame stepping. Slow motion must not affect live viewing, Live Delay, ingest or continuous recording.
-- **OPEN:** Exact slow-motion speed choices and audio behavior; determine through feasibility and practical testing and document the actual supported behavior.
+- **OPEN:** Exact selectable slow-motion speed values; establish through practical implementation and testing.
+- **CONFIRMED owner clarification (2026-12-22):** Slow-motion audio is not important and must not be prioritized. It may be muted, degraded, interrupted or disabled. No slow-motion audio-quality or continuity requirement applies. This does not weaken exact decoded-frame stepping.
 
 ### 5.4 Zoom and return to live
 
@@ -173,7 +174,7 @@ Requirements:
 - **CONFIRMED:** The continuous recording is the source of truth; later, the user can jump to the marker and inspect surrounding footage as desired.
 - **CONFIRMED:** No automatic 30-second pre-roll/15-second post-roll. That earlier proposal is withdrawn.
 - **CONFIRMED:** Compact bookmark control, preferably a small bottom drop-up/drawer; creating a bookmark must not automatically open the drawer.
-- **OPEN / PRESERVE:** Live-time bookmarking has not been withdrawn. Retain it unless a later owner decision changes it; when used, it must map to the media/event time represented by the live view and its selected delay.
+- **CONFIRMED owner decision (2026-12-22):** Live-time bookmarking is mandatory in the first release. It must map to the media/event time represented by the live-delay view (not button-press wall-clock) and to the corresponding media positions for both cameras. Technical difficulty must be documented and returned to the owner; it is not permission to silently remove or defer the feature.
 - **DERIVED:** A marker has a stable ID and identifies tournament/session, mat, camera or camera selection, event/media timestamp, creation time and any timestamp-mapping uncertainty needed to find the correct archive position.
 - **DERIVED:** Show immediate unobtrusive success/failure confirmation. A bookmark must not claim success if persistence failed.
 - **DERIVED:** Markers persist across browser refresh, browser restart and application restart. Browser-only transient storage must not be the sole durable record.
@@ -191,7 +192,7 @@ Requirements:
 
 ## 9. Network access and security
 
-**CONFIRMED owner preference:** Straightforward local access by default, with optional password protection, provided usability is not undermined.
+**CONFIRMED owner decision (2026-12-22):** Local-network-only access; no direct internet exposure, no cloud access and no automatic port opening. Password protection is optional and disabled by default for straightforward local use. The application must clearly warn that devices on the same local network can access it while password protection is disabled.
 
 Requirements:
 - **DERIVED:** Separate camera ingest, browser UI, replay/media delivery, management/control API and diagnostics/metrics exposure.
@@ -199,7 +200,7 @@ Requirements:
 - **DERIVED:** Do not expose management/metrics or arbitrary file access unintentionally to the LAN or internet.
 - **DERIVED:** Validate camera IDs, paths, session IDs and archive requests; reject traversal and unauthorized operations.
 - **DERIVED:** Do not include credentials, tokens or private keys in repositories or diagnostic exports.
-- **OPEN:** Exact default binding/exposure, optional-password activation flow, camera pairing/authentication, session timeout and remote-access policy. These require security review while preserving low-friction local operation.
+- **OPEN implementation/security detail:** Exact listener bindings, service separation, camera authentication/pairing and session handling remain subject to technical security review. They must preserve the approved local-network-only boundary, must not add direct internet exposure, cloud dependency or automatic port opening, and must not contradict the explicit default warning and optional-password behavior.
 - **CONFIRMED:** Internet is not required for local core operation after installation. External public streaming destinations, if the user independently chooses them, are outside the local core requirement and may have their own costs/accounts.
 
 ## 10. Storage safety and failure handling
@@ -377,14 +378,14 @@ Tests requiring a reference rig or numeric thresholds may initially produce expl
 13. Supervisor feature is nice-to-have only and may be omitted/deferred.
 14. Performance numbers are to be established after practical testing on a defined reference setup.
 
-### Gate A — clarify before final implementation baseline, without reopening resolved owner decisions
-- Exact local network exposure and optional password/authentication defaults.
-- Minimum supported Windows/Linux releases, browser and CPU architecture.
-- Initial camera/device/protocol compatibility matrix.
-- Whether live-time bookmark is included in first release (preserve if low-complexity; owner has not withdrawn it).
-- Exact frame-step feasibility on selected supported media/browser matrix; if infeasible, return to owner rather than silently downgrade.
-- Whether a minimal multi-tournament/session model is needed for first release; supervisor/multi-mat management is not required.
-- Any numeric performance targets intended as binding acceptance criteria.
+### Remaining technical work — not unresolved owner product decisions
+- Camera/device/protocol compatibility matrix: verify during implementation and acceptance testing.
+- Exact frame-step feasibility on the selected supported media/browser matrix: prove in Goal 2; if infeasible, return to owner rather than silently downgrade.
+- Exact slow-motion speed choices: determine through practical testing; slow-motion audio is explicitly non-priority.
+- Listener bindings, camera authentication/pairing and session handling: security-review in Goal 3 while preserving the approved network boundary.
+- Numeric performance targets: establish on the defined reference setup through practical testing; do not invent guarantees.
+
+The following Goal 1 items are **closed by explicit owner decisions dated 2026-12-22** and must not be asked again absent a concrete, documented blocker or an owner-requested change: one active tournament at a time per PC/mat; local-network-only exposure with no internet/cloud/automatic port opening and optional password disabled by default with a clear LAN warning; mandatory first-release live-time bookmark; mandatory slow motion with audio non-priority.
 
 ### Gate B — decide after prototype/reference environment or before release as appropriate
 - Reference PC/camera/router/storage/display profile and supported browser versions.
@@ -412,7 +413,7 @@ Compared with Draft 0.3, this revision:
 1. Carries forward the confirmed replay look-back choices/default and precise user-visible interval semantics.
 2. Defines immediate replay at the live edge, without waiting for segment finalization, and truthful display of partial availability.
 3. Clarifies exact independent frame stepping in either selected camera; frame-lock between cameras is not required.
-4. Adds slow-motion playback as a confirmed requirement while leaving exact speed choices/audio behavior open.
+4. Confirms slow-motion playback as mandatory; exact speeds remain for practical testing and audio is explicitly non-priority.
 5. Defines shared-event bookmarks with a per-camera mapped media position and display of both available views.
 6. Confirms Live Delay choices of 1–5 seconds, default 2 seconds, independent of Replay look-back.
 7. Defines controlled stop before storage exhaustion using a test-derived safety reserve, preserving recordings and prohibiting automatic deletion.
@@ -422,4 +423,4 @@ Compared with Draft 0.3, this revision:
 11. Adds acceptance tests for live-edge replay, slow motion, independent per-camera frame stepping, dual-camera bookmark mapping, Live Delay values/alignment and controlled storage stop.
 12. Keeps architecture choices and unapproved numeric performance thresholds non-binding.
 
-**Draft 0.4 status: NOT APPROVED. This is the corrected final owner-approval candidate after the single independent Gemini + DeepSeek review round of Draft 0.3. The owner must explicitly approve this numbered specification before any implementation begins.**
+**Draft 0.4 approval history:** The owner explicitly approved Draft 0.4 on 2026-11-08 as the product-requirements implementation baseline. Version 0.5 preserves that approval and incorporates the separately approved 2026-12-22 clarifications. The consolidated Goal 1 baseline is now submitted for explicit owner sign-off. This approval boundary concerns product requirements only; it does not approve implementation architecture or waive Goals 2 and 3.
