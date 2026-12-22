@@ -7760,3 +7760,14 @@ These are not answered clearly enough by the current approved wording. Do not in
 
 **Status:** The host-firewall owner clarification is CLOSED. The other three owner clarifications from the Goal 1 source audit (meaning of Live Delay values, LAN-client authority, and whether release 1 includes a delete UI) remain pending. No requirements or decision source file was changed in this entry; no Goal 2/3 work or coding is authorized.
 
+
+
+## 2026-12-22 — Goal 1 owner decision: Live Delay means total capture-to-display delay
+
+**Source:** Explicit owner answer to the Goal 1 clarification question. The owner selected option **A**.
+
+**Decision:** The selectable Live Delay values (1, 2, 3, 4 and 5 seconds; default 2 seconds) represent the intended **total elapsed delay from camera capture to visible presentation on the PC**. The total includes latency introduced by the camera, encoder, network, ingest/playback pipeline and browser. The setting is not an additional buffer added on top of those component delays.
+
+**Measurement and acceptance boundary:** The precise tolerance, measurement method, repeatability requirements and behavior when a selected total delay cannot be achieved remain to be established through practical Goal 2 testing on the defined reference setup. The UI and diagnostics must not imply that the selected total has been achieved unless measurements support that claim; report measured delay/uncertainty honestly. This clarification does not change the already-approved independence between Live Delay and the Instant Replay look-back interval.
+
+**Status:** This owner clarification is CLOSED. Remaining Goal 1 owner clarifications: LAN-client authority and whether the first release includes an explicit deletion UI. No requirements/decision source file has yet been revised to incorporate the consolidated corrections. Goal 1 remains open pending remaining owner answers, controlled document revision and explicit final approval. Goal 2/3 and integrated coding remain NOT STARTED / NOT AUTHORIZED.
