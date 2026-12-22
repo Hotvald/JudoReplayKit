@@ -1,5 +1,7 @@
 # Product Decisions
 
+> **Authority note (2026-12-22):** This file retains historical discussion for traceability. Where older entries conflict with later explicit owner decisions, the later dated decision controls. The consolidated product-requirements baseline in REV9-REQUIREMENTS-DRAFT.md v0.6 and the final owner-decision section at the end of this file are authoritative. Fixed bookmark pre/post-roll is withdrawn; one active tournament per PC/mat is confirmed; Live Delay is total capture-to-visible-PC delay; network access is local-only with approved firewall-consent and LAN-client restrictions; and no in-app recording deletion is included in first release. No automatic deletion is ever permitted.
+
 ## Confirmed decisions
 
 ### Replay architecture
@@ -17,7 +19,7 @@ Requirements:
 Reason:
 A referee must be able to retrieve the full sequence around a moment later, even when no bookmark or clip was created during the match.
 
-Retention duration and disk-full policy remain to be finalized. A 30-day retention period and deletion of the oldest recording when storage is full have been discussed, but are not a locked decision.
+**HISTORICAL / SUPERSEDED (2026-11-08):** The retention discussion above is not a current open decision. No automatic deletion is permitted under any circumstances; first release has no in-app delete function. Users may manually delete files outside the application. Disk-full behavior is a controlled stop with recordings preserved, as specified in the later 2026-11-08 storage clarification and 2026-12-22 owner decisions.
 
 ### Bookmarks
 - Keep bookmark controls visible but compact.
@@ -96,11 +98,11 @@ The owner has confirmed the following product requirements and preferences for t
 
 1. **Replay interval:** The proposed choices (5, 10, 15, 20 and 30 seconds; 15 seconds default) are accepted on the explicit interpretation that the selected duration is the look-back interval ending at the instant Replay is pressed. Example: pressing Replay at 14:32:10 with 15 seconds selected requests the interval 14:31:55–14:32:10. This defines the user-visible interval, not the underlying API/container retrieval span.
 2. **Frame stepping:** Choose option A: the product promise is one actual decoded video frame per step, forward and backward, subject to feasibility and verification in the supported playback implementation. Do not silently substitute approximate time jumps.
-3. **Bookmarks during replay:** The operator must be able to create a bookmark while viewing Instant Replay. The bookmark must identify the relevant event/media time in the replayed sequence, not merely the wall-clock time when the button is pressed. Keep the proposed retrieval window of 30 seconds before and 15 seconds after the bookmarked event. The implementation must account for post-roll footage becoming available after the event.
-4. **Retention/deletion:** Choose option C: no automatic retention-based or low-space deletion. The user manages recordings. Any deletion of recordings must require explicit user approval before it happens. The UI must make the selected items/scope clear and warn about low storage; do not delete automatically to recover space.
+3. **Bookmarks during replay — HISTORICAL / PARTLY SUPERSEDED:** The ability to bookmark during Instant Replay remains. The fixed 30-second pre-roll/15-second post-roll retrieval window was withdrawn by the later 2026-11-08 clarification; a bookmark is a marker into continuous recording, not a generated clip.
+4. **Retention/deletion — HISTORICAL / SUPERSEDED IN PART:** The prohibition on automatic retention-based or low-space deletion remains binding. The former assumption that the UI should support explicit deletion is superseded by the 2026-12-22 owner decision: no in-app delete function in first release. Manual file deletion outside the app is permitted by the user. No application workflow may delete recordings.
 5. **Two-camera synchronization:** Choose option A: attempt automatic synchronization and report measured alignment/uncertainty honestly. Do not claim a guaranteed numeric tolerance unless later validated and explicitly approved.
-6. **Network access:** Choose option C, subject to usability: local access should be straightforward by default, with the option to enable password protection. The security design must not add unnecessary friction to ordinary local operation; exact exposure defaults and authentication flow must be specified without compromising safety.
-7. **Tournament/mat scope:** NOT DECIDED. The owner did not understand the distinction in the earlier question. Explain the practical difference and obtain an explicit answer before freezing scope. Do not assume single-mat or multi-mat support.
+6. **Network access — HISTORICAL / SUPERSEDED BY 2026-12-22:** The current binding boundary is local-network-only; no direct internet exposure, cloud access or automatic router/NAT port mapping. Password protection is optional and disabled by default with a clear same-LAN warning. Host-firewall inbound rules require clear disclosure and active approval. Other LAN clients may view live/Instant Replay but may not perform operator/admin actions.
+7. **Tournament/mat scope — HISTORICAL / SUPERSEDED BY 2026-12-22:** One active tournament at a time per PC/mat is confirmed for first release. Completed recordings remain archived; a later tournament may be started. No simultaneous multi-tournament/multi-mat management on one PC. Supervisor remains optional.
 8. **PRISM usage:** PRISM is intended to run on the mobile device or camera that sends/streams video to JudoReplayKit; it is not requested as a desktop control/production dependency. Integration should therefore focus on receiving the stream from the mobile/camera source using free capabilities. Preserve protocol-level interoperability and the no-paid-dependency requirement. OBS remains a possible free PC/Linux test source/compatibility tool where relevant, not a requirement to run PRISM on Linux.
 9. **Performance:** The owner agrees that immediate replay, independent live/recording operation and straightforward return-to-live are functional requirements now, while exact numerical timing thresholds are established after practical tests on a defined reference setup.
 
@@ -167,7 +169,7 @@ The two cameras are placed in opposite corners of the competition area to captur
 Supervisor switching between mats is **nice-to-have only**. It must not complicate the project, delay delivery or degrade the primary per-mat referee workflow. It may be omitted from the initial release. Independent per-mat operation is the baseline; multi-mat/supervisor functionality is not a core release dependency.
 
 ### Live delay and local/free operation
-- The mat referee needs live camera viewing with a selectable delay, distinct from Instant Replay. Exact delay choices/default remain open.
+- **HISTORICAL / SUPERSEDED:** Live Delay choices are 1/2/3/4/5 seconds, default 2 seconds, and the 2026-12-22 owner clarified that these represent total camera-capture-to-visible-PC delay, not an additional buffer. The delay remains independent of Instant Replay look-back.
 - Windows and Linux easy installation are confirmed priorities; ChromeOS remains conditional/exploratory.
 - Core operation must work locally without ongoing internet, account, cloud, subscription or paid component dependency after installation.
 - Accept free PRISM mobile/camera streams using free supported features and OBS interoperability on Windows/Linux. PRISM is not a required desktop host dependency and must not be claimed as Linux desktop support.
@@ -203,7 +205,7 @@ This section supersedes earlier OPEN wording where it conflicts with the decisio
 ### Slow motion
 - **CONFIRMED:** Instant Replay must support slow-motion playback as well as normal playback, pause, seek and exact frame stepping.
 - **CONFIRMED:** Slow motion must not affect live viewing, live delay, ingest or continuous recording.
-- **OPEN:** Exact selectable slow-motion speed values and audio behavior; determine through implementation feasibility and practical review, then document clearly.
+- **OPEN (limited):** Exact selectable slow-motion speed values remain for practical testing. **SUPERSEDED:** Audio behavior is not an open quality requirement; slow-motion audio is explicitly non-priority and may be muted, degraded, interrupted or disabled.
 
 ### Live delay
 - **CONFIRMED:** Live Delay choices are **1, 2, 3, 4 and 5 seconds**, with **2 seconds as the default**.
@@ -213,7 +215,7 @@ This section supersedes earlier OPEN wording where it conflicts with the decisio
 ### Storage full / write failure
 - **CONFIRMED:** Warn about low storage and stop recording in a controlled manner before the destination is completely exhausted, using a safety margin established by practical testing.
 - **CONFIRMED:** Preserve existing recordings. Never automatically delete any recording, including the oldest recording.
-- **CONFIRMED:** Any deletion requires explicit user approval of the exact scope.
+- **SUPERSEDED for first-release UI:** No in-app deletion function is included in first release. The user may delete files manually outside the app. No automatic deletion or application-initiated deletion is permitted.
 - **DERIVED:** A controlled stop must leave completed recordings accessible and must mark/classify any incomplete tail segment honestly. No fixed reserve size is approved; establish it by testing on the supported storage/reference setup.
 
 These are product decisions and requirements only. They do not select a media server, protocol, database, codec/container, browser pipeline or other implementation technology. No code or environment changes are authorized by these decisions.
@@ -229,3 +231,20 @@ These explicit owner decisions supplement and, where stated, supersede earlier w
 4. **Slow motion:** Mandatory in first-release Instant Replay. Exact selectable speeds may be determined through practical testing. Slow-motion audio is explicitly non-priority; it may be muted, degraded, interrupted or disabled. No slow-motion audio-quality or continuity requirement applies. This does not weaken the separate exact one-decoded-frame forward/backward requirement.
 
 These are product decisions, not proof of implementation feasibility, test completion or architecture approval. They do not reopen or replace OD-1–OD-4.
+
+
+## Rev.9 owner decisions — 2026-12-22 consolidated Goal 1 clarifications
+
+This section records the complete owner-approved product/security boundary for the four clarifications resolved during Goal 1. It is authoritative over any conflicting historical wording above.
+
+1. **Tournament model:** One active tournament at a time per PC/mat. Storage is selected at tournament start; both cameras record continuously; completed recordings remain in the archive; another tournament may start afterward. No simultaneous management of multiple tournaments/mats on one PC in first release.
+2. **Local network and password:** Access is limited to the local network. No direct internet exposure and no cloud access. Password protection is optional and disabled by default. When disabled, the app must clearly warn that devices on the same LAN can access it.
+3. **Router versus host firewall:** No automatic router/NAT port mapping (including UPnP/NAT-PMP). A narrowly scoped inbound Windows/Linux host-firewall allow rule is permitted only after clear explanation of purpose, app/service, protocol/port(s), network scope and security implications, followed by active user approval. No silent, blanket or pre-approved rule; no Public-network/internet scope absent separate explicit approval. Least privilege, elevation, cancellation and removal lifecycle are Goal 3 design/test items.
+4. **LAN client permissions:** Other LAN clients may view live video and Instant Replay only. They may not start/stop tournaments, change configuration or administer recordings. Operator/admin actions are restricted to the local operator PC. Detailed enforcement and behavior with password disabled must be verified in Goal 3.
+5. **Live Delay meaning:** Values 1–5 seconds (default 2) mean total elapsed delay from camera capture to visible presentation on the PC, including camera, encoder, network, ingest/playback pipeline and browser. It is not an additional buffer. Numeric tolerance and measurement acceptance remain practical Goal 2 work; claims must reflect measured delay and uncertainty.
+6. **Live-time bookmark:** Mandatory in first release; points to the media/event time represented by the displayed Live Delay view, not button-press wall-clock time, and maps to corresponding media positions for both cameras. It is a marker into continuous recordings, not a clip; no fixed pre/post-roll.
+7. **Slow motion:** Mandatory in first-release Instant Replay. Exact speed choices are established through practical testing. Audio is non-priority and may be muted, degraded, interrupted or disabled.
+8. **Deletion:** No in-app recording deletion function/UI in first release. The user may manually delete files outside the application. JudoReplayKit must never automatically delete, retention-clean, overwrite or delete recordings during low-space handling, update, uninstall, recovery or archive maintenance. Storage exhaustion must result in warning and controlled stop with recordings preserved.
+9. **OD-1–OD-4 are binding and resolved:** OD-1 source tree C:\\JudoReplayKit_Rev9_Dev\\app, isolated from PoC1; OD-2 Go backend with SQLite WAL via pure-Go modernc.org/sqlite; OD-3 a verified patched MediaMTX release is required and v1.21.3 is rejected as Rev.9 baseline; OD-4 initial validation matrix is Windows 10/11 x64 and Ubuntu 22.04/24.04 x64 with Chrome/Chromium. Exact versions and technical verification remain outstanding where applicable; these decisions are not architecture implementation approval or evidence of tests passed.
+
+These are owner-approved product/technology-direction decisions, not evidence that implementation is complete or that Goals 2/3 have passed. Goal 1 remains subject to final consolidated owner approval.
