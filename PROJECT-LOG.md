@@ -5752,3 +5752,20 @@ No deviation from the approved M1 scope is made by this entry. No claim is made 
 - The owner-approved next action remains a synthetic RTSP publisher to `rtsp://127.0.0.1:18554/jrk-poc1`. Before launch, inspect/check the intended log destination and command parameters. The Gemini, Mistral and DeepSeek reviews remain in scope; active-segment replay is still the decisive M1 gate.
 
 **Boundary:** No physical cameras, existing recordings, Production, Rev.8, firewall, PATH, registry or unrelated services were touched. No architecture change or deviation from approved M1 scope.
+
+
+## 2026-12-22 — M1 active-segment test: synthetic publisher started
+
+- Owner-approved test scope: start a local synthetic RTSP publisher only; no physical cameras or production streams.
+- FFmpeg started successfully and was still running at the 2-second process check.
+- PID: `16984`.
+- Destination: `rtsp://127.0.0.1:18554/jrk-poc1` (loopback only).
+- Synthetic inputs: `testsrc2` 640x360 at 30 fps and 1 kHz sine audio at 48 kHz.
+- Encoding: OpenH264, 800 kbps, GOP 30, yuv420p; AAC 96 kbps.
+- Duration limit: 120 seconds.
+- Logs:
+  - `PoC1/logs/M1-ActiveSegment-20261222-102852-stdout.txt`
+  - `PoC1/logs/M1-ActiveSegment-20261222-102852-stderr.txt`
+- Evidence status: process launch and running PID confirmed by PowerShell output. MediaMTX ingestion, new recording creation, active-segment listing/retrieval, and browser playback are **not yet verified**.
+- Next gate: inspect the recording directory and Playback API while this publisher is still running. No architecture change is authorized by this test.
+- Review context retained: Gemini, Mistral, and DeepSeek reviews remain part of the decision record; no new reviewer-driven scope change made.
