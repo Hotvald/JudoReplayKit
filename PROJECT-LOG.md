@@ -7983,3 +7983,34 @@ No frame-step test was run in this audit.
 - No tests were rerun, no code/configuration was changed, and no protected installation, archive or USB was accessed or modified by this audit.
 
 **Next action:** Before any new test, inspect the current local PoC1 directory and exact tool/config/process state read-only, then prepare the smallest FG-1 gap-test and FG-2 exact-frame demonstration plan. Do not repeat completed checks. Do not download/install/swap MediaMTX or alter PoC1 files until the exact local state and a safe non-overwriting test location are established. Continue to keep Gemini, Mistral, DeepSeek and Claude review context available; reviewer proposals remain advisory and do not replace owner decisions.
+
+
+## 2026-12-22 — Owner-provided local inventory: Rev.9 app directory now exists; PoC1 services idle
+
+**Source:** Owner-provided PowerShell output in the project conversation. **Inspection type:** Read-only inventory. The output is partially width-truncated for long filenames and does not include a recursive listing of the `app` directory.
+
+### Verified observations from the supplied output
+
+- Workspace root: `C:\JudoReplayKit_Rev9_Dev`.
+- Workspace root now contains:
+  - `app`
+  - `JudoReplayKit_Rev9_PoC1_Preflight`
+  - `PoC1`
+- This is new evidence relative to the earlier 2026-12-22 inventory entry, which reported only the preflight and PoC1 directories and no application source files. The earlier conclusion that no app directory/source had been located is therefore superseded as to directory existence. The current `app` directory's contents, origin, completeness, and relationship to the approved Rev.9 implementation plan are **not yet verified**.
+- PoC1 still contains its prior logs, media test assets, MediaMTX configurations, recordings/output directories, tool downloads and installed tools. The prior M1 ActiveReplay media file and logs are still listed.
+- The installed PoC1 MediaMTX executable remains at `C:\JudoReplayKit_Rev9_Dev\PoC1\tools\installed\mediamtx\mediamtx.exe`; its version was not queried in this inventory. Historical evidence identifies the PoC1 version as v1.21.3. No replacement is authorized.
+- The MediaMTX executable under PoC1 was listed; no additional executable identity/version/hash check was performed in this step.
+- `Get-Process mediamtx, ffmpeg` returned no rows: no such processes were observed running at the time of the supplied inventory.
+- `Get-NetTCPConnection` filtered to TCP listening ports 18554 and 19996 returned no rows: neither PoC1 listener was observed listening at the time of the supplied inventory.
+- The recursive PoC1 listing shows the existing evidence files and test folders. Several long paths were truncated by PowerShell's table formatting; exact names/sizes/timestamps must be obtained with an untruncated read-only listing only if needed.
+- The supplied command did **not** enumerate `C:\JudoReplayKit_Rev9_Dev\app` contents. It therefore does not establish whether the app directory contains source, generated output, an empty scaffold, or an integrated runnable application.
+
+### Impact on Goal 2 status and next action
+
+- Goal 2 remains **IN PROGRESS**.
+- Existing PoC1 evidence remains reusable; no completed test was repeated.
+- FG-1 and FG-2 remain open; no new tests were run.
+- MediaMTX v1.22.1 remains only an external candidate; no binary was downloaded, installed, selected or approved.
+- Goal 3 remains **NOT STARTED / NOT AUTHORIZED**; integrated application coding remains unauthorized.
+- Next action: perform a bounded, read-only inventory of the `app` directory (relative paths, file sizes, timestamps and relevant source/config filenames), and inspect its Git status/provenance if available. Do not execute files, install dependencies, launch services, edit source, or touch protected installations/USB. Then reconcile the discovered contents with the approved OD-1 location and Goal 2's feasibility needs.
+- No local files, services, processes, configurations, recordings, protected folders or USB contents were changed by this step.
