@@ -7849,3 +7849,29 @@ These are not answered clearly enough by the current approved wording. Do not in
 - No application code, PoC, protected installation, archive or USB was modified.
 
 **Next action:** Present the numbered consolidated Goal 1 baseline for the owner's explicit approval. Do not start Goal 2 or coding before that approval.
+
+## 2026-12-22 — OWNER APPROVAL: Goal 1 closed; Requirements Baseline v0.6 approved
+
+**Owner action:** The owner explicitly approved the consolidated REV9-REQUIREMENTS-DRAFT.md version 0.6 together with the corresponding current DECISIONS.md as the final Goal 1 requirements baseline.
+
+**Approved source versions (exact content SHAs at approval):**
+- REV9-REQUIREMENTS-DRAFT.md v0.6 — 037cdfa26411d7c17942455abd303c074f13978b
+- DECISIONS.md — b9e7869f29cc99ba3c9e53b5b6da8c34709685f8
+- Supporting review package v1.1 — REV9-GOAL1-REVIEW-PACKAGE.md, content SHA 5d49ba8ba6a67143ea2523e65cd9757ae77ca86e
+
+**Approval scope and boundary:**
+- Goal 1 — lock the necessary first-release requirements baseline — is **APPROVED – CLOSED**.
+- This approval covers the product requirements and the already binding OD-1–OD-4 owner decisions as documented. It does not claim that technical feasibility, performance, patched MediaMTX selection, dependency versions, or implementation have been proven.
+- The owner-approved clarifications remain binding: one active tournament per PC/mat; local-network-only access; optional password off by default with LAN warning; host-firewall rules only after clear disclosure and active approval; LAN clients view-only for live/Instant Replay; total capture-to-visible-PC Live Delay; mandatory live-time bookmarks and exact decoded-frame stepping; no in-app deletion in first release; no automatic deletion/cleanup/overwrite.
+- Any future change to an approved requirement requires explicit owner approval and a documented change. Goal 1 must not be reopened by routine reviewer suggestions or uncertainty; reopening requires a concrete new technical blocker, safety/security issue, conflicting evidence, or owner-approved change.
+
+**Next authorized stage:** Goal 2 — close only the critical technical risks defined in the approved three-goal plan: FG-1 replay during active recording (reuse existing PoC1 evidence and test only outstanding parts); FG-2 exact one-decoded-frame stepping (demonstrate actual decoded-frame advancement, not time seeking); and verification/selection of a patched MediaMTX release (v1.21.3 remains rejected). Reuse existing evidence and do not repeat completed PoC tests without a specific documented reason.
+
+**Not authorized by this approval:** Goal 3, integrated Rev.9 application coding, changes to protected installations/archives, or USB operations. Goal 3 may begin only after Goal 2 is documented complete and explicitly approved by the owner. Integrated application coding may begin only after Goal 3 is documented complete and explicitly approved by the owner.
+
+**Status after this entry:**
+- Goal 1: **APPROVED – CLOSED**.
+- Goal 2: **NOT STARTED** (now the next authorized goal).
+- Goal 3: **NOT STARTED**.
+- Integrated Rev.9 application coding: **NOT AUTHORIZED**.
+- Reviewers: Gemini, DeepSeek and Claude reviewed v0.5; Mistral was skipped this round due to quota exhaustion. No reviewer is represented as having reviewed or approved v0.6.
