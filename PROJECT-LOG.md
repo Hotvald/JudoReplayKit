@@ -6062,3 +6062,61 @@ Before proposing any command or test:
 The next action is not another media-server test. It is to reconcile the implementation plan and locate/establish the approved isolated Rev.9 application source tree, using read-only discovery first. Once the source exists and is identified, inspect it before planning only the still-open in-app acceptance gates above.
 
 **Reviewer continuity:** Gemini, Mistral and DeepSeek reviews remain in the project context. This audit makes no new architecture choice and does not change the approved Rev.9 requirements or M1 scope.
+
+# CURRENT STATUS AND STORAGE INDEX — 2026-12-22
+
+This section is the current operational snapshot. If it conflicts with older historical entries below, use this section for the current state and consult the dated history for evidence and chronology. Update this section whenever status or canonical storage locations change.
+
+## Current project status
+
+- Project: JudoReplayKit Rev.9, independent implementation from scratch; not a repair or continuation of Rev.8.
+- Current phase: PoC1 media-pipeline validation completed; locating and establishing the approved, isolated Rev.9 application source is the next task.
+- Rev.9 application source: NOT FOUND / NOT VERIFIED as of 2026-12-22. No approved Rev.9 app source tree has been identified in the local Rev.9 workspace, the GitHub repository root, or the user Desktop/Documents/Downloads search described in the 2026-12-22 session.
+- No application coding, installation, or architecture change is approved by this status entry.
+- MediaMTX / FFmpeg PoC1 tests already completed are recorded in the test history and duplicate-test prevention register below. Do not rerun them unless a documented change, regression, materially different condition, or explicit acceptance evidence requirement justifies it.
+- Remaining principal gates: locate/establish approved Rev.9 app source; in-app live view/replay overlay; in-app pause/seek/slow motion; bookmark timestamp and persistence; configurable recording folder; two-camera/sync behavior; live-delay design/validation; non-interference, stability/recovery, storage-full, portability, security and release/licensing gates. See the detailed dated entries and TEST-LOG.md.
+
+## Canonical storage and location register
+
+| Item | Exact location | Status / handling |
+|---|---|---|
+| Rev.9 development workspace | `C:\JudoReplayKit_Rev9_Dev` | Owner-confirmed isolated Rev.9 workspace. |
+| Rev.9 PoC1 workspace | `C:\JudoReplayKit_Rev9_Dev\PoC1` | Active PoC1 work area. |
+| Rev.9 preflight folder | `C:\JudoReplayKit_Rev9_Dev\JudoReplayKit_Rev9_PoC1_Preflight` | Setup/preflight material; not the app source. |
+| MediaMTX executable | `C:\JudoReplayKit_Rev9_Dev\PoC1\tools\installed\mediamtx\mediamtx.exe` | Installed PoC1 test tool. |
+| Recording test configuration | `C:\JudoReplayKit_Rev9_Dev\PoC1\tests\mediamtx-local\mediamtx-test.yml` | PoC1 test configuration. |
+| Playback test configuration | `C:\JudoReplayKit_Rev9_Dev\PoC1\tests\mediamtx-local\mediamtx-playback.yml` | PoC1 test configuration. |
+| PoC1 test recordings | `C:\JudoReplayKit_Rev9_Dev\PoC1\tests\mediamtx-local\recordings\jrk-poc1` | Synthetic PoC1 recordings; not application source. |
+| PoC1 logs | `C:\JudoReplayKit_Rev9_Dev\PoC1\logs` | Test logs. |
+| Rev.9 preflight ZIP | `C:\Users\otval\Downloads\JudoReplayKit_Rev9_PoC1_Preflight_v0.1.zip` | Inspected 2026-12-22; contains README and preflight script only. |
+| Rev.9 tool setup ZIP | `C:\Users\otval\Downloads\JudoReplayKit_Rev9_PoC1_Tool_Setup_v0.1.zip` | Inspected 2026-12-22; contains README and tool-download script only. |
+| Rev.8 review ZIP (Desktop) | `C:\Users\otval\Desktop\JudoReplayKit_Rev8_Review_20261108-120408.zip` | Historical Rev.8 material; NOT Rev.9 source. |
+| Rev.8 sanitized review folder | `C:\Users\otval\Downloads\JudoReplayKit_Rev8_Review_SANITIZED_20261108 (1)` | Contains Rev.8 app files; do not treat as Rev.9 baseline. |
+| Older UI update folder | `C:\Users\otval\Downloads\JudoReplayKit_UI_Update\JudoReplayKit_UI_Update\Payload` | Older update payload; not verified/approved as Rev.9. |
+| Older updated package folder | `C:\Users\otval\Downloads\JudoReplayKit_updated\JudoReplayKit` | Older application package; not verified/approved as Rev.9. |
+| Public project documentation repository | `https://github.com/Hotvald/JudoReplayKit` | Shared project documentation for ChatGPT, Gemini, DeepSeek, Mistral and other reviewers. |
+| Main project log | `https://github.com/Hotvald/JudoReplayKit/blob/main/PROJECT-LOG.md` | Canonical shared chronological log and current status index. |
+| AI handoff | `https://github.com/Hotvald/JudoReplayKit/blob/main/AI-HANDOFF.md` | Shared handoff/context document. |
+| Test log | `https://github.com/Hotvald/JudoReplayKit/blob/main/TEST-LOG.md` | Test history and evidence. |
+| Decisions | `https://github.com/Hotvald/JudoReplayKit/blob/main/DECISIONS.md` | Project decisions. |
+| Known issues | `https://github.com/Hotvald/JudoReplayKit/blob/main/KNOWN-ISSUES.md` | Open issues and constraints. |
+
+## Protected locations — do not modify or use as Rev.9 source
+
+- `D:\JudoReplayKit` — production/legacy installation; protected and must remain untouched.
+- `D:\JudoReplayKit_Rev8_Test` — protected Rev.8 test installation; must remain untouched.
+- `D:\JudoReplayKit_Arkiv` — historical archive on USB; do not alter.
+- USB drive was previously identified as `D:` with volume label `UNTITLED`. Its presence or contents do not authorize copying, launching, editing, moving, or deleting anything.
+- Rev.8 source and update packages found under Desktop/Downloads are historical material and must not be silently promoted to the Rev.9 baseline.
+
+## Source discovery record — 2026-12-22
+
+- Read-only inventory of `C:\JudoReplayKit_Rev9_Dev` found the preflight and PoC1 folders but no application source files with extensions .html, .js, .css, .json, .ts, .tsx or .jsx in the searched scope.
+- Read-only search of Desktop, Documents and Downloads found the archives and folders listed above. The app files found were in Rev.8 or older update packages, not verified Rev.9 source.
+- Read-only ZIP inspection confirmed that `JudoReplayKit_Rev9_PoC1_Preflight_v0.1.zip` contains only `README.md` and `scripts/00-PoC1-Preflight.ps1`; `JudoReplayKit_Rev9_PoC1_Tool_Setup_v0.1.zip` contains only `README.md` and `scripts/01-Download-PoC1-Tools.ps1`.
+- No archive was extracted and no local files were modified during these inspections.
+- Next action: inspect GitHub branches and repository history read-only for a possible Rev.9 application source. Do not assume one exists until verified.
+
+## Documentation maintenance rule
+
+At the end of each material work session, update this current status/storage index and the relevant dated history/test/decision documents in the same project documentation workflow. Record exact paths, whether a location is verified or merely a candidate, what was inspected, what was changed, and what remains unknown. Keep Gemini, DeepSeek and Mistral review context available; do not claim their approval unless a review actually occurred.
