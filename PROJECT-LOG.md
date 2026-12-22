@@ -6746,3 +6746,58 @@ These public-source checks do not replace pinned-version source audits, reproduc
 - Integrated M1 acceptance: **NOT STARTED / NOT PASSED**.
 - Production readiness: **NOT READY**.
 
+
+
+---
+
+## 2026-12-22 — Initial public-source verification after OD-1–OD-4 approval
+
+**Purpose:** Begin the technical verification work required by the approved architecture direction. This is a public-source review only. No local binary was downloaded, no checksum was independently recomputed, no Rev.9 source code was built, and no integration/runtime test is claimed.
+
+### MediaMTX release candidate: v1.23.0
+
+- The official GitHub Releases API for `bluenviron/mediamtx` identified **v1.23.0**, published 2026-12-21, as the latest stable release at the time of this check: https://github.com/bluenviron/mediamtx/releases/tag/v1.23.0
+- The release provides official Windows x64 ZIP and Linux x64 tar.gz assets, plus a `checksums.sha256` file.
+- GitHub release metadata reported these SHA-256 digests for the two platform archives:
+  - `mediamtx_v1.23.0_windows_amd64.zip`: `4bd2a2d5347c9644faa1479aacfb6bd7d376870f4b27a60de829ac8d3c5a1534`
+  - `mediamtx_v1.23.0_linux_amd64.tar.gz`: `cd82c51ba450f2a495a54e3a2780c63cfe06fc2686ef453171b71759f1c30bbc`
+- The release notes list several directly relevant changes: safer/bounded fragmented-MP4 playback parsing for `/get`; improved agreement between `/list` and `/get` for fragments still being written; browser pause/resume support for recording downloads; H.264 recordings beginning with audio-only data; tighter URL validation and cross-origin POST checks; and protection of backup files during recording cleanup.
+- The security advisory GHSA-wfrm-qvx9-vhqc states affected MediaMTX versions are `>=0.23.0,<1.21.4`, with patched versions `>=1.21.4`. Therefore v1.23.0 is beyond the stated patched-version threshold: https://github.com/bluenviron/mediamtx/security/advisories/GHSA-wfrm-qvx9-vhqc
+- The v1.23.0 source `go.mod` declares `go 1.27.0`. The official Go downloads page currently lists Go 1.27.5 as stable. A compatible Go toolchain is therefore available from the official Go distribution.
+- **Assessment:** v1.23.0 is the leading Rev.9 MediaMTX candidate and is materially preferable to the old v1.21.3 PoC version for the proposed replay/recording integration. It is **not yet declared the final selected production dependency**: archive download, independent SHA-256 comparison against the official checksum file, binary version/build inspection, configuration migration review and PoC1-derived regression tests are still required. No claim is made that the release notes prove Rev.9 behavior.
+
+### Go + modernc.org/sqlite candidate details
+
+- The public package documentation reports `modernc.org/sqlite` v1.64.0, published 2026-12-01, with BSD-3-Clause as the module's primary license: https://pkg.go.dev/modernc.org/sqlite
+- The v1.64.0 tagged `go.mod` declares `go 1.26.0` and requires `modernc.org/libc v1.80.1`, along with its other direct dependencies. The SQLite project documentation explicitly warns consumers to use the exact `modernc.org/libc` version declared by that SQLite release; do not independently upgrade libc.
+- The package is a pure-Go (no cgo) SQLite driver. Its published supported-platform list includes Windows/amd64 and Linux/amd64, matching the initial x64 matrix.
+- License diligence must cover more than the module's primary BSD-3-Clause label: its own documentation describes bundled/transpiled SQLite and sqlite-vec code and a third-party license inventory, plus the transitive Go module dependency graph. A release SBOM and notices must be retained for the app's dependency bundle.
+- **Assessment:** v1.64.0 is a concrete candidate for the approved Go + SQLite direction, not yet a final pinned dependency. Before pinning, check whether a newer non-retracted tag exists, inspect its exact `go.mod`, preserve the matching libc version, inspect its full license/SBOM inventory, and compile/test it on both Windows/amd64 and Linux/amd64. Exercise WAL mode, concurrent access, process restart, backup and recovery. The project should explicitly bound `database/sql` connection pools rather than relying on unbounded defaults.
+
+### Sources checked
+
+- MediaMTX v1.23.0 official release and assets: https://github.com/bluenviron/mediamtx/releases/tag/v1.23.0
+- MediaMTX v1.23.0 source `go.mod`: https://github.com/bluenviron/mediamtx/blob/v1.23.0/go.mod
+- MediaMTX security advisory: https://github.com/bluenviron/mediamtx/security/advisories/GHSA-wfrm-qvx9-vhqc
+- Official Go downloads: https://go.dev/dl/
+- modernc.org/sqlite package and license/platform notes: https://pkg.go.dev/modernc.org/sqlite
+- modernc.org/sqlite v1.64.0 tagged `go.mod`: https://github.com/modernc-org/sqlite/blob/v1.64.0/go.mod
+- modernc.org/libc compatibility warning: https://pkg.go.dev/modernc.org/libc
+
+### Next technical actions
+
+1. On the development PC, download MediaMTX v1.23.0 Windows x64 and verify its SHA-256 against the official release checksum file and GitHub release asset digest. Preserve the checksum file and verification output in the evidence directory.
+2. Inspect the v1.23.0 default configuration and compare all settings needed by PoC1/Rev.9; do not blindly copy the old PoC YAML.
+3. Inspect the modernc.org/sqlite version list for the newest suitable non-retracted tag, then capture that tag's `go.mod`, matching `modernc.org/libc` version, license files and SBOM.
+4. Create only a minimal isolated Go/SQLite verification program under the approved Rev.9 `app` source root after confirming the exact local workspace state; test Windows first and Linux in the approved test environment.
+5. Keep all test outputs, exact versions, commands and results in the evidence area and update this log. No full application implementation or M1 acceptance is claimed by this source review.
+
+### Status
+
+- OD-1 through OD-4 remain **OWNER-APPROVED**.
+- MediaMTX v1.23.0: **LEADING CANDIDATE / LOCAL INTEGRITY AND COMPATIBILITY VERIFICATION PENDING**.
+- modernc.org/sqlite v1.64.0: **CANDIDATE / NEWEST-TAG, DEPENDENCY, LICENSE AND BUILD VERIFICATION PENDING**.
+- Integrated Rev.9 application: **NOT BUILT / NOT VERIFIED AS EXISTING**.
+- Integrated M1 acceptance: **NOT STARTED / NOT PASSED**.
+- Production readiness: **NOT READY**.
+
