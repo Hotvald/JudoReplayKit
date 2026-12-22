@@ -7798,3 +7798,54 @@ These are not answered clearly enough by the current approved wording. Do not in
 - Any future in-app deletion capability is outside first-release scope and would require a separately approved scope change. This decision does not authorize the application to delete files as part of uninstall, update, recovery or archive maintenance.
 
 **Status:** All four owner clarifications identified in the Goal 1 cross-review audit are now CLOSED: host-firewall rule consent, total capture-to-display meaning of Live Delay, restricted LAN-client operational authority, and no in-app deletion UI in first release. This closes the outstanding owner-clarification round only; Goal 1 is not yet approved/closed. The previously audited wording/test corrections still need to be applied in a controlled revision to the requirements and decision documents, followed by verification and explicit owner approval of the consolidated Goal 1 baseline. Goal 2/3 work and integrated application coding remain NOT STARTED / NOT AUTHORIZED.
+
+
+## 2026-12-22 — Goal 1 controlled consolidation completed: Requirements Draft 0.6
+
+**Purpose:** Apply the previously completed cross-review source audit and the four explicit owner clarifications as one controlled document revision. The audit was reused; the source audit was not repeated from scratch.
+
+### Owner clarifications incorporated
+1. Host firewall: a narrowly scoped inbound Windows/Linux host-firewall rule is permitted only after clear disclosure and active owner/user approval; no silent or blanket rule. No automatic router/NAT mapping.
+2. Live Delay: 1–5 seconds (default 2) means total camera-capture-to-visible-PC delay, not an additional buffer. Numeric tolerance remains practical Goal 2 work.
+3. LAN clients: other LAN devices may view live and Instant Replay only; tournament start/stop and administration remain restricted to the local operator PC.
+4. Deletion: no in-app recording deletion function/UI in first release. Manual file deletion by the user outside the application is permitted. No automatic or application-initiated deletion/cleanup/overwrite is permitted.
+
+### Requirements corrections applied
+- Version advanced from 0.5 to 0.6; Draft 0.4 approval history retained and correctly distinguished from architecture/implementation approval.
+- Section 13 no longer lists backend language, database or media server as OPEN. It records binding OD-1–OD-4 and leaves exact dependency versions, patched MediaMTX candidate, protocols/media formats, installer and remaining implementation details for Goals 2/3 verification.
+- Section 4.1 defines Live Delay as total capture-to-visible-PC delay; numeric tolerance/measurement acceptance remains open for practical testing.
+- Section 14 makes exact one-decoded-frame stepping unconditional.
+- AT-020 now verifies Replay interval independence from Live Delay across settings and records PTS/frame boundary evidence for Goal 2 deterministic boundary definition.
+- AT-036 is unconditional and verifies live-time bookmark mapping to the actually displayed delayed media/event time and both camera mappings.
+- AT-038 covers sequential tournament A/archive retention/retrieval/B operation.
+- AT-044 verifies absence of an in-app delete function and preservation of recordings across application lifecycle operations.
+- AT-064 includes password-off default and LAN warning, view-only LAN client permissions, password-on enforcement, local-only exposure, no router/NAT mapping, and active consent before host-firewall rule creation. Deeper endpoint/auth/path security remains Goal 3.
+- Gate Register resolved items updated for slow-motion audio non-priority, OD-1–OD-4 and 2026-12-22 owner clarifications.
+- Section 17 explicitly excludes in-app deletion in first release; Section 18 preserves the Draft 0.4 history and adds the v0.6 change summary.
+
+### DECISIONS.md reconciliation
+- Historical conflicting wording is explicitly marked as historical/superseded, including retention/deletion UI assumptions, fixed bookmark pre/post-roll, network access, tournament scope, Live Delay and slow-motion audio.
+- Added a consolidated 2026-12-22 owner-decision section containing all four clarifications and OD-1–OD-4.
+- Historical text is retained for traceability; later explicit decisions and Requirements Draft 0.6 control.
+
+### Review package
+- Rebuilt REV9-GOAL1-REVIEW-PACKAGE.md as package version 1.1 with the complete Requirements Draft 0.6 followed by the complete current DECISIONS.md.
+- Exact embedded-text verification passed for both source documents. Package order remains review brief, full requirements, full decisions.
+- Earlier Gemini, DeepSeek and Claude reviews were performed against v0.5; they are not represented as reviews of v0.6. Mistral was skipped this round due to quota exhaustion. No new reviewer response is claimed.
+
+### GitHub source verification
+- REV9-REQUIREMENTS-DRAFT.md v0.6 content SHA: 037cdfa26411d7c17942455abd303c074f13978b
+- DECISIONS.md content SHA: b9e7869f29cc99ba3c9e53b5b6da8c34709685f8
+- REV9-GOAL1-REVIEW-PACKAGE.md v1.1 content SHA: 5d49ba8ba6a67143ea2523e65cd9757ae77ca86e
+- Verification checks passed: v0.6 version marker; total Live Delay definition; no in-app delete UI; AT-038 and AT-044; unconditional exact frame stepping and live bookmark; removal of backend/database/media server from OPEN; historical supersession markers; exact package embedding of both current source documents; owner decisions present in this log.
+
+### Status and authorization
+- All four Goal 1 owner clarifications: CLOSED.
+- Cross-review source corrections: APPLIED in controlled v0.6 revision.
+- Requirements and decision documents: updated and verified.
+- Goal 1: **EVIDENCE READY — AWAITING OWNER APPROVAL** of the consolidated Requirements Draft 0.6 and corresponding DECISIONS.md.
+- Goal 2 and Goal 3: NOT STARTED.
+- Integrated Rev.9 application coding: NOT AUTHORIZED.
+- No application code, PoC, protected installation, archive or USB was modified.
+
+**Next action:** Present the numbered consolidated Goal 1 baseline for the owner's explicit approval. Do not start Goal 2 or coding before that approval.
