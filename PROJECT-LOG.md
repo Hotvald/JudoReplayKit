@@ -5873,3 +5873,15 @@ Gemini, Mistral and DeepSeek reviews remain in the project decision context. The
 - **Not verified:** Actual browser playback, active-segment retrieval while recording is ongoing, replay controls (pause/seek/slow motion), bookmarks, or persistence. The M1 active-segment replay gate remains open.
 - No recording or configuration was changed by the decode test. Gemini, Mistral and DeepSeek remain in the project review context.
 - **Next:** Browser playback validation of this archived MP4, followed by a separately controlled active-segment replay test. No architecture change is approved by these results.
+
+
+## 2026-12-22 — Browser playback of retrieved archived MP4 passed
+
+**Source:** User-observed result in browser.
+
+- Opened `PoC1/logs/M1-PlaybackGet-20261222-1045.mp4` directly in a desktop browser.
+- User observed the expected synthetic test pattern (moving colorful test image) and continuous tone, and confirmed seeking forward and backward works.
+- **Verified:** Browser can open and play the retrieved archived MP4; basic seeking works on this archived file. This is a browser-level check in addition to the prior successful HTTP `/list` and `/get`, FFprobe inspection, and full FFmpeg decode (exit code 0).
+- **Not verified:** Browser playback from a segment while MediaMTX is actively recording; the full in-app live/replay overlay; pause/seek/slow-motion controls in the app; bookmarks/persistence; recording-folder configuration and no-auto-delete behavior.
+- No application, server, or configuration changes were made during this browser check.
+- **Next:** Proceed to the controlled active-recording-segment replay test, which remains the decisive M1 technical gate. Keep the existing approved architecture; do not silently introduce a rolling-buffer alternative.
