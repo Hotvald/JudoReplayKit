@@ -6621,3 +6621,18 @@ Stop and ask the owner before: changing a confirmed product requirement; making 
 ### Handover acceptance
 
 A new AI or engineer reading this entry must understand that implementation may now begin in a clean isolated Rev.9 source tree, but must not mistake that authorization for blanket approval of all draft requirements or architecture choices. The first work is a traceable readiness/architecture/vertical-slice plan followed by controlled implementation and real acceptance testing—not another repetition of completed PoC1 baseline tests and not a claim that the final app already exists.
+
+
+---
+
+## 2026-12-22 — Clarification of Testlog.pdf purpose and Gemini review input
+
+**Owner clarification (2026-12-22):**
+- The owner supplied `Testlog.pdf` specifically to show ChatGPT the material that had been sent to Gemini for review.
+- `Testlog.pdf` must therefore be treated as a record/context of the Gemini submission, not as the authoritative continuously maintained project log and not as a replacement for `PROJECT-LOG.md`.
+- Its 261-page content is a historical snapshot of the material submitted to Gemini. It does not contain the latest owner authorization/log entry already recorded in this repository; absence of those later entries is expected from the snapshot timing and must not be interpreted as a reversal of the current owner decision.
+- Use the PDF to understand what Gemini was asked to review and what project context Gemini received. When assessing Gemini's response, compare it against that submitted material and the current authoritative project state.
+- Continue maintaining this `PROJECT-LOG.md` as the authoritative, self-contained project record. Record material reviewer inputs (Gemini, Mistral, DeepSeek, and Claude if/when a response is received), owner decisions, implementation changes, test evidence, deviations, unresolved questions, and next actions.
+- Do not infer that Claude has reviewed anything until an actual Claude response is received. Do not treat reviewer suggestions as owner approval.
+
+**Status clarification:** The uploaded PDF is evidence of the Gemini handoff context; it is not itself a new technical test result, implementation approval, architecture decision, or change to the Rev.9 build status. The integrated Rev.9 application remains **NOT BUILT / NOT VERIFIED AS EXISTING** until actual implementation and test evidence establish otherwise.
