@@ -7327,3 +7327,36 @@ M1 ActiveReplay giver **positiv, men afgrænset PoC1-evidens** for, at MediaMTX 
 **Sikkerhedsnote:** En playback-adgangskode blev tidligere delt i samtalen i klartekst. Hemmeligheden gengives ikke her. Den skal behandles som eksponeret og roteres, før PoC1 Playback igen bruges. Ingen credential-værdi er tilføjet til projektloggen.
 
 **Næste handling:** Fortsæt med FG-1-protokollen ved at definere en særskilt måling af det krævede lookback-interval, faktisk hentet medietidsrum og replay under fortsat livevisning. Genbrug den eksisterende M1-test som historisk evidens; gentag den ikke uden en konkret ny testhypotese.
+
+
+## 2026-12-22 — Målplan godkendt og Mål 1: ejerafklaringer
+
+### Bindende arbejdsplan
+Owner approved the optimized three-goal plan on 2026-12-22. Work proceeds sequentially:
+1. Goal 1 — lock only first-release requirements still genuinely open; reuse the previously approved Requirements Draft 0.4 and correct its contradictory status documentation.
+2. Goal 2 — close only critical technical risks (FG-1 active-recording replay and FG-2 exact decoded-frame stepping), reusing existing evidence and testing only gaps.
+3. Goal 3 — lock the minimum implementation foundation and submit the evidence package for explicit owner approval before integrated application coding.
+No goal may begin until the preceding goal is documented complete and explicitly approved by the owner. No integrated Rev.9 application code before Goal 3 approval. Closed decisions and completed tests are not reopened or repeated without a concrete, documented blocker, security issue, conflicting evidence, or owner-approved change.
+
+### Goal 1 — owner decisions recorded 2026-12-22
+**G1-SESSION — first-release tournament/session model: APPROVED – CLOSED**
+- One active tournament/session at a time per PC/mat in the first release.
+- The user selects the storage location when starting the tournament.
+- Both cameras record continuously during the tournament.
+- Recordings from a completed tournament remain in the archive.
+- A subsequent tournament may be started after the current tournament ends.
+- No simultaneous management of multiple mats or tournaments on one PC in the first release.
+- This is a first-release scope decision; it does not change the existing per-mat two-camera core requirement.
+
+**G1-NETWORK — local network access and security defaults: APPROVED – CLOSED**
+- Access is limited to the local network; no direct internet exposure.
+- No cloud access and no automatic port opening.
+- Password protection is optional and disabled by default to keep ordinary local operation straightforward.
+- The application must clearly warn that devices on the same local network can access it while password protection is disabled.
+- Implementation must preserve the local-only boundary; optional authentication must not silently enable external exposure.
+
+### Goal 1 status
+Goal 1 remains IN PROGRESS. The two decisions above close only their respective open items; they do not constitute approval of the complete Goal 1 baseline or authorization to begin Goal 2. Existing approved requirements and OD-1–OD-4 remain binding and are not reopened. Remaining first-release questions must be handled one at a time with the owner. The historical 2026-11-08 approval of Requirements Draft 0.4 remains authoritative; contradictory later status text must be corrected without deleting historical entries.
+
+### Approval boundary
+The owner approved the three-goal plan and the two specific Goal 1 decisions above on 2026-12-22. No approval is implied for unresolved Goal 1 items, Goal 2, Goal 3, implementation details not stated above, or application coding.
