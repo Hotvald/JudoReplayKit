@@ -6539,3 +6539,30 @@ The owner can either identify one specific additional non-protected location exp
 ### Handover acceptance
 
 A new engineer/AI reading this entry can determine exactly what was tested, why those tests did not require app source, which source materials were positively identified as Rev.8, why no integrated Rev.9 source is currently verified, what remains unknown, which paths/packages are protected from reuse, and what owner decision is required next.
+
+## 2026-12-22 — Owner confirmation: no known new Rev.9 application has been built
+
+### Source and authority
+
+The owner stated: “vi har mig bekendt ikke lavet en ny app version 9” (“to the owner's knowledge, we have not made a new app version 9”). This is an owner recollection/confirmation, not a filesystem test. It is consistent with the source-discovery inventories and saved source materials recorded above.
+
+### Status clarification
+
+The project must not be described as an existing Rev.9 application. The accurate status is:
+
+- Rev.9 has an existing isolated PoC1 development/test workspace.
+- The FFmpeg/MediaMTX media pipeline and retrieval/playback components have been exercised through synthetic/test workflows.
+- No integrated Rev.9 application UI/source tree has been identified, and the owner does not recall a new Rev.9 app having been built.
+- The integrated Rev.9 application is therefore **NOT BUILT / NOT VERIFIED AS EXISTING**. This is stronger and more useful as a project planning status than continuing to search on the assumption that a completed app exists, while still not claiming that every possible storage location has been searched.
+
+### Test interpretation
+
+Previously passed media-pipeline tests remain valid for the specific isolated test conditions. They do not constitute an app build, app integration test, or user acceptance test. Do not describe Rev.9 as a functioning app or imply that in-app replay, bookmarks, or app UI have passed.
+
+### Next work boundary
+
+Treat the integrated M1 application as future work, not as a missing known artifact. Before implementation, the owner must explicitly approve creation of a clean isolated source tree and approve the concrete minimal implementation proposal. No framework, architecture, source import, or file creation is authorized by this status clarification alone. Preserve Rev.8 and production paths. Gemini, Mistral, and DeepSeek remain previous reviewers; this owner clarification is not a new reviewer approval.
+
+### Handover
+
+A new engineer/AI should begin from the existing PoC1 workspace and its verified media-pipeline evidence, understand that the integrated Rev.9 app is not known to have been built, avoid searching indefinitely for a presumed finished app, and obtain owner approval before creating the M1 application source.
