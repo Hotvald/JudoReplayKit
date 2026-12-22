@@ -5898,3 +5898,16 @@ Gemini, Mistral and DeepSeek reviews remain in the project decision context. The
 - Listed existing `jrk-poc1` recording files; 14 files were present (2 from Nov 18 and 12 from Dec 22); no deletion or overwrite was performed during this inspection.
 - **Verified from configuration:** 10-second fMP4 segments, 1-second recording parts, automatic deletion disabled. **Not verified:** Whether the separate Playback service can enumerate/retrieve a segment while it is still being written; the configured part duration alone does not establish that capability.
 - **Next:** Inspect the existing playback-server configuration read-only, then run a bounded active-recording test using the already-approved local synthetic stream and existing server settings. No configuration change or architecture change is authorized by this inspection.
+
+
+## 2026-12-22 — Read-only inspection of Playback server configuration
+
+**Source:** User-provided PowerShell output.
+
+- Inspected `PoC1/tests/mediamtx-local/mediamtx-playback.yml` without changing it.
+- Confirmed Playback enabled on `127.0.0.1:19996`; RTSP/RTMP/HLS/WebRTC/SRT/MoQ disabled in this service.
+- Playback service is configured for path `jrk-poc1`, and its recording path points to the same PoC1 recording directory used by the Recording service. Playback server process PID observed listening on port 19996: `20300`.
+- Playback authentication is restricted to localhost addresses and the `playback` permission for `jrk-poc1`. The credential value was exposed in user-provided terminal output; intentionally not copied into this log. Treat it as compromised and rotate after the current isolated test, with user approval before any config change.
+- **Verified from configuration:** Playback service is enabled and targets the expected path/storage directory. **Not verified:** Whether the service can enumerate or serve an in-progress segment while Recording is writing it.
+- No config, process, or recording files were changed by this inspection.
+- **Next:** Run a bounded active-recording test using the existing synthetic publisher and existing local services. Do not change architecture or configuration as part of this test.
