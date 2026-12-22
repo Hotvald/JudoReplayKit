@@ -8093,3 +8093,48 @@ The owner expressly approved the complete document titled **“JUDOREPLAYKIT REV
 - This approval adds governance controls; it does not amend technical requirements or prior owner decisions.
 
 **Approval evidence:** The owner's unqualified “godkendt” response explicitly approved the complete 17-section protocol. No additional interpretation or expansion of that approval is made here.
+
+
+## 2026-12-22 — Owner acceptance of FG-2 test protocol; prohibition on repeating completed tests
+
+**Source:** Owner's explicit responses in the project conversation: “ok” to the FG-2 test protocol, followed by the instruction “der må ikke gentestes” (“tests must not be repeated”).  
+**Protocol status:** **ACCEPTED AS THE FG-2 TEST BASIS**. This acceptance does not authorize test execution, downloads, installations, creation of test assets/harnesses, or source-code changes.  
+**Binding clarification:** **NO RE-TESTING OF COMPLETED TESTS.** Existing completed PoC1 checks and their recorded evidence must be reused. They must not be rerun merely to reconfirm, refresh, reproduce, or fill documentation. A repeat may not be initiated on the assistant's own judgment. If genuinely new evidence establishes a concrete reason why a previously completed test must be repeated, stop and present that reason and the exact proposed repeat to the owner for specific prior approval. This implements and reinforces JRK-GOV-001 rule 9; it does not weaken it.
+
+### FG-2 protocol accepted
+
+The owner accepted the FG-2 protocol presented in the conversation. Its purpose is to demonstrate **exactly one actual decoded video frame forward or backward per action**, not approximate time seeking.
+
+The accepted test basis specifies:
+- A deterministic CFR test asset with a unique visible frame ID for every frame and a known mapping to presentation timestamps (PTS).
+- A disposable isolated harness capable of exposing decoded-frame identity. WebCodecs is a candidate only; no implementation or architecture has been selected.
+- Forward and backward single-step checks, repeated stepping in both directions, seek-then-step, and checks around GOP/keyframe and B-frame boundaries.
+- VFR coverage only if VFR is established as part of the supported media scope; it is not added as a new requirement by this protocol.
+- Evidence including asset properties/hash, OS/browser/runtime/tool versions, harness version/hash, before/after frame IDs and PTS, visible output, test counts and results.
+- Acceptance requires the exact adjacent decoded frame, with no skipped or duplicated frame IDs. A `currentTime += 1/fps` time-seek approximation is explicitly insufficient.
+- A standalone feasibility demonstration must not be represented as integrated Rev.9 application acceptance.
+- Failure to demonstrate exact backward stepping is a blocker to report; the mandatory frame-stepping requirement must not be downgraded.
+
+### Existing evidence and non-repeat boundary
+
+The completed PoC1 checks enumerated in the preceding Goal 2 audit remain the authoritative evidence for those already-tested behaviors. In particular:
+- Existing synthetic media encode/decode, RTSP publishing/recording, Playback API, archived retrieval, active-recording retrieval, and browser playback/seeking checks are not to be repeated.
+- Existing browser time-seeking evidence is not FG-2 evidence and must not be relabelled as frame stepping.
+- No previously completed test is to be rerun as part of FG-2. FG-2's exact decoded-frame behavior has **not** previously been demonstrated; its first-time demonstration remains an outstanding Goal 2 evidence gap, not a repeat of an earlier test.
+- Any proposed test that overlaps a completed test must be reduced to the genuinely new FG-2 assertion and must not repeat the already-proven portion.
+
+### Status and authorization after owner response
+
+- FG-2 protocol: **ACCEPTED AS TEST BASIS**.
+- FG-2 exact decoded-frame demonstration: **NOT YET PERFORMED; NOT CLOSED**.
+- Previously completed PoC1 tests: **EVIDENCE TO REUSE; NO RETESTING**.
+- FG-1: remains partially supported by existing evidence; its recorded gaps remain open. No completed FG-1 check may be repeated without a concrete new reason and specific owner approval.
+- MediaMTX candidate verification: remains outstanding; no version has been selected or approved.
+- Goal 2: **IN PROGRESS**.
+- Goal 1: **APPROVED – CLOSED**.
+- Goal 3: **NOT STARTED / NOT AUTHORIZED**.
+- Integrated Rev.9 application coding: **NOT AUTHORIZED**.
+
+No tests were run, no files or test assets were created or changed, no software was downloaded or installed, and no services, processes, configurations, recordings, protected locations or USB contents were changed as part of accepting and recording this protocol.
+
+**Next permitted action:** Continue Goal 2 planning by identifying only the genuinely new FG-2 demonstration requirements and any remaining FG-1 evidence gaps, while reusing all existing evidence and excluding every completed test from repetition. Any action requiring test-file creation, tool download/installation, harness execution or changes to local files must remain within an explicit mandate; where coverage is unclear, stop and request specific owner approval.
