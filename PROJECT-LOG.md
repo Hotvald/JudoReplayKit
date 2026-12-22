@@ -7063,3 +7063,77 @@ After receiving the four responses, reconcile them into one decision register an
 - Integrated Rev.9 application: **NOT BUILT / NOT VERIFIED AS EXISTING**.
 - Integrated M1 acceptance: **NOT STARTED / NOT PASSED**.
 - Production readiness: **NOT READY**.
+
+
+---
+
+## 2026-12-22 — Audit of the four-reviewer prompt: completeness gaps identified
+
+**Trigger:** Owner asked whether the previously supplied common review prompt contained all information the four reviewers need to assess the project.
+
+**Sources inspected:** Current `REV9-REQUIREMENTS-DRAFT.md`, `DECISIONS.md`, and current `PROJECT-LOG.md` in the repository, plus the recorded reviewer history and PoC1 evidence.
+
+### Finding
+
+The prompt previously supplied to Gemini, Mistral, DeepSeek and Claude is **NOT COMPLETE as a standalone project review package**. It contains a useful architecture/dependency summary but omits important owner-confirmed product requirements, exact acceptance tests, open decisions, historical reviewer disagreements, and known PoC1 boundaries. Do not treat that prompt alone as sufficient for final architecture approval.
+
+### Important missing or under-specified requirements
+
+The corrected review package must include or explicitly reference the full current requirements baseline and decision record, including:
+
+- Product purpose and priority: one referee workstation per mat; two cameras on tripods in opposite corners; supervisor/multi-mat switching is optional nice-to-have and not required for initial release.
+- User-facing UI and documentation language: English.
+- Free interoperability: PRISM is a mobile/camera source using free supported capabilities; do not require PRISM on the PC/Linux host or PRISM Plus. OBS is a relevant free Windows/Linux source target.
+- Exact Live Delay choices 1/2/3/4/5 seconds, default 2 seconds, independent of replay look-back.
+- Exact Replay look-back choices 5/10/15/20/30 seconds, default 15 seconds, with interval ending at Replay press; immediate live-edge opening and truthful partial-availability behavior.
+- Replay overlay, independent replay clock/state, and return to current live picture.
+- Exact one-actual-decoded-frame forward/backward stepping independently for either selected camera; the two cameras do not need to step in lockstep. Do not silently downgrade to approximate seeking.
+- Slow motion is required; exact speeds and audio behavior remain open.
+- Zoom must follow a user-selected focal area, not only image center.
+- Bookmarks are persistent markers into continuous recording, not clips; no fixed pre/post-roll. Replay bookmark maps to the media/event time viewed. One shared event reference plus per-camera mapped media positions; opening shows both camera views wherever available. Live-time bookmark has not been withdrawn and must be preserved pending a decision on first-release scope. Bookmark creation must not auto-open the drawer.
+- Continuous recording to a user-selected tournament storage destination; archive remains retrievable without bookmarks and after camera disconnect.
+- Honest per-camera health, frame arrival, visible presentation, recording write progress, archive and replay health; reconnect/session identity; UTC/local/DST and distinct capture/ingest/persist/archive time semantics.
+- Storage warning and controlled stop before exhaustion using a test-derived reserve; no auto-delete, no silent destination switch, preserve finalized media and classify incomplete tail segments.
+- Local-first/offline operation after installation, no mandatory paid services/components/accounts, optional password preference but exact network/authentication defaults remain open.
+- Easy Windows/Linux installation, lifecycle, update/rollback/uninstall without manual config editing; exact OS/browser/CPU support matrix remains open. ChromeOS exploratory only.
+- Security separation for ingest, UI, replay/media, control API and diagnostics; path validation, no secrets in logs/repository, bounded logs, privacy-safe diagnostics.
+- The complete technology-neutral component boundaries and acceptance test matrix, including the test-evidence record requirements.
+
+### Important historical reviewer findings omitted from the earlier prompt
+
+The common review must preserve earlier independent analysis rather than treating Gemini's current proposal as settled:
+
+- Gemini's F1–F22 findings must be available, including bookmark persistence/data-loss risk, replay endpoint/interval semantics, whole-Blob memory/cancellation, stream timeout/disconnect, bookmark timestamp/camera mapping, stored XSS, missing response.ok checks, recording destination reconfiguration, recursive sync scans/health, path/body/CSRF/Origin security, port/path/auth mismatch, disk monitor/safe-stop, Live Delay enforcement, iframe architecture, exact frame stepping, zoom/pan/workflow gaps, sync offset/drift, UI/help indicators, lifecycle/install/paths, runtime/licensing open questions and protected-path/no-secret checks.
+- Mistral's review findings on bookmark persistence, live-delay design and licensing claims must remain separately attributable.
+- DeepSeek's review findings on browser playback, WebCodecs build/toolchain feasibility, bookmark persistence, configurable storage and no-auto-delete sanity must remain separately attributable.
+- Claude is the fourth planned reviewer, but no Claude response is currently recorded. Do not imply it has reviewed or approved anything.
+- Earlier feasibility assessment: exact decoded-frame stepping and immediate replay from a growing/live-edge recording are critical feasibility gates. WebCodecs/MP4Box and native decoded-frame-cache approaches both require evidence; libmpv alone has not been proven to meet exact backward stepping. A backend frame-server is lower priority, not technically disproven. No reviewer may silently weaken the requirement.
+- Preserve earlier distinctions between verified PoC evidence, unverified architecture claims, upstream issue reports and hypotheses.
+
+### Specification authority caveat
+
+`REV9-REQUIREMENTS-DRAFT.md` is still labelled **DRAFT 0.4 — NOT APPROVED FOR IMPLEMENTATION**. The separately approved OD-1–OD-4 decisions and the owner's approval to create the isolated source directory do **not** amount to blanket approval of Draft 0.4 or every product/technical item in it. The review must classify requirements as owner-confirmed, derived, proposed or open, and identify any true owner decision still needed. Do not present the entire draft as approved. Do not let reviewers reopen OD-1–OD-4 as preference votes.
+
+### Required correction to review process
+
+Before sending the next common prompt, prepare a self-contained review package containing:
+1. a concise owner-confirmed requirements/constraints summary;
+2. the full Draft 0.4 as a clearly **unapproved reference candidate**, not as a blanket approved specification;
+3. `DECISIONS.md` and the current project log or a complete factual project-status extract;
+4. the complete Gemini, Mistral and DeepSeek review summaries with attribution and open disagreements;
+5. the verified PoC1 test evidence and explicit list of what PoC1 does not prove;
+6. the current candidate versions and exact verification status;
+7. a structured reviewer response template requiring fact/source/evidence, severity, requirement ID, accept/modify/reject, and owner-decision status.
+
+Do not ask reviewers to approve implementation based only on the earlier short prompt. First obtain their review of the complete shared package, reconcile findings, and identify any remaining owner approvals/gates.
+
+### Status
+
+- Previous common reviewer prompt: **INCOMPLETE; superseded as the sole review basis**.
+- Full requirements draft: **RETRIEVED; DRAFT 0.4 REMAINS NOT APPROVED**.
+- OD-1 through OD-4: **OWNER-APPROVED; unchanged**.
+- Clean Rev.9 source root: **CREATED AND VERIFIED EMPTY**.
+- Four-reviewer complete review package: **TO BE PREPARED**.
+- Gemini/Mistral/DeepSeek: **prior findings exist and must be preserved with attribution**.
+- Claude: **no review response yet recorded**.
+- Integrated Rev.9 application: **NOT BUILT**.
