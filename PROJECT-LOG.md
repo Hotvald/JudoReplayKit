@@ -5738,3 +5738,17 @@ No deviation from the approved M1 scope is made by this entry. No claim is made 
 - If active-segment retrieval fails or is unacceptable, stop at the gate and present the Option 2 rolling-buffer trade-offs for owner decision. Do not change architecture or silently introduce a buffer.
 
 **Boundary:** No production, Rev.8, physical camera, firewall, PATH, registry or unrelated service was touched. No code/configuration was changed. The only approved runtime action pending is the synthetic local publisher described above.
+
+
+## 2026-12-22 — FFmpeg executable path and hash verified
+
+**Source:** User-provided PowerShell output. **Environment:** Isolated Rev.9 PoC1 only.
+
+- Exact executable: `C:\\JudoReplayKit_Rev9_Dev\\PoC1\\tools\\installed\\ffmpeg\\ffmpeg-n9.0.2-57-gd838f9f9ae-win64-lgpl-9.0\\bin\\ffmpeg.exe`.
+- `Test-Path` returned `True`.
+- SHA256 verified as `04AC0E4929185BA15C812D2E6DBCBF06E7E71E52A5CB72FFA4163887F5FC5CD0`, matching the previously recorded FFmpeg binary.
+- The preceding process inventory found no existing `ffmpeg.exe` process.
+- No FFmpeg process has yet been launched and no local files/configuration have been changed by this preflight.
+- The owner-approved next action remains a synthetic RTSP publisher to `rtsp://127.0.0.1:18554/jrk-poc1`. Before launch, inspect/check the intended log destination and command parameters. The Gemini, Mistral and DeepSeek reviews remain in scope; active-segment replay is still the decisive M1 gate.
+
+**Boundary:** No physical cameras, existing recordings, Production, Rev.8, firewall, PATH, registry or unrelated services were touched. No architecture change or deviation from approved M1 scope.
