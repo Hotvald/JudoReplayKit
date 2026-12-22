@@ -8138,3 +8138,42 @@ The completed PoC1 checks enumerated in the preceding Goal 2 audit remain the au
 No tests were run, no files or test assets were created or changed, no software was downloaded or installed, and no services, processes, configurations, recordings, protected locations or USB contents were changed as part of accepting and recording this protocol.
 
 **Next permitted action:** Continue Goal 2 planning by identifying only the genuinely new FG-2 demonstration requirements and any remaining FG-1 evidence gaps, while reusing all existing evidence and excluding every completed test from repetition. Any action requiring test-file creation, tool download/installation, harness execution or changes to local files must remain within an explicit mandate; where coverage is unclear, stop and request specific owner approval.
+
+
+## 2026-12-22 — Owner pauses work; FG-2 browser capability probe remains pending
+
+**Source:** Owner instruction in the project conversation: “Vi sætter det hele på pause og fortsætter senere. opdater loggen og sørg for, at vi kan fortsætte hvor vi slap, når jeg er klar igen.”
+
+**Status:** **PROJECT WORK PAUSED AT OWNER REQUEST.** This is a pause, not cancellation, approval of a new technical direction, closure of Goal 2, or authorization to perform additional work while paused.
+
+### Exact stopping point
+
+- Goal 1 remains **APPROVED – CLOSED**.
+- Goal 2 remains **IN PROGRESS**.
+- Goal 3 remains **NOT STARTED / NOT AUTHORIZED**.
+- Integrated Rev.9 application coding remains **NOT AUTHORIZED**.
+- FG-1 remains partially supported by existing PoC1 evidence, with the previously documented gaps still open. Completed PoC1 tests must not be repeated; reuse their evidence.
+- FG-2 exact decoded-frame stepping remains **NOT DEMONSTRATED / OPEN**. The owner-accepted FG-2 test protocol remains the test basis only; its acceptance did not authorize creating test assets/harnesses, downloading/installing tools, or executing tests.
+- The previous read-only research identified browser WebCodecs `VideoDecoder` as a plausible feasibility candidate, not an approved architecture or selected implementation. Existing FFmpeg/FFprobe installation and historical version/path/hash verification are recorded earlier in this log. No new installation or execution was authorized by that research.
+- The immediate pending item is a **read-only browser capability probe** for `navigator.userAgent`, current origin, secure-context status, availability of `VideoDecoder`/`VideoFrame`, and support for the three AVC codec strings in the supplied JavaScript snippet. The probe has not yet produced a result.
+
+### Latest user attempt and interpretation
+
+- The assistant supplied a JavaScript snippet intended for the JavaScript Console in Google Chrome DevTools.
+- The owner pasted that JavaScript at a PowerShell prompt (`PS C:\Users\otval>`) instead.
+- PowerShell returned parser errors beginning at the async arrow-function expression and subsequent JavaScript syntax. This is expected because PowerShell is not a JavaScript runtime.
+- **No successful browser probe result was obtained.** The errors do not establish anything about Chrome, WebCodecs, secure-context status, or codec support.
+- No evidence indicates that the snippet executed in PowerShell; the reported output consists of parser errors. No file, configuration, service, process, recording, installation, protected location, or USB change was reported or authorized as part of this attempt.
+- Correct continuation when the owner resumes: open the relevant local JudoReplayKit page in Chrome (if available), open DevTools with F12, select **Console**, and run the already-supplied JavaScript snippet there—not in PowerShell. If Chrome displays a code-paste warning, do not bypass it automatically; report the exact warning and wait for guidance. Return the complete Console output for interpretation.
+- The capability probe, if completed, will establish only API/context/codec capability. It will **not** prove exact forward/backward decoded-frame stepping, will not close FG-2, and will not select WebCodecs as the Rev.9 architecture. Any subsequent creation of test assets/harnesses or execution of the accepted FG-2 demonstration must be covered by the appropriate explicit owner authorization.
+- No completed PoC1 test is to be repeated. The FG-2 demonstration is a missing first-time evidence item, not permission to rerun previously completed tests.
+
+### Pause boundary and resume instructions
+
+- Stop all JudoReplayKit technical work until the owner explicitly resumes it.
+- Do not perform further research, browser checks, tests, downloads, installations, file edits, code changes, builds, service/process operations, or changes to protected locations/USB while paused.
+- On resumption, first re-read this log and the governing JRK-GOV-001 protocol; retain all previously recorded owner decisions, approvals, reviewer history (Gemini, Mistral, DeepSeek and Claude), evidence and no-retest restrictions.
+- Resume from the pending Chrome DevTools Console capability probe described above, unless the owner gives a different explicit instruction.
+- Do not ask the owner to repeat project decisions or completed test evidence already documented here. Do not reopen Goal 1 or OD-1. Do not infer permission for Goal 3 or application coding from the pause/resume instruction.
+
+**Work performed for this log update:** This entry records the owner-requested pause and the precise continuation checkpoint. No technical probe, test, download, installation, code change, build, or local-system operation was performed as part of this log update.
