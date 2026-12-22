@@ -5940,3 +5940,16 @@ Gemini, Mistral and DeepSeek reviews remain in the project decision context. The
 - Gemini, Mistral and DeepSeek review context remains in scope. Active-segment replay remains the first decisive M1 technical gate; no rolling-buffer architecture change is approved or implied by this result.
 
 **Next:** Open `PoC1/logs/M1-ActiveReplay-20261222.mp4` in the desktop browser and verify visible moving video, audible tone, and seeking. Record the browser result separately before closing the active-replay gate.
+
+
+## 2026-12-22 — Browser playback of active-retrieval MP4: video confirmed
+
+**Source:** User confirmation in the JudoReplayKit project conversation. **Environment:** Isolated Rev.9 PoC1.
+
+- User opened `PoC1/logs/M1-ActiveReplay-20261222.mp4` in the desktop browser and confirmed: **“videoen fungerer”** (the video works).
+- **Verified by user observation:** The active-retrieval MP4 displays video in the browser. This closes the browser-visible-video check for this downloaded active-retrieval file.
+- The user has not yet separately confirmed audible audio or forward/backward seeking for this particular active-retrieval file; those two checks remain unconfirmed. The earlier archived MP4 did pass browser video, audio-tone and seeking checks.
+- Combined with the preceding active `/list` result, file timestamp during publisher runtime, FFprobe success and full FFmpeg decode exit code 0, this is strong end-to-end evidence for retrieving and browser-playing video from a recording while the synthetic publisher was active. The exact `/get` HTTP status remains uncaptured and is not claimed as HTTP 200.
+- No application/configuration change was made. Gemini, Mistral and DeepSeek review context remains active. No production, Rev.8, physical camera or unrelated service was touched.
+
+**Next:** Confirm whether audio is audible and seeking works in this active-retrieval file, then proceed to the in-app replay controls (pause, seek and slow motion) without changing the approved architecture.
