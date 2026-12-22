@@ -7393,3 +7393,22 @@ This does not weaken the separate exact frame-by-frame requirement: each frame-s
 
 This decision clarifies product priority and acceptance scope; it does not claim that slow motion or exact frame stepping has been implemented or technically validated.
 
+
+
+## 2026-12-22 — Goal 1 consolidation work and owner-decision reconciliation
+
+**Goal:** Lock only first-release product requirements and close the remaining owner decisions without reopening previously approved requirements.
+
+**Authoritative baseline history:** The 2026-11-08 entry “Owner approves Rev.9 Requirements Draft 0.4” records the owner's explicit approval of Draft 0.4 as the product-requirements implementation baseline. A later 2026-12-22 technical-synthesis passage incorrectly described Draft 0.4 as “NOT APPROVED FOR IMPLEMENTATION.” That later status wording is a documentation error, not a subsequent owner revocation. The 2026-11-08 approval remains authoritative for the numbered product requirements; it never approved architecture or technology choices. The requirements document is being advanced to version 0.5 to incorporate subsequent owner-approved clarifications and remove stale open-decision wording.
+
+**Owner decisions closed on 2026-12-22:**
+- One active tournament at a time per PC/mat; completed recordings remain in the archive.
+- Local-network-only access; no direct internet exposure, cloud access or automatic port opening; optional password protection disabled by default; clear warning about same-LAN access while disabled.
+- Live-time bookmark is mandatory in first release and maps to the displayed live-delay media/event time and corresponding positions for both cameras.
+- Slow motion is mandatory in first release; exact speeds are determined through practical tests; slow-motion audio is non-priority and may be muted, degraded, interrupted or disabled.
+
+**Additional clarification:** Exact decoded-frame stepping remains mandatory and independent of slow-motion audio. One action must advance/retreat exactly one actual decoded frame.
+
+**Scope discipline:** Camera compatibility, exact performance thresholds, exact slow-motion speeds, frame-step feasibility, detailed listener bindings and authentication implementation remain technical verification/design tasks in Goals 2/3 or development/acceptance testing. They are not reasons to ask the owner to re-decide closed product requirements.
+
+**Current status:** Goal 1 requirements consolidation is prepared for independent review. It is not yet marked APPROVED – CLOSED. The owner must review the consolidated baseline and explicitly approve it before Goal 1 closes. No Rev.9 application code is authorized by this entry.
