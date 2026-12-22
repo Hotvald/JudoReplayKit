@@ -5967,3 +5967,36 @@ Gemini, Mistral and DeepSeek reviews remain in the project decision context. The
 - No code, configuration, architecture or services were changed for this confirmation. Gemini, Mistral and DeepSeek review context remains active. Production, Rev.8, physical cameras and unrelated services remain untouched.
 
 **Next M1 step:** Inspect the current Rev.9 PoC1 application files and launch/test procedure before exercising the in-app replay overlay and its pause, seek and slow-motion controls. Do not edit files or change configuration before inspection and approval.
+
+
+## 2026-12-22 — Rev.9 source-location clarification and read-only USB/workspace inventory
+
+**Source:** Current PROJECT-LOG.md entries dated 2026-11-08, plus user-provided PowerShell inventory output on 2026-12-22.  
+**Environment:** Read-only inspection only. No application, configuration, service, recording or USB content was changed.
+
+### Existing project decision recovered from the log
+
+- The 2026-11-08 entry **“Rev.9 isolated development location and AI review workflow”** explicitly records that Rev.9 is a **new, independent workspace**, not derived from or dependent on the USB installation.
+- The owner-confirmed Rev.9 workspace is `C:\JudoReplayKit_Rev9_Dev`.
+- The same entry explicitly says the USB installation is to be preserved as a fallback/reference and must not be deleted, moved or overwritten.
+- The entry also records that, at that point, no Rev.9 code had been generated, installed or run. The later M1 PoC1 work documented in this log is test infrastructure/evidence; it does not by itself establish that an integrated Rev.9 application source tree exists.
+
+### Current read-only inventory
+
+- The current root inventory of `C:\JudoReplayKit_Rev9_Dev` showed only:
+  - `JudoReplayKit_Rev9_PoC1_Preflight`
+  - `PoC1`
+- A recursive search under that workspace for `.html`, `.js`, `.css`, `.json`, `.ts`, `.tsx`, and `.jsx` files (excluding tools, recordings, node_modules, logs and .git) returned no application source files.
+- The USB drive was reconnected and identified by Windows as `D:` (volume label `UNTITLED`, FAT32, removable).
+- Its root contains `D:\JudoReplayKit`, `D:\JudoReplayKit_Arkiv`, and `D:\JudoReplayKit_Rev8_Test`.
+- The inventory shows application files under `D:\JudoReplayKit\app\web\` (including `index.html` and `app.js`), plus MediaMTX/Caddy binaries and configuration. This is the existing protected installation identified in the project history; it is **not** evidence of a separate Rev.9 source tree.
+- `D:\JudoReplayKit_Rev8_Test` is the protected Rev.8 test installation. The archive folder contains historical backups/reference material.
+- No contents of these protected USB folders were opened or modified in this inventory step.
+
+### Conclusion and next gate
+
+- The log did contain the governing decision: **do not derive Rev.9 from the USB installation**; preserve USB as fallback/reference and work in the independent `C:\JudoReplayKit_Rev9_Dev` workspace.
+- The current local inventory is consistent with that decision but reveals a documentation/evidence gap: the log does not identify a separate, integrated Rev.9 application source directory or record that such an application source tree has been created.
+- Do not launch, copy, edit or repurpose `D:\JudoReplayKit` or `D:\JudoReplayKit_Rev8_Test`. Do not assume the USB app is the Rev.9 implementation baseline.
+- Next step is to reconcile the approved Rev.9 implementation plan and current PoC1 milestone: establish whether an integrated Rev.9 application source tree has yet been created in another approved isolated location. Until its exact location and identity are established, continue only with read-only discovery and the already-approved isolated PoC1 work.
+- Gemini, Mistral and DeepSeek remain independent reviewers; their reviews and the approved Rev.9 requirements remain in force. No technical scope or architecture change is made by this entry.
