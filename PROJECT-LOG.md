@@ -6701,3 +6701,48 @@ These public-source checks do not replace pinned-version source audits, reproduc
 - Obtain Claude's independent review of Gemini's complete proposal if the owner supplies it; preserve any disagreement with Gemini rather than averaging conflicting claims.
 - Next technical gate should prioritize MediaMTX patched-version/provenance selection, M1 replay transport/seek contract, and an isolated M2 exact-frame feasibility spike plan. Keep the 1–5 second Live Delay requirement intact; test it rather than reducing it.
 - Integrated Rev.9 application remains **NOT BUILT / NOT VERIFIED AS EXISTING**. Integrated M1 acceptance remains **NOT STARTED / NOT PASSED**. Production remains **NOT READY**.
+
+
+---
+
+## 2026-12-22 19:06 CET — Owner approval of OD-1 through OD-4 (Rev.9 architecture direction)
+
+**Explicit owner decision received:** The owner approved all four OD recommendations presented in the decision brief. This entry records those approvals as binding project decisions, superseding earlier entries that described OD-1 through OD-4 as pending owner decisions. Earlier entries remain historically accurate for the time they were written.
+
+### Approved decisions
+
+| ID | Owner-approved decision | Implementation notes / verification gates |
+|---|---|---|
+| OD-1 | The clean Rev.9 application source tree will be located at `C:\JudoReplayKit_Rev9_Dev\app`. | Keep it separate from `PoC1`. The existing isolated-workspace authorization remains in force. Do not modify protected D:\ locations or USB contents. |
+| OD-2 | Use Go for the backend and SQLite in WAL mode through the pure-Go `modernc.org/sqlite` driver. | This is an approved technology direction, not a claim that integration/build behavior is already proven. Pin and verify the exact dependency version, license notices, Windows and Linux builds, SQLite WAL behavior, backup/recovery behavior, and packaging. Reopen this owner decision only if a concrete blocking incompatibility or material security/licensing issue is demonstrated; ordinary implementation details and test evidence do not silently revoke it. |
+| OD-3 | Rev.9 must use a verified patched MediaMTX release; MediaMTX v1.21.3 is not approved as the Rev.9 baseline. | Select and record the exact release after checking the relevant security advisory, official release provenance, binary checksum/signature where available, configuration compatibility, and a regression test against the Rev.9 ingest/recording/playback workflow. Do not assume v1.22.1 is automatically the selected release merely because it was mentioned as a candidate. |
+| OD-4 | Initial validation matrix: Windows 10/11 x64 and Ubuntu 22.04/24.04 x64, using Chrome/Chromium. | Treat these as the first required OS/browser test targets. Record exact OS builds, browser versions and results. This approval establishes the initial validation matrix; it does not by itself claim that every possible hardware/camera combination has been tested. |
+
+### Decision classification
+
+- These four choices are now **OWNER-APPROVED**.
+- They are no longer open questions to be sent back to Gemini, Mistral, DeepSeek or Claude for a vote. Reviewers may identify concrete risks, implementation details or blocking evidence, but cannot override the owner's choices.
+- The exact patched MediaMTX release, exact pinned Go module versions, and detailed test procedures remain implementation/verification tasks within the approved direction. They must be resolved and documented before relying on them.
+- No other architecture or product decision is implicitly approved by this entry. In particular, this does not approve unlisted UI layout, network exposure beyond the established boundary, codec/slow-motion behavior, replay transport details, or changes to product requirements.
+- No implementation, build, or runtime test is claimed by this decision entry.
+
+### Required follow-up
+
+1. Update the implementation decision matrix and all current handoff material so OD-1–OD-4 show **OWNER-APPROVED**, while retaining their verification gates.
+2. Establish `C:\JudoReplayKit_Rev9_Dev\app` as the only new application source root; keep PoC1 evidence and tools separate.
+3. Run a focused Go + `modernc.org/sqlite` technical verification: pin dependency versions, inspect license metadata, compile a minimal Windows and Linux test program, and exercise SQLite WAL transactions/reopen/recovery. Record exact commands and outputs. Do not create a second competing architecture absent a demonstrated blocker.
+4. Evaluate patched MediaMTX candidates and choose an exact release only after verifying provenance, advisory status, checksum/signature availability and required configuration behavior. Explicitly reject v1.21.3 as the Rev.9 baseline.
+5. Turn OD-4 into a test execution matrix with exact OS/browser versions and repeatable acceptance evidence.
+6. Continue independent reviewer input from Gemini, Mistral, DeepSeek and Claude where available. Record reviews as advisory evidence against the approved decisions; do not imply Claude has reviewed anything until its actual response is received.
+7. Keep PROJECT-LOG.md current with implementation changes, exact test evidence, failures, deviations and next actions.
+
+### Project status after owner approval
+
+- OD-1: **OWNER-APPROVED**.
+- OD-2: **OWNER-APPROVED**; dependency pinning, build and database verification pending.
+- OD-3: **OWNER-APPROVED**; exact patched MediaMTX release selection and verification pending.
+- OD-4: **OWNER-APPROVED** as the initial validation matrix; test execution pending.
+- Integrated Rev.9 application: **NOT BUILT / NOT VERIFIED AS EXISTING**.
+- Integrated M1 acceptance: **NOT STARTED / NOT PASSED**.
+- Production readiness: **NOT READY**.
+
