@@ -5660,3 +5660,41 @@ Primary sources:
 - https://github.com/bluenviron/mediamtx/commit/bdc8633638c06b748e034472ed31a35c4a5ef3b9
 - https://github.com/bluenviron/mediamtx/commit/80ac3b4bda5a4568fa82a96a91d3f29d9c4390b8
 - https://github.com/bluenviron/mediamtx/security/advisories
+
+
+## 2026-12-22 — M1 test-package scope approved; PowerShell session state pending identification
+
+**Source:** User approval in the JudoReplayKit project conversation, following the consolidated Gemini, Mistral and DeepSeek reviews. **Environment:** Rev.9 PoC1; no local machine inspection performed in this entry.
+
+### Owner-approved M1 scope
+
+The user approved proceeding with the M1 test package on the following basis:
+
+- MediaMTX and continuous recording.
+- Browser live view and replay overlay.
+- Active-segment replay is the first decisive technical test.
+- Basic replay controls: pause, seek and slow motion.
+- Functional bookmarks that store the correct media timestamp and persist across application restart.
+- Configurable recording folder.
+- No automatic deletion of recordings.
+- Live delay of 1–5 seconds is an architectural/design placeholder in M1; full user-selectable delay is not required in this milestone.
+- M2 retains exact decoded-frame stepping using a WebCodecs-based or otherwise validated approach; M1 must not preclude replacing the HTML5 video replay path.
+- The architecture and API/state model must remain extensible to two cameras, although the first M1 test may use one synthetic camera.
+
+This approval authorizes preparation and implementation of the M1 test package within the existing isolated Rev.9 PoC1 workspace. It does not authorize changes to Production, Rev.8, physical cameras, existing recordings, firewall/PATH/registry settings, or unrelated services. Existing files must be inspected before any write or overwrite. No installation, configuration, process, or local file change is recorded as having occurred in this entry.
+
+### Test sequence
+
+1. Inspect the existing PoC1 workspace and current process/session state without changing anything.
+2. Run the active-segment test, including actual browser playback in the target Windows browser, and verify recording continuity and post-test segment integrity.
+3. If active-segment retrieval fails or is unacceptable, stop and present the Option 2 rolling-buffer trade-offs for owner decision; do not silently change architecture.
+4. If the gate passes, implement and test the approved M1 scope above.
+5. Record evidence, measurements, versions, hashes and pass/fail results in the test evidence log.
+
+### PowerShell window status
+
+The user reported that three PowerShell windows are currently open. Their roles and running processes have not been identified from available evidence. No window is designated safe to close. Do not instruct the user to close any of the three windows until each window's command/process role is identified and any server process is stopped through an explicitly approved, controlled procedure. The previously suggested inventory command is read-only and has not yet been reported as executed.
+
+### Process and deviation note
+
+No deviation from the approved M1 scope is made by this entry. No claim is made that the active-segment test has passed. No local processes or files were inspected or changed as part of this log update.
