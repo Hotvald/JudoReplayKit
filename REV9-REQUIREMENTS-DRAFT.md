@@ -52,7 +52,7 @@ The software must support **two simultaneous camera streams per mat** as a core 
 ### 2.2 Operating-system scope
 
 - **CONFIRMED:** Easy installation and ordinary operation on Windows and Linux are product requirements.
-- **OPEN:** Exact supported Windows releases, Linux distributions/releases, CPU architectures and browser versions. These must be stated before release and tested on clean installations.
+- **CONFIRMED owner decision OD-4 (2026-12-22):** Initial validation matrix is Windows 10/11 x64 and Ubuntu 22.04/24.04 x64 with Chrome/Chromium. Exact build/browser versions are recorded during testing. Do not reopen this initial matrix absent a concrete compatibility or security blocker.
 - **CONDITIONAL / NOT PROMISED:** ChromeOS is desirable only if support is not disproportionately difficult. It is an exploratory feasibility item and must not delay Windows/Linux or be advertised as supported until validated.
 - Browser-based UI is acceptable, but browser/runtime requirements and limitations must be documented.
 
@@ -152,6 +152,7 @@ Requirements:
 ## 6. Continuous recording, archive and tournament storage
 
 - **CONFIRMED:** Continuous recording starts for a tournament and uses a storage location selected by the user.
+- **CONFIRMED owner decision (2026-12-22):** One active tournament at a time per PC/mat in the first release. The user selects the storage location when starting the tournament; both cameras record continuously; completed tournament recordings remain in the archive; another tournament may be started afterward. Simultaneous management of multiple tournaments or multiple mats on one PC is excluded from the first release.
 - **CONFIRMED:** Both camera feeds are recorded continuously.
 - **CONFIRMED:** Footage must remain retrievable even when no bookmark was created.
 - **DERIVED:** Show selected destination, per-camera recording status, recent write progress, free space and storage errors.
