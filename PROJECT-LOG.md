@@ -6801,3 +6801,46 @@ These public-source checks do not replace pinned-version source audits, reproduc
 - Integrated M1 acceptance: **NOT STARTED / NOT PASSED**.
 - Production readiness: **NOT READY**.
 
+
+
+---
+
+## 2026-12-22 — Windows development environment preflight (owner-provided PowerShell output)
+
+**Evidence source:** The owner ran the read-only PowerShell 5.1 environment-check script in `C:\Users\otval` and supplied the complete console output in the project conversation.
+
+### Observed results
+
+- Windows PowerShell version: **5.1.19041.6456**.
+- `go` command: **not found in PATH**. The Go toolchain is not currently callable from this shell. This does not prove that no Go installation exists elsewhere on disk; it only establishes that `Get-Command go` did not find it in the current PATH.
+- `C:\JudoReplayKit_Rev9_Dev`: exists.
+- `C:\JudoReplayKit_Rev9_Dev\PoC1`: exists.
+- `C:\JudoReplayKit_Rev9_Dev\app`: does not exist yet; this is expected because the clean application source root has not yet been created.
+- Protected locations `D:\JudoReplayKit`, `D:\JudoReplayKit_Rev8_Test`, and `D:\JudoReplayKit_Arkiv`: all exist. The script only called `Test-Path`; no writes or changes were made to them.
+- No USB path was inspected or modified.
+- The check was read-only. No software was installed, no project directory was created, and no application code was changed.
+
+### Interpretation
+
+- The approved source workspace and PoC1 directory are present.
+- The next prerequisite is to establish whether Go is installed outside PATH; if not, install the selected official Go toolchain using the official distribution and verify its checksum/signature as applicable. Then open a fresh PowerShell session and record `go version`, `go env GOOS GOARCH`, and `go env GOMODCACHE`.
+- Do not create `app` until the toolchain prerequisite and workspace state are confirmed. Once confirmed, create the approved clean source root `C:\JudoReplayKit_Rev9_Dev\app`; keep PoC1 separate.
+- No MediaMTX binary has yet been downloaded or locally checksum-verified.
+- No SQLite module has yet been pinned, built, or runtime-tested.
+- No Rev.9 application source has been created.
+
+### Reviewer continuity
+
+The four independent reviewers remain part of the project workflow: **Gemini, Mistral, DeepSeek and Claude**. The next review request should provide all four with the same verified environment facts and approved OD-1–OD-4 decisions. Ask them for focused review of the Go toolchain/dependency verification and MediaMTX v1.23.0 candidate, including Windows/Linux build implications, license inventory, and replay/recording regression risks. Their feedback is advisory; the owner's OD approvals remain binding. Do not state that Claude has reviewed this environment unless an actual Claude response is received.
+
+### Status
+
+- OD-1 through OD-4: **OWNER-APPROVED**.
+- Windows preflight: **COMPLETED; Go command unavailable in current PATH**.
+- Go toolchain: **INSTALLATION/PATH VERIFICATION PENDING**.
+- Clean Rev.9 source root: **NOT CREATED**.
+- MediaMTX v1.23.0: **LEADING CANDIDATE; LOCAL DOWNLOAD/INTEGRITY/COMPATIBILITY CHECK PENDING**.
+- SQLite: **CANDIDATE; PIN/LICENSE/BUILD/WAL TESTING PENDING**.
+- Integrated Rev.9 application: **NOT BUILT / NOT VERIFIED AS EXISTING**.
+- Integrated M1 acceptance: **NOT STARTED / NOT PASSED**.
+- Production readiness: **NOT READY**.
