@@ -7555,3 +7555,21 @@ Claude recommends a MediaMTX release at least v1.22.0 based on a claimed redirec
 - Goal 2 and Goal 3: NOT STARTED; no integrated application coding authorized.
 
 **Next action:** Receive DeepSeek's report, then reconcile all findings against the actual Draft 0.5 and DECISIONS.md text, classify each as (a) correction needed to express an already approved requirement, (b) genuine owner decision needed, (c) technical verification/design task, or (d) out of scope/optional. Present only genuine owner questions to the user. Do not start Goal 2 or edit the requirements baseline before the review reconciliation and owner decisions are complete.
+
+
+## 2026-12-22 — Source-text spot check after Claude review
+
+The current GitHub versions of DECISIONS.md and REV9-REQUIREMENTS-DRAFT.md were fetched after recording Claude's report. This is a limited source-text check, not a complete line-by-line audit.
+
+Confirmed in REV9-REQUIREMENTS-DRAFT.md:
+- AT-036 still begins “If live-time bookmarking is supported”, despite the 2026-12-22 owner decision making live-time bookmarking mandatory.
+- Section 13 still lists backend language, database and media server as OPEN.
+- The document's introductory authority wording says product requirements do not select implementation technology, while also referring to OD-1–OD-4 as authoritative. This is internally inconsistent with the separately approved OD-1–OD-4 technology decisions.
+- Section 14 still says exact one-decoded-frame stepping applies “if delivered as required by Section 5.3”, making a mandatory requirement appear conditional.
+- AT-064 remains limited to documented endpoints and unauthorized/invalid access “according to approved security policy”; it does not explicitly test the password-off default, LAN warning, password-on enforcement, or absence of automatic router port opening.
+
+Confirmed in DECISIONS.md:
+- The 2026-12-22 section records the tournament and network decisions and references OD-1–OD-4 as existing decisions, but this spot check did not find a self-contained, explicit restatement of the full OD-1–OD-4 decision set in DECISIONS.md. The precise source-of-authority/documentation gap raised by Claude therefore remains valid for reconciliation, while the project history and prior owner approvals continue to establish the decisions themselves.
+- The current Draft 0.5 and DECISIONS.md have not been edited as part of this check.
+
+**Disposition:** Gemini/Claude overlapping wording and testability corrections are substantiated by the current source text. They remain proposed corrections pending full cross-review reconciliation and owner approval; no Goal 1 closure or Goal 2 start is implied.
