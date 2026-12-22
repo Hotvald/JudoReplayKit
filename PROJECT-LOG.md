@@ -7263,3 +7263,67 @@ Denne post erstatter ikke historiske poster, men korrigerer deres forældede “
 6. Fortsæt med at opdatere denne log efter hver væsentlig test, beslutning og afvigelse.
 
 **Beslutningsstatus:** Dette er en teknisk syntese af rådgivende reviews. Den godkender ikke Draft 0.4, fastlægger ikke nye produktejerkrav og ændrer ikke OD-1–OD-4.
+
+
+---
+
+## 2026-12-22 — PoC1 M1 ActiveReplay: historikrekonstruktion og filvalidering
+
+**Kildegrundlag:** Ejerleveret, redigeret PowerShell PSReadLine-historik (linje 6220–6395), tidligere ejerleverede fil-/segmentmetadata, FFprobe-output og fuld FFmpeg-dekodning. Dette er en retrospektiv analyse af en allerede udført PoC1-test; testen blev ikke genkørt i denne undersøgelse.
+
+### Rekonstrueret procedure
+
+- Playback-serverens listener på `127.0.0.1:19996` blev kontrolleret.
+- Teststarttidspunktet blev gemt i `$TestStart`.
+- FFmpeg blev startet som separat proces og publicerede syntetisk video (lavfi `testsrc2=size=640x360:rate=30`) og syntetisk lyd (lavfi 1 kHz sine, 48 kHz) via RTSP/TCP til `127.0.0.1:18554/jrk-poc1`.
+- Publisheren var konfigureret til 90 sekunders kørsel.
+- Efter 15 sekunders ventetid blev publisherprocessen kontrolleret, og optagesegmenter blev listet.
+- Playback API `/list` blev kaldt med autentifikation. Det beregnede søgevindue var fra fem sekunder før `$TestStart` til fem sekunder efter tidspunktet for `/list`-kaldet. Det er ikke en eksplicit 15-sekunders lookback-kontrakt.
+- Første returnerede listepost (`$Entry[0]`) leverede URL'en, som blev brugt til et efterfølgende autentificeret `/get`-kald. Resultatet blev gemt som `PoC1/logs/M1-ActiveReplay-20261222.mp4`.
+- Historikken viser en publisherstatuskontrol umiddelbart før `/get`, men ikke en separat processtatuskontrol efter afsluttet `/get`. Den konkrete runtime-URL, HTTP-status og API-responsbody er ikke bevaret i historikudsnittet.
+
+### Verificerede filresultater
+
+Eksisterende fil: `C:\\JudoReplayKit_Rev9_Dev\\PoC1\\logs\\M1-ActiveReplay-20261222.mp4`.
+
+Ejerleveret output:
+- Filstørrelse: 1.638.498 bytes.
+- LastWriteTime: 2026-12-22 10:54:46 (lokal maskintid).
+- FFprobe: H.264 video, 640×360; AAC audio, 48.000 Hz, mono.
+- Container duration: 14.408126 sekunder.
+- FFprobe exit code: 0.
+- Fuld FFmpeg-dekodning til null-output: exit code 0, ingen dekoderfejl rapporteret.
+- En separat SHA256-kommando blev kørt, men det viste output indeholdt ingen hashværdi. Hash er derfor **IKKE dokumenteret/verificeret** i denne post.
+
+Tidligere registreret publisherlog viser 2.700 frames ved 30 fps og cirka 90 sekunders publicering. Tidligere fil-/segmentmetadata placerer replayfilens LastWriteTime inden for publisherens kørselsperiode. Det støtter, men beviser ikke alene, at hele `/get`-overførslen blev afsluttet, mens publisheren stadig var aktiv.
+
+### Evidensvurdering for FG-1
+
+**Bekræftet på PoC1-/API-niveau:**
+1. En aktiv RTSP-publisher blev startet med syntetisk video og lyd.
+2. Historikken viser et `/list`-kald efter 15 sekunders publicering og et efterfølgende `/get`-kald baseret på den returnerede listepost.
+3. En konkret MP4-fil blev gemt og kunne fuldt dekodes med både video- og lydstreams.
+4. Filens tidsmetadata er konsistente med, at den blev oprettet under publisherens 90-sekunders kørselsvindue.
+
+**Ikke bevist af denne test:**
+- Et præcist lookback-interval på 5/10/15/20/30 sekunder eller korrekt afslutning præcis ved brugerens Replay-tryk.
+- At den hentede varighed svarer til et bestemt ønsket interval; den observerede fil er 14,408126 sekunder.
+- Præcis start-/sluttid for medieindholdet, segmentvalg eller håndtering af delvist tilgængelige segmenter.
+- Browserafspilning af netop denne M1-ActiveReplay-fil under fortsat live-publicering.
+- At livevisningen forblev uafbrudt gennem hele replayoverførslen.
+- Replay-overlay, cancellation, timeout/retry, seek eller integreret Rev.9 UI-adfærd.
+
+Tidligere PoC1-browserafspilning med video, lyd og seek er separat baseline-evidens og må ikke sammenblandes med browserafspilning af denne specifikke M1-fil.
+
+### Konklusion og status
+
+M1 ActiveReplay giver **positiv, men afgrænset PoC1-evidens** for, at MediaMTX Playback API kunne returnere en dekodérbar MP4 i en test, hvor publisheren var aktiv. Den beståede FFprobe-/fuld-decode-kontrol styrker filintegritetsdelen. Testen er **ikke** en fuld FG-1-accepttest og beviser ikke den integrerede Rev.9 instant-replay-kontrakt.
+
+- PoC1 M1 ActiveReplay API-/filtest: **UDFØRT; MP4-VALIDERING BESTÅET**.
+- FG-1 samlet feasibility/acceptance: **DELVIST UNDERSTØTTET; IKKE BESTÅET/IKKE LUKKET**.
+- Integreret Rev.9 app og M1: **IKKE BYGGET / IKKE TESTET**.
+- Ingen test blev genkørt, og ingen lokale projektfiler eller beskyttede installationer blev ændret under denne historikgennemgang.
+
+**Sikkerhedsnote:** En playback-adgangskode blev tidligere delt i samtalen i klartekst. Hemmeligheden gengives ikke her. Den skal behandles som eksponeret og roteres, før PoC1 Playback igen bruges. Ingen credential-værdi er tilføjet til projektloggen.
+
+**Næste handling:** Fortsæt med FG-1-protokollen ved at definere en særskilt måling af det krævede lookback-interval, faktisk hentet medietidsrum og replay under fortsat livevisning. Genbrug den eksisterende M1-test som historisk evidens; gentag den ikke uden en konkret ny testhypotese.
