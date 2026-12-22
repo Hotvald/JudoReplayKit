@@ -6268,3 +6268,106 @@ A new engineer/AI reading this log and the explicitly linked companion documents
 - the exact next decision required before any source creation/import.
 
 Any fact outside the inspected roots or evidence above remains explicitly **UNKNOWN / NOT VERIFIED**. This entry does not claim that every possible external location has been searched.
+
+
+---
+
+## 2026-12-22 — Local read-only re-inventory of the existing PoC1 workspace
+
+### Purpose
+
+This entry records the owner's latest read-only PowerShell inventory of the already-existing Rev.9 PoC1 workspace. The purpose was to answer whether an application/source folder already exists there before considering any new folder or source creation.
+
+### Exact inspected root and method
+
+- Inspected root: `C:\JudoReplayKit_Rev9_Dev\PoC1`
+- Shell shown in the owner's transcript: Windows PowerShell, prompt `PS C:\Users\otval>`.
+- The owner ran three read-only listings:
+  1. Immediate children of the PoC1 root, including hidden/system entries (`Get-ChildItem -Force`).
+  2. Recursive directory listing under PoC1 (`Get-ChildItem -Directory -Recurse -Force`).
+  3. Recursive file listing filtered to extensions `.html`, `.js`, `.css`, `.json`, `.ts`, `.tsx`, `.jsx`, `.vue`, and `.py`.
+- Recursive listing commands used `-ErrorAction SilentlyContinue`; therefore this is evidence for the returned listing, not proof that no inaccessible path could exist.
+- No file was created, modified, moved, copied, launched, or deleted by this inventory. No USB or protected Rev.8/production path was inspected by the supplied command.
+
+### Observed top-level contents
+
+The command returned exactly these three immediate directories under `C:\JudoReplayKit_Rev9_Dev\PoC1`:
+
+| Directory | LastWriteTime shown |
+|---|---|
+| `logs` | 2026-12-22 10:54:44 |
+| `tests` | 2026-11-17 17:41:51 |
+| `tools` | 2026-11-17 17:24:27 |
+
+No application-named directory or application source directory appeared at the PoC1 top level.
+
+### Observed recursive directory structure
+
+The returned directory listing showed:
+
+- `PoC1\logs`
+- `PoC1\tests`
+- `PoC1\tests\media`
+- `PoC1\tests\mediamtx-local`
+- `PoC1\tests\mediamtx-local\playback-output`
+- `PoC1\tests\mediamtx-local\recordings`
+- `PoC1\tests\mediamtx-local\recordings\jrk-poc1`
+- `PoC1\tools\downloads`
+- `PoC1\tools\installed`
+- `PoC1\tools\installed\ffmpeg`
+- `PoC1\tools\installed\mediamtx`
+- FFmpeg's versioned installation subtree, including its `bin` and `doc` directories (the console table truncated some long path strings).
+
+This is a test/tooling workspace structure. It does not show a dedicated integrated Rev.9 application source tree.
+
+### Interpretation of the source-extension search
+
+The extension filter returned entries under the installed tooling tree, including:
+
+- `PoC1\tools\installed\mediamtx-attestation-verification.json`
+- `PoC1\tools\installed\provenance.json`
+- Numerous files in the FFmpeg versioned installation's `doc` subtree. The PowerShell console truncated their displayed paths with ellipses.
+
+These matches are not evidence of the JudoReplayKit application source:
+- The JSON matches are tool provenance/attestation metadata.
+- The FFmpeg matches are documentation distributed with the installed FFmpeg package.
+- The output shown does not identify an application entry point, UI source, application project manifest, or integrated JudoReplayKit app.
+
+**Verified conclusion:** As of this read-only inventory, no integrated Rev.9 application source tree or app folder was identified inside `C:\JudoReplayKit_Rev9_Dev\PoC1`. The existing PoC1 workspace is present and contains logs, test assets/configuration/recordings, and installed tools. This conclusion is limited to the inspected PoC1 tree and the command output; it does not prove that no source exists elsewhere on the machine or in another non-protected location.
+
+### Corrected storage/status index
+
+| Item | Exact path | Status established by this inventory |
+|---|---|---|
+| Rev.9 development workspace | `C:\JudoReplayKit_Rev9_Dev` | Existing workspace; this command inspected its PoC1 child only |
+| PoC1 workspace | `C:\JudoReplayKit_Rev9_Dev\PoC1` | Exists; top-level contents verified |
+| PoC1 logs | `C:\JudoReplayKit_Rev9_Dev\PoC1\logs` | Directory exists |
+| PoC1 tests | `C:\JudoReplayKit_Rev9_Dev\PoC1\tests` | Directory exists |
+| MediaMTX local test area | `C:\JudoReplayKit_Rev9_Dev\PoC1\tests\mediamtx-local` | Directory exists |
+| Playback output | `C:\JudoReplayKit_Rev9_Dev\PoC1\tests\mediamtx-local\playback-output` | Directory exists |
+| Recorded PoC1 stream | `C:\JudoReplayKit_Rev9_Dev\PoC1\tests\mediamtx-local\recordings\jrk-poc1` | Directory exists |
+| Installed tools | `C:\JudoReplayKit_Rev9_Dev\PoC1\tools\installed` | Directory exists |
+| FFmpeg installation | `C:\JudoReplayKit_Rev9_Dev\PoC1\tools\installed\ffmpeg` | Directory exists |
+| MediaMTX installation | `C:\JudoReplayKit_Rev9_Dev\PoC1\tools\installed\mediamtx` | Directory exists |
+| Integrated Rev.9 app source | No path identified under PoC1 | NOT FOUND / NOT VERIFIED in this inspected tree |
+
+### Test and scope impact
+
+- This was a filesystem inventory only. It is not a new MediaMTX, FFmpeg, playback, recording, browser, or application acceptance test.
+- Previously completed PoC1 media-pipeline tests remain recorded in their original dated entries. They are not repeated or upgraded by this inventory.
+- The open application acceptance gates remain open: integrated in-app live/replay overlay, in-app replay controls, persistent timestamp-correct bookmarks, configurable recording destination through the app, and the other outstanding M1/M2 gates listed earlier in this log.
+- Do not rerun completed baseline media tests merely because the source tree is still missing.
+
+### Reviewer and approval status
+
+Gemini, Mistral, and DeepSeek remain the previously consulted independent reviewers. This filesystem inventory did not request or receive a new review from any of them. Their earlier recommendations remain advisory and do not approve source creation, framework selection, architecture changes, or scope expansion.
+
+### Next action and stop conditions
+
+1. Do not create another workspace: the approved workspace and PoC1 folder already exist.
+2. Do not create an app folder or source files just to fill the gap.
+3. The next decision is still to establish whether the owner expects existing integrated app source in another specific, non-protected location, or wants to explicitly approve creating a clean M1 application source tree under the existing PoC1 workspace.
+4. Do not search the protected production/Rev.8 locations or USB archive as a shortcut. Do not import historical Rev.8 application code without an explicit decision.
+5. Once the intended source location and scope are explicitly established, inventory that exact location read-only first, then prepare a minimal implementation proposal for review/approval before making changes.
+
+A person or AI taking over must treat the PoC1 directory as an existing test/tooling workspace—not as an existing integrated app—and must not infer that application source has been implemented merely because the media pipeline tests passed.
