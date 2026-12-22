@@ -7412,3 +7412,16 @@ This decision clarifies product priority and acceptance scope; it does not claim
 **Scope discipline:** Camera compatibility, exact performance thresholds, exact slow-motion speeds, frame-step feasibility, detailed listener bindings and authentication implementation remain technical verification/design tasks in Goals 2/3 or development/acceptance testing. They are not reasons to ask the owner to re-decide closed product requirements.
 
 **Current status:** Goal 1 requirements consolidation is prepared for independent review. It is not yet marked APPROVED – CLOSED. The owner must review the consolidated baseline and explicitly approve it before Goal 1 closes. No Rev.9 application code is authorized by this entry.
+
+
+## 2026-12-22 — Goal 1 baseline review package prepared
+
+**Requirements baseline:** `REV9-REQUIREMENTS-DRAFT.md` version 0.5, content SHA `70ff804d12198a38275a2ac3c8211029e02dcd75`.
+**Decision record:** `DECISIONS.md`, content SHA `2a4fcef3d5c6f0e9a418bad97234f564d143ab4f`.
+**Identical reviewer package:** `REV9-GOAL1-REVIEW-PACKAGE.md`, content SHA `d2de12ea00be185b56e9d5fe36bc4055ff943658`.
+
+The review package embeds the complete requirements document followed by the complete decision record, after a fixed review brief. It is intended to be supplied unchanged and in the same order to Gemini, Mistral, DeepSeek and Claude. The package was checked against the exact current source files; embedded copies must match byte-for-byte before distribution.
+
+The initial validation matrix OD-4 (Windows 10/11 x64; Ubuntu 22.04/24.04 x64; Chrome/Chromium) is explicitly incorporated into the requirements. The one-active-tournament first-release model is also stated directly in the tournament/storage requirements, not only in the decision summary.
+
+**Status:** Prepared for independent review. No reviewer has yet reviewed this exact version. Goal 1 remains awaiting review and owner approval; no app coding is authorized.
