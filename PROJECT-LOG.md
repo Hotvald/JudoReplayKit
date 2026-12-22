@@ -5885,3 +5885,16 @@ Gemini, Mistral and DeepSeek reviews remain in the project decision context. The
 - **Not verified:** Browser playback from a segment while MediaMTX is actively recording; the full in-app live/replay overlay; pause/seek/slow-motion controls in the app; bookmarks/persistence; recording-folder configuration and no-auto-delete behavior.
 - No application, server, or configuration changes were made during this browser check.
 - **Next:** Proceed to the controlled active-recording-segment replay test, which remains the decisive M1 technical gate. Keep the existing approved architecture; do not silently introduce a rolling-buffer alternative.
+
+
+## 2026-12-22 — Read-only inspection of recording configuration before active-segment test
+
+**Source:** User-provided PowerShell output.
+
+- Inspected `PoC1/tests/mediamtx-local/mediamtx-test.yml` without changing it.
+- Confirmed `record: yes`, `recordFormat: fmp4`, `recordPartDuration: 1s`, `recordSegmentDuration: 10s`, and `recordDeleteAfter: 0s`.
+- Recording destination remains `C:/JudoReplayKit_Rev9_Dev/PoC1/tests/mediamtx-local/recordings/%path/...`.
+- Recording listener remains loopback `127.0.0.1:18554`; RTSP TCP only. The recording server config has `api: false` and `playback: false`.
+- Listed existing `jrk-poc1` recording files; 14 files were present (2 from Nov 18 and 12 from Dec 22); no deletion or overwrite was performed during this inspection.
+- **Verified from configuration:** 10-second fMP4 segments, 1-second recording parts, automatic deletion disabled. **Not verified:** Whether the separate Playback service can enumerate/retrieve a segment while it is still being written; the configured part duration alone does not establish that capability.
+- **Next:** Inspect the existing playback-server configuration read-only, then run a bounded active-recording test using the already-approved local synthetic stream and existing server settings. No configuration change or architecture change is authorized by this inspection.
