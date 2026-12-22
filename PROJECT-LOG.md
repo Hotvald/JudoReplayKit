@@ -6844,3 +6844,51 @@ The four independent reviewers remain part of the project workflow: **Gemini, Mi
 - Integrated Rev.9 application: **NOT BUILT / NOT VERIFIED AS EXISTING**.
 - Integrated M1 acceptance: **NOT STARTED / NOT PASSED**.
 - Production readiness: **NOT READY**.
+
+
+---
+
+## 2026-12-22 — Go installation-path check and official toolchain selection
+
+**Evidence source:** Owner-provided PowerShell 5.1 output from the Go installation-path check.
+
+### Observed results
+
+The following three conventional locations were checked and none contained `go.exe`:
+
+- `C:\Program Files\Go\bin\go.exe`
+- `C:\Go\bin\go.exe`
+- `C:\Users\otval\AppData\Local\Programs\Go\bin\go.exe`
+
+Combined with the prior `Get-Command go` result, Go is **not available in PATH and was not found in the three checked conventional install locations**. This is not a full-disk search and should not be described as proof that no copy exists anywhere on the machine.
+
+### Official toolchain source check
+
+The official Go downloads page currently lists **Go 1.27.5** as the featured stable Windows x86-64 installer for Windows 10 or later.
+
+- Official download page: `https://go.dev/dl/`
+- Installer filename: `go1.27.5.windows-amd64.msi`
+- Official SHA-256 shown on the Go downloads page: `aa4ca18ae9a33bf7b2ef598cd761df627b8b20f1eca38b9e45ea57e65fd3d164`
+- Official downloads page reference checked on 2026-12-22: `https://go.dev/dl/`
+
+Go 1.27.5 is selected as the **proposed development toolchain**, subject to installer hash verification on the owner's machine and subsequent compatibility/build tests. It exceeds the Go 1.26 minimum declared by the current candidate `modernc.org/sqlite v1.64.0` noted in the prior dependency research. The final project toolchain pin must still be recorded in the source repository and validated against all chosen dependencies.
+
+### Installation status and next action
+
+- Go installation: **NOT YET PERFORMED**.
+- Installer downloaded: **NOT VERIFIED / NOT CLAIMED**.
+- Installer SHA-256: **PUBLISHED OFFICIAL EXPECTED VALUE RECORDED; LOCAL HASH NOT YET CHECKED**.
+- Next action: owner downloads the MSI only from `https://go.dev/dl/`, checks the downloaded file with PowerShell `Get-FileHash -Algorithm SHA256`, compares the result byte-for-byte with the official value above, and only then runs the installer. After installation, close all PowerShell windows, open a fresh PowerShell 5.1 window, and verify `go version`, `go env GOOS GOARCH GOPATH GOMODCACHE`.
+- Do not use third-party download mirrors.
+- Do not create the Rev.9 `app` source directory until Go installation and environment verification are complete.
+
+### Reviewer continuity and project status
+
+Gemini, Mistral, DeepSeek and Claude remain the four planned independent reviewers. No new reviewer response is claimed by this entry. Their next common review basis should include the verified Go version and the same approved OD-1–OD-4 decisions.
+
+- OD-1 through OD-4: **OWNER-APPROVED**.
+- Go toolchain: **VERSION SELECTED; OWNER INSTALLATION AND LOCAL HASH VERIFICATION PENDING**.
+- Clean Rev.9 source root: **NOT CREATED**.
+- Integrated Rev.9 application: **NOT BUILT / NOT VERIFIED AS EXISTING**.
+- Integrated M1 acceptance: **NOT STARTED / NOT PASSED**.
+- Production readiness: **NOT READY**.
