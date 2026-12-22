@@ -5860,3 +5860,16 @@ Gemini, Mistral and DeepSeek reviews remain in the project decision context. The
 - **Not yet verified:** Full packet/frame decode without errors, browser playback, active-segment retrieval, seek/pause/slow-motion behavior, or bookmark behavior. Metadata inspection alone is not a full integrity/decode test.
 - No source recording or configuration was changed. Gemini, Mistral and DeepSeek review context remains active. The M1 active-segment gate remains open.
 - **Next:** Run a full FFmpeg decode to a null output and capture its exit code and final summary; then test actual browser playback separately.
+
+
+## 2026-12-22 — Full FFmpeg decode of retrieved archived MP4 passed
+
+**Source:** User-provided PowerShell output from the isolated Rev.9 PoC1 test.
+
+- Ran the installed PoC1 FFmpeg executable against `PoC1/logs/M1-PlaybackGet-20261222-1045.mp4` with `-v error -i <file> -f null NUL`.
+- FFmpeg emitted no decoding errors and reported **FFMPEG DECODE EXIT CODE: 0**.
+- **Verified:** The downloaded approximately 119.54-second MP4 can be fully decoded by the tested FFmpeg build without reported errors.
+- Together with the preceding HTTP 200 `/list` and `/get` responses and FFprobe metadata, this verifies retrieval and full FFmpeg decoding of a **completed/archived** recording.
+- **Not verified:** Actual browser playback, active-segment retrieval while recording is ongoing, replay controls (pause/seek/slow motion), bookmarks, or persistence. The M1 active-segment replay gate remains open.
+- No recording or configuration was changed by the decode test. Gemini, Mistral and DeepSeek remain in the project review context.
+- **Next:** Browser playback validation of this archived MP4, followed by a separately controlled active-segment replay test. No architecture change is approved by these results.
