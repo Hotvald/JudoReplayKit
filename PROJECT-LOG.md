@@ -5911,3 +5911,32 @@ Gemini, Mistral and DeepSeek reviews remain in the project decision context. The
 - **Verified from configuration:** Playback service is enabled and targets the expected path/storage directory. **Not verified:** Whether the service can enumerate or serve an in-progress segment while Recording is writing it.
 - No config, process, or recording files were changed by this inspection.
 - **Next:** Run a bounded active-recording test using the existing synthetic publisher and existing local services. Do not change architecture or configuration as part of this test.
+
+
+## 2026-12-22 — M1 active-recording Playback retrieval and media integrity verified
+
+**Source:** User-provided PowerShell output from the isolated Rev.9 PoC1 test. **Environment:** Local loopback only; MediaMTX v1.21.3.
+
+### Synthetic publisher and active Playback list
+
+- Started a new synthetic FFmpeg RTSP publisher to `rtsp://127.0.0.1:18554/jrk-poc1`, with a 90-second duration limit. Publisher PID: `13580`; generated testsrc2 video (640x360, 30 fps) and 1 kHz sine audio (48 kHz), encoded as H.264/OpenH264 and AAC.
+- While the publisher was active, authenticated Playback `/list` returned **HTTP 200** and one entry: start `2026-12-22T10:53:44.399835+01:00`, duration **14.391642666 seconds**, with a local `/get` URL.
+- At the subsequent process check, PID 13580 was still present. The publisher's stderr later showed completion at 90.00 seconds / 2700 frames, with no reported encoding error.
+
+### Active `/get` file and validation
+
+- Attempted authenticated `/get` using `Invoke-WebRequest -OutFile`, writing to `PoC1/logs/M1-ActiveReplay-20261222.mp4`.
+- The script printed `HTTP STATUS: 0`; this is **not** a valid HTTP status and must not be recorded as HTTP 200. The `-OutFile` invocation did create the target file, so file existence and media inspection—not that status line—are the evidence for successful retrieval.
+- The resulting file was present with size **1,638,498 bytes** and LastWriteTime **2026-12-22 10:54:46**. The timestamp precedes the publisher's observed 90-second completion, supporting that the media was retrieved while the synthetic publisher was still running. This timing is evidence, but the exact HTTP response status was not captured.
+- FFprobe exited **0** and identified H.264 video 640x360 plus AAC audio, 48 kHz mono; container duration **14.408126 seconds**, size **1,638,498 bytes**.
+- Full FFmpeg decode to null output exited **0**, with no decoding errors reported.
+
+### Assessment and remaining gate
+
+- **Verified:** Playback `/list` can return a current recording span while the synthetic publisher is still active; a corresponding MP4 file was created during the publisher's runtime and is structurally readable and fully decodable by the tested FFmpeg build.
+- **Strong evidence / not fully captured:** The `/get` operation appears to have succeeded during active recording, based on the created MP4 and its timestamp, but the script did not capture a valid HTTP response status. Do not represent this request as a verified HTTP 200.
+- **Not yet verified:** Browser playback of this active-retrieval file; in-app replay overlay; pause, seek and slow motion in the application; bookmark accuracy/persistence; configurable recording folder; explicit no-auto-delete behavior across a dedicated test; two-camera behavior.
+- The 1-second recording part and 10-second segment settings were unchanged. No architecture/configuration change was made. No production, Rev.8, physical camera, firewall, PATH, registry or unrelated service was touched. Existing recordings were not intentionally deleted or overwritten.
+- Gemini, Mistral and DeepSeek review context remains in scope. Active-segment replay remains the first decisive M1 technical gate; no rolling-buffer architecture change is approved or implied by this result.
+
+**Next:** Open `PoC1/logs/M1-ActiveReplay-20261222.mp4` in the desktop browser and verify visible moving video, audible tone, and seeking. Record the browser result separately before closing the active-replay gate.
