@@ -217,3 +217,15 @@ This section supersedes earlier OPEN wording where it conflicts with the decisio
 - **DERIVED:** A controlled stop must leave completed recordings accessible and must mark/classify any incomplete tail segment honestly. No fixed reserve size is approved; establish it by testing on the supported storage/reference setup.
 
 These are product decisions and requirements only. They do not select a media server, protocol, database, codec/container, browser pipeline or other implementation technology. No code or environment changes are authorized by these decisions.
+
+
+## Rev.9 owner decisions — 2026-12-22 Goal 1 clarifications
+
+These explicit owner decisions supplement and, where stated, supersede earlier wording. Historical entries above are retained as history; this section is authoritative for the items below.
+
+1. **First-release tournament/session model:** One active tournament at a time per PC/mat. The user selects the storage location when starting the tournament; both cameras record continuously; completed tournament recordings remain in the archive; another tournament may be started afterward. No simultaneous management of multiple tournaments or mats on one PC in the first release. Multi-mat supervisor remains optional and excluded from first-release core scope.
+2. **Network access/security default:** Local-network-only access. No direct internet exposure, no cloud access and no automatic port opening. Password protection is optional and disabled by default for straightforward local use. The application must clearly warn that devices on the same local network can access it while password protection is disabled. Detailed listener/service boundaries and authentication implementation remain technical work, but may not weaken these approved boundaries.
+3. **Live-time bookmark:** Mandatory in the first release. A bookmark created from the live-delay view must point to the media/event timestamp represented by the displayed view, not button-press wall-clock time, and map to the corresponding media positions for both cameras. It remains a marker/pointer into continuous recordings, not a generated clip; no fixed pre-roll/post-roll is introduced. Technical blockers must be documented and returned to the owner, not used to silently remove or defer the feature.
+4. **Slow motion:** Mandatory in first-release Instant Replay. Exact selectable speeds may be determined through practical testing. Slow-motion audio is explicitly non-priority; it may be muted, degraded, interrupted or disabled. No slow-motion audio-quality or continuity requirement applies. This does not weaken the separate exact one-decoded-frame forward/backward requirement.
+
+These are product decisions, not proof of implementation feasibility, test completion or architecture approval. They do not reopen or replace OD-1–OD-4.
