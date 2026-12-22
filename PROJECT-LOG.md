@@ -7573,3 +7573,97 @@ Confirmed in DECISIONS.md:
 - The current Draft 0.5 and DECISIONS.md have not been edited as part of this check.
 
 **Disposition:** Gemini/Claude overlapping wording and testability corrections are substantiated by the current source text. They remain proposed corrections pending full cross-review reconciliation and owner approval; no Goal 1 closure or Goal 2 start is implied.
+
+
+## 2026-12-22 — Third review report submitted as DeepSeek; reviewer identity discrepancy
+
+**User submission label:** DeepSeek.  
+**Report's own reviewer field:** “Reviewer: Claude”.  
+**Report verdict:** NOT READY.  
+**Package coverage claimed by report:** Complete Goal 1 Independent Review Package v1.0 in the fixed order (brief, complete Draft 0.5, complete DECISIONS.md).  
+**Provenance status:** UNVERIFIED. Because the pasted report explicitly identifies its reviewer as Claude, it cannot yet be attributed to DeepSeek. It may be a mislabeled/copy-pasted Claude report or a DeepSeek report with an incorrect reviewer field. Do not count it as an independent DeepSeek review until clarified. The report says no repository files were edited and does not claim to have executed tests.
+
+### Report findings (recorded without assuming reviewer identity)
+
+**BLOCKER**
+- **B-01 — Section 13 conflicts with OD-2/OD-3:** backend language, database and media server are listed OPEN despite binding decisions. This independently matches Gemini and the prior Claude report, and was already confirmed in the 2026-12-22 source-text spot check.
+
+**HIGH**
+- **H-01 — DECISIONS.md historical contradictions:** earlier 30-second pre-roll/15-second post-roll proposal and “tournament/mat scope: NOT DECIDED” remain unmarked despite later clarifications. Also flags old open statements about Linux distributions and retention/disk-full policy, and asks for explicit Draft 0.4 approval history.
+- **H-02 — AT-020 interval boundary:** “exact logical user interval” lacks an objectively testable frame-PTS inclusion/boundary rule.
+- **H-03 — AT-023 media/browser scope:** test refers to every supported media/browser combination while the media support matrix remains open/unbounded.
+- **H-04 — AT-090 live-edge replay:** “without waiting for finalization” lacks a measurable observable criterion. It proposes first visible frame before a finalization dependency, with latency recorded separately until a threshold is approved.
+
+**MEDIUM**
+- **M-01:** AT-012 should be explicitly exploratory until a Gate B latency threshold is approved.
+- **M-02:** define “sustained run” for sync/drift tests.
+- **M-03:** define “bounded contention” with measurable write/replay indicators.
+- **M-04:** add acceptance tests AT-093–AT-104 for sequential tournaments, password default/warning, no port opening/internet exposure, destination separation, uninstall/update preservation, timezone/DST, archive-query states, storage/status UI, actionable errors, log identifiers/timezone, and owned-process lifecycle.
+- **M-05:** add OD-1–OD-4 to the explicit “resolved by owner” list.
+- **M-06:** split AT-064 baseline checks from security-policy details deferred to Goal 3.
+- **M-07:** define evidence method for visible presentation.
+- **M-08:** add health/replay state-matrix acceptance test.
+- **M-09:** add explicit path-traversal/archive authorization security test.
+- **M-10:** test lifecycle actions stop only owned processes.
+- **M-11:** test archive query's six defined states.
+- **M-12:** test display of destination, free space and recording status.
+- **M-13:** make complementary camera coverage review objective.
+- **M-14:** remove conditional wording from exact frame stepping in §14.
+- **M-15:** record Draft 0.4 approval in DECISIONS.md.
+
+**LOW**
+- **L-01:** define observable bookmark confirmation while preserving no-auto-open behavior.
+- **L-02:** define minimum PRISM free Custom RTMP test scope.
+- **L-03:** record OBS version/protocol in evidence.
+- **L-04:** extend log test for timezone/error IDs.
+- **L-05:** define required health evidence fields.
+- **L-06:** correct/annotate PROJECT-LOG.md's historical “NOT APPROVED” contradiction.
+- **L-07:** make AT-064's baseline checks explicit while full security design is deferred to Goal 3.
+
+### Report's no-reopen list
+
+The report says not to reopen the already settled product baseline: replay overlay and interval; look-back values/default; exact decoded-frame stepping; mandatory slow motion with non-priority audio; live-edge behavior; bookmark semantics and mandatory live-time bookmark; Live Delay values/default and independence from replay look-back; no automatic deletion and controlled stop; local-only network/password default/warning; one active tournament per PC; two cameras; optional supervisor; free tools/no paid dependencies; OD-4 OS/browser matrix; deferred numeric thresholds; evidence-based health; failure containment; archive/replay independence.
+
+### Technical risks proposed for Goal 2
+
+- Exact stepping: frame-coded CFR/VFR material, GOP/B-frame boundaries, seek-then-step, repeated stepping, memory release, per OD-4 browser/OS combination; first define minimum supported media matrix.
+- Live-edge replay: click-to-first-visible, finalization event dependency, partial interval disclosure, continued recording and logical boundary rule.
+- Live Delay: repeatable measurements at all 1–5 second settings, both cameras and OD-4 matrix; threshold later approved at Gate B.
+- Sync: shared visible event, offset/drift and uncertainty at start and after defined sustained run, reconnect.
+- Bookmark: replay/live-delay creation, shared event and per-camera mapping, persistence after restart, duplicate/retry.
+- Storage: low-space warning, controlled stop, no deletion, finalized-file preservation, incomplete-tail classification, destination removal and crash/power-loss recovery.
+- Security: listener bindings, auth behavior, warning, CSRF/Origin/Host, traversal and body limits.
+- PRISM/OBS source compatibility and reconnect behavior.
+- Browser pipeline: cancellation, memory bounds, PTS mapping and visible presentation evidence.
+
+### Technical risks proposed for Goal 3
+
+- Go dependency pinning, license inventory and reproducible Windows/Ubuntu builds.
+- SQLite WAL concurrency, idempotency, crash recovery, migration and backup/restore.
+- Patched MediaMTX release/checksum/security evidence and process/recording behavior.
+- Installer/launcher install/update/rollback/uninstall safety and preservation of recordings/bookmarks.
+- Owned-process lifecycle and crash recovery.
+- Security design and endpoint tests.
+- API contracts for replay, bookmarks, archive and health.
+- Reference environment and owner-approved numeric thresholds before release acceptance.
+
+### Initial reconciliation assessment
+
+- The Section 13 contradiction is now supported by three submitted reports (Gemini, Claude, and this report of uncertain identity) and direct source-text inspection.
+- Historical supersession markers in DECISIONS.md are a strong documentation correction candidate; exact entries must be checked before editing.
+- AT-020, AT-023 and AT-090 are new, concrete testability findings not called out in the earlier two reports. They should be checked against the exact Draft 0.5 text and the approved Goal 1/Goal 2 boundary.
+- The proposed AT-093–AT-104 list is a broad candidate test-coverage expansion, not automatically a Goal 1 requirement expansion. Existing approved requirements should be mapped to tests; detailed test design can remain in Goal 2/3 where appropriate.
+- No findings have been adopted as requirements and no source requirements/decision documents have been edited in this entry.
+
+### Goal 1 review status
+
+- Gemini: RECEIVED — READY WITH MINOR CORRECTIONS.
+- Mistral: SKIPPED THIS ROUND — quota exhausted / unavailable; not a negative review or concurrence.
+- Claude: RECEIVED — NOT READY.
+- DeepSeek: USER SUBMITTED A REPORT, BUT REPORT IDENTIFIES REVIEWER AS “CLAUDE”; attribution clarification required before counting it as an independent DeepSeek review.
+- Cross-review reconciliation: IN PROGRESS.
+- Requirements corrections: NOT APPLIED.
+- Goal 1 owner approval: AWAITING.
+- Goal 2 / Goal 3: NOT STARTED; no integrated application coding authorized.
+
+**Next action:** Clarify whether the pasted report is genuinely DeepSeek's report with a mistaken reviewer header, or whether Claude's report was pasted again. Then complete a focused source audit of the new AT-020/AT-023/AT-090 and historical DECISIONS.md findings. Do not close Goal 1 or begin Goal 2 before that reconciliation and explicit owner approval.
