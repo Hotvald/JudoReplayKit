@@ -6892,3 +6892,33 @@ Gemini, Mistral, DeepSeek and Claude remain the four planned independent reviewe
 - Integrated Rev.9 application: **NOT BUILT / NOT VERIFIED AS EXISTING**.
 - Integrated M1 acceptance: **NOT STARTED / NOT PASSED**.
 - Production readiness: **NOT READY**.
+
+
+---
+
+## 2026-12-22 — Go 1.27.5 installer SHA-256 verified by owner
+
+**Evidence source:** Owner-provided PowerShell 5.1 output from `Get-FileHash -Algorithm SHA256` for `C:\Users\otval\Downloads\go1.27.5.windows-amd64.msi`.
+
+- Expected SHA-256 from the official Go download page: `aa4ca18ae9a33bf7b2ef598cd761df627b8b20f1eca38b9e45ea57e65fd3d164`.
+- Actual owner-reported SHA-256: `AA4CA18AE9A33BF7B2EF598CD761DF627B8B20F1ECA38B9E45EA57E65FD3D164`.
+- Comparison: **MATCH** (hexadecimal comparison is case-insensitive).
+- The installer file is located at `C:\Users\otval\Downloads\go1.27.5.windows-amd64.msi`.
+- This verifies the downloaded file's hash against the recorded official expected value. It does **not** mean Go has been installed or that the toolchain has been tested.
+
+### Current status / next action
+
+- Go 1.27.5 MSI download: **PRESENT; SHA-256 VERIFIED BY OWNER**.
+- Go installation: **PENDING OWNER ACTION**.
+- Next: owner may run the verified MSI installer. After installation, close all PowerShell windows, open a fresh PowerShell 5.1 window, and run `go version` and `go env GOOS GOARCH GOPATH GOMODCACHE`. Record the exact output before creating the Rev.9 source tree.
+- Do not create `C:\JudoReplayKit_Rev9_Dev\app` until the post-install toolchain check succeeds.
+- No Rev.9 source code has been created; PoC1 and all protected D: locations remain out of scope and must remain untouched.
+
+Gemini, Mistral, DeepSeek and Claude remain the four planned independent reviewers. No new review response is claimed by this entry.
+
+- OD-1 through OD-4: **OWNER-APPROVED**.
+- Go toolchain: **INSTALLER HASH VERIFIED; INSTALLATION AND POST-INSTALL CHECK PENDING**.
+- Clean Rev.9 source root: **NOT CREATED**.
+- Integrated Rev.9 application: **NOT BUILT / NOT VERIFIED AS EXISTING**.
+- Integrated M1 acceptance: **NOT STARTED / NOT PASSED**.
+- Production readiness: **NOT READY**.
