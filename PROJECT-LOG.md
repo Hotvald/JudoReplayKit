@@ -7467,3 +7467,17 @@ These seven proposals are accepted as candidates for the cross-review correction
 ### Required next action
 
 Provide the exact same Goal 1 review package, in the same order and without edits, to Mistral, DeepSeek and Claude. Record each response separately, then reconcile overlap, disagreements and any new findings before preparing a final owner approval request. Do not start Goal 2 or application coding before the owner explicitly closes Goal 1.
+
+## 2026-12-22 — Goal 1 review availability update: Mistral skipped this round
+
+The owner instructed that Mistral be skipped for the current Goal 1 review round because its usage quota is exhausted and the reviewer is unavailable.
+
+- Mistral: **SKIPPED THIS ROUND — quota exhausted / unavailable**. This is an availability exception, not a negative review and not a finding about the requirements.
+- Gemini: **RECEIVED** — READY WITH MINOR CORRECTIONS.
+- DeepSeek: **AWAITING REVIEW**.
+- Claude: **AWAITING REVIEW**.
+- The exact same review package and ordering remain required for the reviewers who are available. No substitute reviewer is being added in this round.
+- The review set for this round therefore consists of Gemini, DeepSeek and Claude; the absence of Mistral must remain visible in the final review record and must not be represented as approval or concurrence.
+- No requirements/decision documents were changed. Goal 1 remains open pending available reviews, cross-review reconciliation and explicit owner approval.
+
+Next action: send the unchanged Goal 1 Independent Review Package to DeepSeek, then Claude, and record each response separately.
