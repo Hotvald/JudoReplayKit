@@ -7425,3 +7425,45 @@ The review package embeds the complete requirements document followed by the com
 The initial validation matrix OD-4 (Windows 10/11 x64; Ubuntu 22.04/24.04 x64; Chrome/Chromium) is explicitly incorporated into the requirements. The one-active-tournament first-release model is also stated directly in the tournament/storage requirements, not only in the decision summary.
 
 **Status:** Prepared for independent review. No reviewer has yet reviewed this exact version. Goal 1 remains awaiting review and owner approval; no app coding is authorized.
+
+## 2026-12-22 — Goal 1 independent review received: Gemini
+
+**Reviewer:** Gemini
+**Review package claimed by reviewer:** Goal 1 Independent Review Package v1.0, supplied in the prescribed order (review brief, complete Requirements Draft v0.5, complete DECISIONS.md).
+**Reviewer verdict:** READY WITH MINOR CORRECTIONS.
+**Repository changes by reviewer:** None reported.
+**External tests executed by reviewer:** None reported.
+**Owner approval:** Not granted by this review. Goal 1 remains open pending all four independent reviews, reconciliation, any approved document corrections, and explicit owner sign-off.
+
+### Findings and disposition for reconciliation
+
+Gemini reported three HIGH consistency/testability findings:
+1. AT-036 still says “If live-time bookmarking is supported”, although live-time bookmarking is mandatory. Proposed correction: make the test unconditional and verify the displayed delayed media/event time, both camera mappings, honest uncertainty, and no automatic drawer opening.
+2. Section 13 lists backend language, database and media server as OPEN, contradicting owner-approved OD-2 (Go + SQLite WAL via pure-Go modernc.org/sqlite) and OD-3 (verified patched MediaMTX; v1.21.3 rejected). Proposed correction: remove these directions from the OPEN list while retaining exact versions/integration details as verification work.
+3. AT-064 does not objectively test the 2026-12-22 LAN/password/port-opening decision. Proposed correction: test password disabled by default, visible LAN-access warning in that state, password enforcement when enabled, and no automatic port opening.
+
+Additional findings:
+4. MEDIUM: Add a sequential tournament acceptance test (AT-038 proposed) verifying Tournament A recordings/bookmarks remain intact and retrievable after completion and start of Tournament B; only one active tournament at a time.
+5. MEDIUM: Correct Gate Register item 4 so only exact slow-motion speed choices remain open; slow-motion audio is explicitly non-priority and may be muted/degraded/interrupted/disabled.
+6. LOW: Add a Version 0.5 change summary covering the 2026-12-22 owner clarifications and OD-4.
+7. LOW: Extend AT-020 to verify Replay interval end-time independence from Live Delay across at least two settings.
+
+### Initial project-side assessment (not an owner decision)
+
+The current repository version of REV9-REQUIREMENTS-DRAFT.md was checked against the cited passages. The cited stale OPEN wording in Section 13, conditional wording in AT-036, limited AT-064, Gate Register slow-motion wording, and Draft 0.4-only change summary are present. AT-020 currently does not explicitly require cross-setting verification. The proposed AT-038 identifier is not currently used in the acceptance-test list.
+
+These seven proposals are accepted as candidates for the cross-review correction list, not yet as final owner-approved edits. No requirements or decision document was changed as a result of this single review. Reviewer suggestions remain advisory; already approved owner decisions remain binding.
+
+### Goal 1 review status
+
+- Gemini: RECEIVED — verdict READY WITH MINOR CORRECTIONS.
+- Mistral: AWAITING REVIEW.
+- DeepSeek: AWAITING REVIEW.
+- Claude: AWAITING REVIEW.
+- Cross-review reconciliation: NOT STARTED.
+- Requirements corrections: NOT APPLIED.
+- Goal 1 owner approval: AWAITING.
+
+### Required next action
+
+Provide the exact same Goal 1 review package, in the same order and without edits, to Mistral, DeepSeek and Claude. Record each response separately, then reconcile overlap, disagreements and any new findings before preparing a final owner approval request. Do not start Goal 2 or application coding before the owner explicitly closes Goal 1.
