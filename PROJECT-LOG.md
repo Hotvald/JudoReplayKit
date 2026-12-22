@@ -5698,3 +5698,43 @@ The user reported that three PowerShell windows are currently open. Their roles 
 ### Process and deviation note
 
 No deviation from the approved M1 scope is made by this entry. No claim is made that the active-segment test has passed. No local processes or files were inspected or changed as part of this log update.
+
+
+## 2026-12-22 — M1 active-segment test preparation; synthetic stream authorized
+
+**Source:** User-provided PowerShell output and explicit user approval in the JudoReplayKit project conversation. **Environment:** Isolated Rev.9 PoC1 only.
+
+### Review continuity and owner instruction
+
+- The user explicitly instructed that the prior AI reviewers remain part of the ongoing decision context and that this log be updated as work progresses.
+- Carry forward the independent reviews by **Gemini, Mistral and DeepSeek**. Their consolidated direction remains: test active-segment replay first; use HTML5 video as the M1 baseline while preserving a replaceable replay path for M2 exact decoded-frame stepping; include persistent timestamped bookmarks and configurable recording storage; do not silently switch to a rolling-buffer architecture if the active-segment gate fails.
+- This is a process instruction, not a new technical scope change. Continue to distinguish each reviewer's original claims from ChatGPT's independent assessment and measured PoC1 evidence.
+
+### Current local inspection
+
+- The user confirmed that the two MediaMTX listeners are active on loopback:
+  - `127.0.0.1:18554`, owned by PID `7820` (recording server).
+  - `127.0.0.1:19996`, owned by PID `11036` (playback server).
+- Both configurations point to the same recording directory:
+  `C:/JudoReplayKit_Rev9_Dev/PoC1/tests/mediamtx-local/recordings/%path/...`.
+- The recording directory currently contains the two previously verified segments from 2026-11-18; their observed sizes remain 1,133,623 and 1,129,030 bytes. Their timestamps are from the earlier test. No active publisher/recording was demonstrated by this listing.
+- The recording configuration uses fMP4, 1-second parts, 10-second segments and `recordDeleteAfter: 0s`. Playback is enabled on loopback port 19996 and restricted to path `jrk-poc1`.
+- A playback credential was exposed in the conversation output. The secret is intentionally not copied into this public log. Treat it as compromised and rotate it before any use beyond the isolated loopback PoC; do not reuse it in production.
+
+### FFmpeg preflight
+
+- A read-only recursive search found an installed `ffmpeg.exe` under the PoC1 tools directory:
+  `C:\JudoReplayKit_Rev9_Dev\PoC1\tools\installed\ffmpeg\...`.
+- The console table truncated the full path, so the exact executable path still needs to be printed untruncated before launch.
+- The process inventory returned no existing `ffmpeg.exe` processes.
+- No FFmpeg process has been started yet, and no files/configurations have been changed in this step.
+
+### Approval and next action
+
+- The user explicitly approved starting a new **synthetic** test stream to `rtsp://127.0.0.1:18554/jrk-poc1`.
+- Intended source is generated test video and test audio only; no physical camera or existing recording is to be used or altered.
+- Before launch, resolve and verify the exact FFmpeg executable path and check the intended output/log destination. Then start the synthetic publisher in a controlled way and verify that the recording grows while the stream is active.
+- During the active recording, query the playback API for the current segment and attempt retrieval. Preserve evidence and verify the resulting media with FFprobe/full decode. Browser playback remains a separate required M1 gate; an HTTP 200 or successful decode alone is not proof of browser-visible replay.
+- If active-segment retrieval fails or is unacceptable, stop at the gate and present the Option 2 rolling-buffer trade-offs for owner decision. Do not change architecture or silently introduce a buffer.
+
+**Boundary:** No production, Rev.8, physical camera, firewall, PATH, registry or unrelated service was touched. No code/configuration was changed. The only approved runtime action pending is the synthetic local publisher described above.
