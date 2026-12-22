@@ -6922,3 +6922,52 @@ Gemini, Mistral, DeepSeek and Claude remain the four planned independent reviewe
 - Integrated Rev.9 application: **NOT BUILT / NOT VERIFIED AS EXISTING**.
 - Integrated M1 acceptance: **NOT STARTED / NOT PASSED**.
 - Production readiness: **NOT READY**.
+
+
+---
+
+## 2026-12-22 — Go 1.27.5 installed and post-install toolchain check passed
+
+**Evidence source:** Owner-provided PowerShell 5.1 console output.
+
+### Incidental PowerShell/PSReadLine error
+
+Before the verification command, PSReadLine reported a rendering exception while processing Ctrl+V:
+
+- Exception: `System.ArgumentOutOfRangeException`
+- Call path includes `Microsoft.PowerShell.PSConsoleReadLine.Paste` and `ReallyRender`.
+- Reported console cursor top coordinate was `-2`.
+
+The owner then entered and executed the verification command successfully. This appears to be a console line-editing/rendering issue, not a Go installation failure. No evidence in the output indicates project files were modified by this exception. If it recurs, avoid pasting into the affected console; open a fresh PowerShell window or type the short command manually. Do not change project code or dependencies to address this unrelated shell issue.
+
+### Verified Go toolchain output
+
+- `go version go1.27.5 windows/amd64`
+- `GOOS=windows`
+- `GOARCH=amd64`
+- `GOPATH=C:\Users\otval\go`
+- `GOMODCACHE=C:\Users\otval\go\pkg\mod`
+
+The verified MSI checksum was recorded in the preceding log entry. The post-install command succeeded, so Go 1.27.5 is now **INSTALLED AND AVAILABLE IN PATH** in the fresh PowerShell session.
+
+### Next step
+
+Perform a read-only workspace capacity/state check before creating any project files:
+- Check free space on C:.
+- Confirm `C:\JudoReplayKit_Rev9_Dev\app` still does not exist.
+- Confirm the workspace and PoC1 remain present.
+- Do not write to, modify, or inspect contents of the protected D: locations beyond the previously approved existence checks.
+- If the checks are satisfactory, create only the approved clean source root `C:\JudoReplayKit_Rev9_Dev\app`; do not touch PoC1.
+- Then establish the source repository's Go module/toolchain pins and verify dependency candidates. Gemini, Mistral, DeepSeek and Claude remain the four independent reviewers; their reviews must use the same technical basis and remain advisory.
+
+### Status
+
+- OD-1 through OD-4: **OWNER-APPROVED**.
+- Go 1.27.5: **INSTALLED; VERSION AND WINDOWS/AMD64 ENVIRONMENT VERIFIED**.
+- PowerShell PSReadLine Ctrl+V rendering exception: **OBSERVED; COMMAND EXECUTION SUBSEQUENTLY SUCCEEDED; NOT A PROJECT FAILURE**.
+- Clean Rev.9 source root: **NOT CREATED**.
+- MediaMTX v1.23.0: **LEADING CANDIDATE; LOCAL INTEGRITY/COMPATIBILITY CHECK PENDING**.
+- SQLite: **CANDIDATE; PIN/LICENSE/BUILD/WAL TESTING PENDING**.
+- Integrated Rev.9 application: **NOT BUILT / NOT VERIFIED AS EXISTING**.
+- Integrated M1 acceptance: **NOT STARTED / NOT PASSED**.
+- Production readiness: **NOT READY**.
