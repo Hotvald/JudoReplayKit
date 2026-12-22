@@ -7667,3 +7667,20 @@ The report says not to reopen the already settled product baseline: replay overl
 - Goal 2 / Goal 3: NOT STARTED; no integrated application coding authorized.
 
 **Next action:** Clarify whether the pasted report is genuinely DeepSeek's report with a mistaken reviewer header, or whether Claude's report was pasted again. Then complete a focused source audit of the new AT-020/AT-023/AT-090 and historical DECISIONS.md findings. Do not close Goal 1 or begin Goal 2 before that reconciliation and explicit owner approval.
+
+
+## 2026-12-22 — DeepSeek report attribution clarified by owner
+
+The user has clarified that the report submitted under the label “DeepSeek” was copied from DeepSeek. The report's internal header, which says “Reviewer: Claude”, is therefore an attribution/header error in the copied report, not evidence that the user pasted Claude's report a second time.
+
+**Corrected reviewer status:**
+- DeepSeek: RECEIVED — report supplied by user and confirmed as copied from DeepSeek; internal reviewer field incorrectly says “Claude”. Preserve this discrepancy in provenance notes rather than silently editing the source report.
+- Claude: RECEIVED — separate earlier Claude report remains independently recorded.
+- Gemini: RECEIVED — READY WITH MINOR CORRECTIONS.
+- Mistral: SKIPPED THIS ROUND — quota exhausted / unavailable.
+
+The report now counts as DeepSeek's independent review for this round, subject to the same limitation already recorded: its claims about package coverage and absence of repository edits are reviewer-reported, not independently verified by this log entry.
+
+**Cross-review status:** Three reviewer reports are now available (Gemini, Claude, DeepSeek). Mistral remains skipped. The focused source audit and cross-review reconciliation are still pending. No reviewer finding has been adopted as a requirement, no requirements/decision document has been edited, Goal 1 remains awaiting owner approval, and Goal 2/Goal 3 remain NOT STARTED. No integrated application coding is authorized.
+
+**Next action:** Audit the current Draft 0.5 and DECISIONS.md against the three reports, classify each finding by whether it corrects an already-approved requirement, needs an owner decision, belongs in later technical verification, or is optional/out of scope. Present genuine owner questions before changing the baseline.
