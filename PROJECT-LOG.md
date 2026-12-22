@@ -5769,3 +5769,14 @@ No deviation from the approved M1 scope is made by this entry. No claim is made 
 - Evidence status: process launch and running PID confirmed by PowerShell output. MediaMTX ingestion, new recording creation, active-segment listing/retrieval, and browser playback are **not yet verified**.
 - Next gate: inspect the recording directory and Playback API while this publisher is still running. No architecture change is authorized by this test.
 - Review context retained: Gemini, Mistral, and DeepSeek reviews remain part of the decision record; no new reviewer-driven scope change made.
+
+
+## 2026-12-22 — M1 active-segment test: live recording segments observed
+
+- While FFmpeg publisher PID `16984` was still running, PowerShell confirmed the process start time as 2026-12-22 10:28:52.
+- Recording directory `PoC1/tests/mediamtx-local/recordings/jrk-poc1` contained seven new timestamped segments from 2026-12-22 (latest shown at 10:29:52), in addition to the two preserved 2026-11-18 segments.
+- This is evidence that the synthetic RTSP stream reaches MediaMTX and that recording segments are being created during the ongoing publisher session.
+- The displayed PowerShell table truncated filenames and omitted file sizes; exact sizes, active/incomplete segment identity, Playback API visibility, retrieval, and browser playback remain unverified.
+- No existing recording was reported overwritten or deleted. No configuration or architecture change made.
+- Next gate: query authenticated Playback API for the current time interval while publisher remains active, then test retrieval and actual browser playback if the API exposes a candidate segment.
+- Gemini, Mistral, and DeepSeek reviews remain in the decision context.
