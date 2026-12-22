@@ -8014,3 +8014,29 @@ No frame-step test was run in this audit.
 - Goal 3 remains **NOT STARTED / NOT AUTHORIZED**; integrated application coding remains unauthorized.
 - Next action: perform a bounded, read-only inventory of the `app` directory (relative paths, file sizes, timestamps and relevant source/config filenames), and inspect its Git status/provenance if available. Do not execute files, install dependencies, launch services, edit source, or touch protected installations/USB. Then reconcile the discovered contents with the approved OD-1 location and Goal 2's feasibility needs.
 - No local files, services, processes, configurations, recordings, protected folders or USB contents were changed by this step.
+
+
+## 2026-12-22 — Read-only inspection of Rev.9 app directory: empty directory; local Git unavailable
+
+**Source:** Owner-provided PowerShell output. **Scope:** Read-only inspection only.
+
+### Observations
+
+- Exact app directory: `C:\JudoReplayKit_Rev9_Dev\app`.
+- Directory metadata reported:
+  - CreationTime: 2026-12-22 19:37:21 (local machine time as displayed by PowerShell).
+  - LastWriteTime: 2026-12-22 19:37:21.
+  - Attributes: Directory.
+- Recursive `Get-ChildItem -Force` returned no entries. Therefore the `app` directory is currently empty; it contains no files or subdirectories in the supplied inventory.
+- This resolves the uncertainty from the previous inventory: the directory exists, but it is not an application source tree and contains no integrated Rev.9 app code.
+- Git inspection did not execute: PowerShell reported that `git` is not recognized as a command. This does not establish whether the workspace is or is not a Git repository; repository status, root and commit history remain unknown locally.
+- No files, folders, services, processes, configurations, recordings, protected installations, archives or USB contents were changed.
+
+### Impact and next action
+
+- The earlier entry's statement that an `app` directory had appeared remains correct; its status is now clarified as an empty directory.
+- Integrated Rev.9 source tree: **NOT PRESENT in `C:\JudoReplayKit_Rev9_Dev\app` as inspected on 2026-12-22**.
+- Do not infer that application coding has started. Integrated Rev.9 application coding remains **NOT AUTHORIZED** pending completion and approval of Goals 2 and 3.
+- Git provenance cannot be checked on this machine because Git CLI is unavailable in the current PowerShell environment. Do not install Git or alter PATH as part of this audit without a separate need and approval.
+- Goal 2 remains **IN PROGRESS**. Existing PoC1 evidence remains valid and is not to be repeated. FG-1 and FG-2 remain open; no tests were run in this inspection.
+- Next action remains to prepare the smallest targeted FG-1 gap-test and FG-2 exact-decoded-frame feasibility demonstration, while separately verifying a patched MediaMTX candidate in a non-overwriting disposable location. Before any such test or download, inspect exact local paths, available tools and test-state constraints. No existing PoC1 executable/configuration/recording is to be overwritten.
