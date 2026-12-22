@@ -6483,3 +6483,59 @@ Gemini, Mistral, and DeepSeek remain the previously consulted independent review
 ### Handover check
 
 A new engineer/AI reading this entry can distinguish the existing Rev.9 test/tooling assets from the historical Rev.8 review package, knows the exact inspected paths and file inventory, understands what was and was not opened, knows why no source can be imported from the Rev.8 folder, and can proceed to the one remaining owner decision without repeating completed media tests or touching protected locations. Any unsearched location remains explicitly UNKNOWN / NOT VERIFIED.
+
+
+## 2026-12-22 — Cross-check of saved source materials for an existing Rev.9 application
+
+### Purpose
+
+The owner asked whether the work described as Rev.9 had been tested without application source code, and requested clarification whether an existing Rev.9 application/source tree already exists. This entry separates the verified PoC1 media-component tests from integrated application tests and records an additional search of saved project materials.
+
+### Additional source-material search
+
+A read-only search of the available personal Library/project materials was performed for JudoReplayKit Rev.9 application source, app.js, index.html, CSS/JavaScript files, source archives, and implementation packages.
+
+The returned source-bearing materials identify themselves as Rev.8:
+- `01_SUPPORTING_FILES.txt` explicitly labels itself “JUDOREPLAYKIT REV.8 — SUPPORTING SOURCE FILES” and names the source archive `JudoReplayKit_Rev8_Review_SANITIZED_20261108.zip`.
+- `02_CURRENT_APP_JS.txt` explicitly labels the preserved source as Rev.8 and identifies its original path as `app/web/app.js`.
+- `03_APP_JS_BACKUP_BEFORE_OPTION_A.txt` and `04_APP_JS_BACKUP_BEFORE_24H_LOOKBACK.txt` explicitly identify themselves as Rev.8 backups.
+- The Rev.8 collection report lists the historical app files `app\\web\\app.js`, `app\\web\\index.html`, `app\\web\\hls.min.js`, and dated app.js backups.
+- The search also returned Rev.9 PoC1 architecture/review material and test-history exports. These describe the Rev.9 requirements and isolated media-pipeline tests; they are not an integrated Rev.9 application source package.
+
+No result from this search established a Rev.9 app entry point, app.js, index.html, application project manifest, or source archive.
+
+### Consolidated answer: what was actually tested
+
+The existing tests were performed against the isolated Rev.9 PoC1 tooling/test workspace, not against an integrated Rev.9 application. They covered synthetic media generation/inspection/full decode, MediaMTX RTSP ingest and continuous segment recording, Playback API list/get, validation and browser playback of retrieved MP4 files, including retrieval while a synthetic publisher remained active. The user's observed browser test confirmed video, audio and forward/backward seeking of a retrieved MP4.
+
+These are real component/pipeline tests. They establish that selected media tools and the local recording/retrieval chain work under the tested synthetic conditions. They do not establish that a JudoReplayKit Rev.9 application exists or works.
+
+The following remain untested as integrated application behavior: app launch/UI, in-app live video, replay overlay, in-app replay controls, timestamp-correct persistent bookmarks, app-managed recording-folder selection, two-camera synchronization, and other outstanding M1/M2 acceptance gates listed earlier in this log. Standalone MP4 playback/seek must not be described as proof of in-app replay.
+
+### Existing Rev.9 source determination
+
+**Finding:** No existing integrated Rev.9 application source has been identified in the inspected and searched materials to date.
+
+Evidence boundaries:
+- The PoC1 workspace inventory found logs, tests, media test assets/configuration/recordings, and installed tools, but no integrated app source tree.
+- The Rev.9 Preflight and Tool Setup folders contain preparation/tool-download scripts and documentation, not app source.
+- The Desktop AI-review package's source folder is explicitly named `02_REV8_SOURCE` and contains historical Rev.8 files.
+- The saved source materials searched in this step explicitly identify the available application code as Rev.8.
+- Earlier repository audit recorded no Rev.9 app source in the GitHub repository's checked branch set.
+
+This is not proof that no Rev.9 source exists anywhere. Unsearched, unclassified or inaccessible non-protected locations and uninspected archives remain UNKNOWN / NOT VERIFIED. Do not inspect protected production/Rev.8/USB locations to resolve this gap. Do not infer that older UI/InstantReplay/update ZIP filenames contain approved Rev.9 source.
+
+### Preservation and decision boundaries
+
+- Preserve all historical Rev.8 source and update packages. Do not import, copy, execute, modify, or promote them to a Rev.9 baseline without a separately scoped explicit owner approval.
+- Do not create a new application source tree, choose a framework, or write implementation code without explicit owner approval.
+- Existing approved PoC1 workspace remains the only active Rev.9 development/test workspace.
+- Gemini, Mistral, and DeepSeek remain prior independent reviewers. This source-material search did not obtain a new review or approval from any of them.
+
+### Next action
+
+The owner can either identify one specific additional non-protected location expected to contain Rev.9 source, for a read-only inventory of that exact location, or explicitly approve a clean isolated M1 application source tree under the existing PoC1 workspace. Until then, no source creation/import or implementation is authorized. Do not repeat completed media-pipeline tests merely because the application source is missing.
+
+### Handover acceptance
+
+A new engineer/AI reading this entry can determine exactly what was tested, why those tests did not require app source, which source materials were positively identified as Rev.8, why no integrated Rev.9 source is currently verified, what remains unknown, which paths/packages are protected from reuse, and what owner decision is required next.
