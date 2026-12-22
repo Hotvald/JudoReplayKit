@@ -7007,3 +7007,59 @@ After creating the directory, verify its exact path and empty initial state. The
 - Integrated Rev.9 application: **NOT BUILT / NOT VERIFIED AS EXISTING**.
 - Integrated M1 acceptance: **NOT STARTED / NOT PASSED**.
 - Production readiness: **NOT READY**.
+
+
+---
+
+## 2026-12-22 — Approved Rev.9 application source root created and verified
+
+**Evidence source:** Owner-provided PowerShell 5.1 output from the guarded directory-creation command.
+
+### Observed result
+
+- The command first checked whether `C:\JudoReplayKit_Rev9_Dev\app` already existed. It did not.
+- `New-Item -ItemType Directory` succeeded.
+- PowerShell reported the new directory as:
+  - Full path: `C:\JudoReplayKit_Rev9_Dev\app`
+  - Creation time: `22-12-2026 19:37:21`
+- `Get-ChildItem` returned no entries. The directory is therefore empty at the time of the supplied check.
+- No source files, Go module, dependencies, MediaMTX binaries, or application configuration have been created yet.
+- This is the approved isolated Rev.9 source root (OD-1). It is separate from `C:\JudoReplayKit_Rev9_Dev\PoC1`.
+- The protected D: directories and USB storage were not accessed or modified by this operation.
+
+### Next work phase — coordinated technical review before implementation pins
+
+Before creating source files or pinning remaining dependencies, run one common, evidence-based review request with the four independent reviewers: **Gemini, Mistral, DeepSeek and Claude**. Give each reviewer the same facts, constraints, candidate versions and questions. Ask for explicit separation of:
+1. independently verified facts with source links and version/date,
+2. technical inference,
+3. risks or unresolved compatibility questions,
+4. recommendations,
+5. any genuine blocker requiring an owner decision.
+
+Review scope:
+- Go 1.27.5 installed on Windows x64; Linux target remains Ubuntu 22.04/24.04 x64.
+- Approved backend/database direction: Go + SQLite WAL using pure-Go `modernc.org/sqlite` (OD-2 is owner-approved; do not reopen as a preference vote).
+- Candidate `modernc.org/sqlite v1.64.0` and its declared Go 1.26.0 requirement / matching `modernc.org/libc v1.80.1`; verify exact tag/module metadata, platform build claims, license and transitive dependency inventory.
+- Candidate MediaMTX v1.23.0, including release assets, checksums, security patch baseline, tagged Go/toolchain compatibility, config migration, and Windows/Linux runtime behavior. It remains a candidate until local verification and tests.
+- Gemini's proposed integrated architecture and staged M1–M6 plan, with particular focus on live/replay independence, replay while recording is active, partial intervals, correct media-time/bookmark mapping, exact decoded-frame stepping, two-camera sync, cancellation/memory bounds, storage-full safe-stop, security, and offline packaging.
+- Do not repeat completed PoC1 baseline tests unless identifying a concrete reason or a changed condition.
+- Do not propose importing Rev.8 or unknown update archives.
+- No automatic deletion of recordings; preserve protected paths; no credentials in logs or source.
+- Do not claim app features are implemented or tested: the integrated application does not exist yet.
+
+Reviewer outputs are advisory. OD-1–OD-4 are already owner-approved and must not be reopened by a reviewer vote. If a reviewer identifies a specific blocker, require reproducible evidence, exact affected requirement, smallest safe mitigation, and whether it truly requires owner decision.
+
+After receiving the four responses, reconcile them into one decision register and update this log before implementing the first Go source files. Keep the four reviews distinguishable; do not merge away disagreements or represent missing reviews as approvals.
+
+### Status
+
+- OD-1 through OD-4: **OWNER-APPROVED**.
+- Go 1.27.5: **INSTALLED; VERSION AND WINDOWS/AMD64 ENVIRONMENT VERIFIED**.
+- Rev.9 source root `C:\JudoReplayKit_Rev9_Dev\app`: **CREATED AND VERIFIED EMPTY**.
+- PoC1: **PRESENT; KEPT SEPARATE AND UNMODIFIED BY THIS OPERATION**.
+- Four-reviewer technical round: **NEXT; responses not yet received for this round**.
+- MediaMTX v1.23.0: **LEADING CANDIDATE; NOT YET LOCALLY VERIFIED OR INTEGRATED**.
+- `modernc.org/sqlite v1.64.0`: **CANDIDATE; NOT YET PINNED, LICENSE-AUDITED, BUILT OR WAL-TESTED**.
+- Integrated Rev.9 application: **NOT BUILT / NOT VERIFIED AS EXISTING**.
+- Integrated M1 acceptance: **NOT STARTED / NOT PASSED**.
+- Production readiness: **NOT READY**.
