@@ -1,6 +1,6 @@
 # JudoReplayKit Rev.9 — Goal 1 Independent Review Package
 
-**Package version:** 1.0  
+**Package version:** 1.1  
 **Prepared:** 2026-12-22  
 **Purpose:** Independent review of the consolidated first-release product-requirements baseline (Rev.9 Requirements Draft 0.5).  
 **Reviewers:** Gemini, Mistral, DeepSeek and Claude must each receive this exact package, unchanged, in this exact order. Do not tailor or selectively omit material for any reviewer.
@@ -8,7 +8,7 @@
 ## Package order — fixed
 
 1. This review brief.
-2. Complete `REV9-REQUIREMENTS-DRAFT.md` version 0.5.
+2. Complete `REV9-REQUIREMENTS-DRAFT.md` version 0.6.
 3. Complete `DECISIONS.md`, including the 2026-12-22 owner-decision section.
 
 The source documents are embedded below in full. This package is the common review payload; all four reviewers must receive the same bytes/text and sequence.
@@ -72,12 +72,12 @@ Do not write or modify repository files. Return findings only.
 
 ---
 
-# PART 2 — REV9-REQUIREMENTS-DRAFT.md (version 0.5)
+# PART 2 — REV9-REQUIREMENTS-DRAFT.md (version 0.6)
 
 # JudoReplayKit Rev.9 — Requirements Specification
 
 **Original date:** 2026-11-08  
-**Version:** 0.5 (2026-12-22 owner clarifications)  
+**Version:** 0.6 (2026-12-22 consolidated Goal 1 corrections and owner clarifications)  
 **Status:** Consolidated Rev.9 product-requirements baseline — Draft 0.4 was approved by the owner on 2026-11-08; the 2026-12-22 amendments below are owner-approved individually. Goal 1 consolidated baseline is awaiting final owner sign-off. This document does not approve architecture or implementation technology.  
 **Purpose:** Define the product requirements and acceptance basis for a clean, independent Rev.9 implementation. Rev.9 is not a repair or continuation of Rev.8 architecture.
 
@@ -344,7 +344,7 @@ Boundaries:
 - Management/metrics exposure is separate from camera ingest.
 - Optional supervisor/multi-mat functionality must not be a dependency of per-mat operation.
 
-**OPEN:** Backend language, database, media server, protocol, codec/container, browser pipeline, reverse proxy, installer technology, process topology and preload/cache strategy. Evaluate against functional requirements, cross-platform support, license, maintenance, resource use and test evidence. Rev.8 components are not automatically mandated.
+**RESOLVED OWNER DECISIONS (technology baseline, not implementation verification):** OD-1 selects the isolated Rev.9 source tree `C:\JudoReplayKit_Rev9_Dev\app`; OD-2 selects a Go backend and SQLite WAL through pure-Go `modernc.org/sqlite`; OD-3 requires a verified patched MediaMTX release and explicitly rejects v1.21.3 as the Rev.9 baseline; OD-4 fixes the initial validation matrix at Windows 10/11 x64 and Ubuntu 22.04/24.04 x64 with Chrome/Chromium. These decisions are binding and must not be presented as open technology choices. Exact dependency versions, the verified patched MediaMTX release, protocols, codecs/containers, browser pipeline, installer technology, process topology and preload/cache strategy remain technical verification/design work under Goals 2 and 3. Rev.8 components are not automatically mandated.
 
 ## 14. Performance and reliability
 
@@ -353,7 +353,7 @@ Boundaries:
 - Replay controls do not affect live or recording.
 - Straightforward return to current live.
 - Continuous recording under supported two-camera load.
-- Exact one-decoded-frame stepping if delivered as required by Section 5.3.
+- Exact one-decoded-frame stepping forward/backward in the selected camera is mandatory; every action must advance exactly one actual decoded frame. This is a functional requirement, not conditional on implementation delivery.
 
 **OPEN:** Numeric thresholds for replay click-to-visible, selected live delay, return-to-live, seek, bookmark acknowledgement, camera sync, recovery and sustained resource load. Establish after selecting reference hardware, cameras, network, storage, OS and browser, then obtain owner approval before making numbers binding.
 
@@ -379,7 +379,7 @@ All tests start **NOT RUN**. A test is not passed until run against a Rev.9 cand
 - **AT-014 Camera position/setup:** With tripods in opposite corners, verify both views show useful complementary coverage of the competition area; document camera placement/settings.
 
 ### Instant Replay
-- **AT-020 Look-back interval:** Test 5/10/15/20/30 seconds, including default 15 seconds. Capture click time, logical interval, API/request span, media span and actually visible frames. Verify exact logical user interval.
+- **AT-020 Look-back interval:** Test 5/10/15/20/30 seconds, including default 15 seconds. Capture click time, logical interval, API/request span, media span and actually visible frames. Verify the logical interval ends at the Replay press instant and is independent of Live Delay; repeat with at least two Live Delay settings (including 1 second and 5 seconds). Record frame presentation/PTS at interval boundaries; Goal 2 must define and demonstrate deterministic inclusion/exclusion of boundary frames.
 - **AT-027 Slow motion:** Verify slow-motion playback at every speed offered by the product, including stable visible progression and truthful speed indication. Confirm pause/seek/frame-step interaction and that live display, Live Delay, ingest and both recordings remain unaffected.
 - **AT-090 Live-edge replay availability:** Press Replay while the newest recording segment is still in progress. Verify replay opens without waiting for finalization; if the full look-back interval is unavailable, verify the actual available interval is shown and no missing footage is implied.
 - **AT-021 Pause stability:** Pause at a known media timestamp; wait 30 seconds; verify no drift or snap to live.
@@ -398,7 +398,7 @@ All tests start **NOT RUN**. A test is not passed until run against a Rev.9 cand
 - **AT-091 Dual-camera bookmark mapping:** Create a bookmark for a shared event; verify it stores the common event/reference time and both camera-specific media mappings, and opening it presents each available camera view with honest offset/uncertainty.
 - **AT-034 Bookmark persistence:** Marker survives refresh, browser restart and app restart and leads to corresponding continuous archive.
 - **AT-035 Bookmark UI:** Create marker without opening drawer; compact control remains accessible and confirmation is truthful.
-- **AT-036 Live bookmark mapping:** If live-time bookmarking is supported, verify marker maps to the media time represented by the selected live delay.
+- **AT-036 Live bookmark mapping (mandatory):** Create a bookmark from the Live Delay view. Verify it identifies the media/event time represented by the frame/view actually displayed to the operator, not button-press wall-clock time, and stores the corresponding mapped media positions for both cameras. Record mapping offset and uncertainty honestly. This test is unconditional; live-time bookmarking is a first-release requirement.
 - **AT-037 Bookmark retry/concurrency:** Duplicate/retried requests and two clients do not create ambiguous or lost markers.
 
 ### Storage and resilience
@@ -406,7 +406,8 @@ All tests start **NOT RUN**. A test is not passed until run against a Rev.9 cand
 - **AT-041 Disk full/write stall:** Verify no automatic deletion, no false recording-healthy status, safe stop/alert and preservation of finalized data.
 - **AT-042 Destination removed:** Remove disposable storage; app detects failure and does not silently switch or delete.
 - **AT-043 Read/write contention:** Sustain two-camera recording while replay reads older media; verify bounded contention and no recording interruption.
-- **AT-044 Explicit deletion:** Verify exact scope is displayed and explicit approval is required before any recording is deleted.
+- **AT-038 Sequential tournaments:** Complete tournament A, verify both camera recordings and bookmarks remain retrievable in the archive, then start tournament B using its selected storage location. Verify A remains intact and retrievable, B records independently, and the UI/workflow permits only one active tournament per PC/mat.
+- **AT-044 In-app deletion exclusion:** Verify the first-release UI exposes no recording-delete function or deletion action. Confirm manual file deletion is outside JudoReplayKit and that no application cleanup, update, uninstall or recovery path deletes user recordings.
 
 ### Synchronization
 - **AT-050 Two-camera sync:** Use a repeatable shared visible timing event; measure offset at start and after sustained run.
@@ -417,7 +418,7 @@ All tests start **NOT RUN**. A test is not passed until run against a Rev.9 cand
 - **AT-061 No paid dependency:** Verify no paid account, subscription, cloud relay, paid plugin or premium external-tool feature is needed for core use.
 - **AT-062 PRISM free ingest:** Test mobile/camera PRISM stream using free supported capability on a platform PRISM supports; test loss/reconnect and two-stream case where source setup allows.
 - **AT-063 OBS interoperability:** Test OBS as a free source on supported Windows and Linux host platforms.
-- **AT-064 Endpoint security:** Verify only documented endpoints are exposed; management/diagnostics and archive paths reject unauthorized/invalid access according to approved security policy.
+- **AT-064 Network access and endpoint security baseline:** Verify password protection is off by default; when off, show a clear warning that devices on the same LAN can access the app. Verify that other LAN clients can view live video and Instant Replay but cannot start/stop tournaments, change configuration or administer recordings. Verify password enforcement when enabled; local-network-only access; no direct internet exposure, cloud access or automatic router/NAT port mapping (including UPnP/NAT-PMP). Verify any inbound Windows/Linux host-firewall rule is created only after a clear explanation of purpose, app/service, protocol/port, network scope and security implications followed by active user approval; no silent or blanket rule. Detailed endpoint/auth/session/path security tests remain in Goal 3.
 - **AT-065 License compliance:** Inventory bundled dependencies and verify license/redistribution obligations before release.
 - **AT-070 Clean Windows install:** Install/launch/use/update/uninstall on a clean supported Windows environment without manual config editing.
 - **AT-071 Clean Linux install:** Same for each supported Linux distribution/release.
@@ -443,17 +444,18 @@ Tests requiring a reference rig or numeric thresholds may initially produce expl
 1. Replay is an overlay on live; independent from live and recording.
 2. Replay look-back choices 5/10/15/20/30 seconds; 15 seconds default; interval ends at Replay press.
 3. Exact one-decoded-frame forward/backward stepping is required independently in either selected camera; the cameras need not step in lockstep.
-4. Slow-motion Instant Replay is required; exact speed choices/audio behavior remain open.
+4. Slow-motion Instant Replay is required; exact selectable speed choices remain for practical testing and audio is explicitly non-priority and may be muted, degraded, interrupted or disabled.
 5. Replay opens immediately at the live edge; partial availability is shown honestly rather than waiting for segment finalization.
 6. One bookmark represents a shared event and stores per-camera media mappings; both available views are shown when opened.
 7. Live Delay choices are 1/2/3/4/5 seconds, default 2 seconds, independent of Replay look-back.
 8. No automatic deletion; controlled recording stop before storage exhaustion uses a test-derived safety reserve; explicit approval is required for any deletion.
 9. Bookmarks are markers into continuous recording, not clips; no fixed pre/post-roll; bookmark from Instant Replay maps to viewed media timestamp.
 10. Two cameras per mat, opposite corners, each on a tripod; automatic alignment reports measured offset/uncertainty without an unvalidated numeric guarantee.
-11. Local-first access, optional password protection desired, with ease of use; Windows and Linux easy installation; ChromeOS conditional only.
+11. Local-network-only access; no direct internet exposure or cloud; no automatic router/NAT port mapping. Password protection is optional and off by default with a clear same-LAN access warning. A narrowly scoped inbound host-firewall rule may be created only after clear disclosure and active user approval. Other LAN clients may view live and Instant Replay but cannot perform operator/admin actions. Windows/Linux easy installation; ChromeOS conditional only.
 12. Free-tool compatibility, no mandatory paid dependencies, local offline core after installation.
 13. Supervisor feature is nice-to-have only and may be omitted/deferred.
 14. Performance numbers are to be established after practical testing on a defined reference setup.
+15. OD-1–OD-4 are resolved owner decisions and are not open technology selections: isolated source tree; Go + SQLite WAL via `modernc.org/sqlite`; verified patched MediaMTX release (v1.21.3 rejected); initial Windows/Ubuntu and Chrome/Chromium validation matrix.
 
 ### Remaining technical work — not unresolved owner product decisions
 - Camera/device/protocol compatibility matrix: verify during implementation and acceptance testing.
@@ -462,7 +464,7 @@ Tests requiring a reference rig or numeric thresholds may initially produce expl
 - Listener bindings, camera authentication/pairing and session handling: security-review in Goal 3 while preserving the approved network boundary.
 - Numeric performance targets: establish on the defined reference setup through practical testing; do not invent guarantees.
 
-The following Goal 1 items are **closed by explicit owner decisions dated 2026-12-22** and must not be asked again absent a concrete, documented blocker or an owner-requested change: one active tournament at a time per PC/mat; local-network-only exposure with no internet/cloud/automatic port opening and optional password disabled by default with a clear LAN warning; mandatory first-release live-time bookmark; mandatory slow motion with audio non-priority.
+The following Goal 1 items are **closed by explicit owner decisions dated 2026-12-22** and must not be asked again absent a concrete, documented blocker or an owner-requested change: one active tournament at a time per PC/mat; local-network-only exposure with no direct internet/cloud access or automatic router/NAT mapping; password optional/off by default with clear same-LAN warning; narrowly scoped host-firewall rule only after clear disclosure and active approval; other LAN clients view-only (live and Instant Replay) with operator/admin actions restricted to local operator PC; mandatory live-time bookmark; mandatory slow motion with audio non-priority; Live Delay 1–5 seconds means total camera-capture-to-visible-PC delay; no in-app recording deletion in first release (manual file management remains outside the app).
 
 ### Gate B — decide after prototype/reference environment or before release as appropriate
 - Reference PC/camera/router/storage/display profile and supported browser versions.
@@ -484,9 +486,11 @@ The following Goal 1 items are **closed by explicit owner decisions dated 2026-1
 - No promise of ChromeOS support before feasibility testing.
 - No requirement to preserve Rev.8 implementation choices or repair Rev.8.
 
-## 18. Draft 0.4 change summary
+## 18. Revision history and change summary
 
-Compared with Draft 0.3, this revision:
+### Draft 0.4 change summary
+
+Compared with Draft 0.3, Draft 0.4:
 1. Carries forward the confirmed replay look-back choices/default and precise user-visible interval semantics.
 2. Defines immediate replay at the live edge, without waiting for segment finalization, and truthful display of partial availability.
 3. Clarifies exact independent frame stepping in either selected camera; frame-lock between cameras is not required.
@@ -503,11 +507,25 @@ Compared with Draft 0.3, this revision:
 **Draft 0.4 approval history:** The owner explicitly approved Draft 0.4 on 2026-11-08 as the product-requirements implementation baseline. Version 0.5 preserves that approval and incorporates the separately approved 2026-12-22 clarifications. The consolidated Goal 1 baseline is now submitted for explicit owner sign-off. This approval boundary concerns product requirements only; it does not approve implementation architecture or waive Goals 2 and 3.
 
 
----
+### Version 0.6 change summary (2026-12-22)
+
+This controlled consolidation applies the previously completed Goal 1 cross-review source audit and the four subsequent explicit owner clarifications. It does not reopen settled requirements or approve architecture/coding.
+1. Removes Go/backend, SQLite/database and MediaMTX from the §13 OPEN list and records binding OD-1–OD-4 as resolved owner decisions, while leaving exact versions and verification to Goals 2/3.
+2. Makes exact decoded-frame stepping and live-time bookmark acceptance unconditional; strengthens AT-020 to verify Replay interval independence from Live Delay and record PTS boundaries for Goal 2 definition.
+3. Adds AT-038 for sequential tournaments and clarifies that AT-044 verifies absence of in-app deletion; manual file deletion is outside the app.
+4. Expands AT-064 to test password default/warning, view-only LAN client permissions, local-only exposure, no router/NAT mapping, and explicit consent before any host-firewall rule.
+5. Records Live Delay as total camera-capture-to-visible-PC delay, not an additional buffer; numeric tolerance remains a practical-test matter.
+6. Reconciles slow-motion wording: speed choices remain for testing; audio is explicitly non-priority.
+7. Updates resolved owner decisions and this revision history to include the 2026-12-22 decisions on firewall consent, LAN permissions and no in-app deletion.
+
+**Approval boundary:** Version 0.6 is a consolidated candidate for final Goal 1 owner approval. It is not yet approved/closed, does not approve architecture or implementation technology beyond already binding OD-1–OD-4, and does not authorize Goal 2, Goal 3 or integrated coding.
+
 
 # PART 3 — DECISIONS.md (complete current version)
 
 # Product Decisions
+
+> **Authority note (2026-12-22):** This file retains historical discussion for traceability. Where older entries conflict with later explicit owner decisions, the later dated decision controls. The consolidated product-requirements baseline in REV9-REQUIREMENTS-DRAFT.md v0.6 and the final owner-decision section at the end of this file are authoritative. Fixed bookmark pre/post-roll is withdrawn; one active tournament per PC/mat is confirmed; Live Delay is total capture-to-visible-PC delay; network access is local-only with approved firewall-consent and LAN-client restrictions; and no in-app recording deletion is included in first release. No automatic deletion is ever permitted.
 
 ## Confirmed decisions
 
@@ -526,7 +544,7 @@ Requirements:
 Reason:
 A referee must be able to retrieve the full sequence around a moment later, even when no bookmark or clip was created during the match.
 
-Retention duration and disk-full policy remain to be finalized. A 30-day retention period and deletion of the oldest recording when storage is full have been discussed, but are not a locked decision.
+**HISTORICAL / SUPERSEDED (2026-11-08):** The retention discussion above is not a current open decision. No automatic deletion is permitted under any circumstances; first release has no in-app delete function. Users may manually delete files outside the application. Disk-full behavior is a controlled stop with recordings preserved, as specified in the later 2026-11-08 storage clarification and 2026-12-22 owner decisions.
 
 ### Bookmarks
 - Keep bookmark controls visible but compact.
@@ -605,11 +623,11 @@ The owner has confirmed the following product requirements and preferences for t
 
 1. **Replay interval:** The proposed choices (5, 10, 15, 20 and 30 seconds; 15 seconds default) are accepted on the explicit interpretation that the selected duration is the look-back interval ending at the instant Replay is pressed. Example: pressing Replay at 14:32:10 with 15 seconds selected requests the interval 14:31:55–14:32:10. This defines the user-visible interval, not the underlying API/container retrieval span.
 2. **Frame stepping:** Choose option A: the product promise is one actual decoded video frame per step, forward and backward, subject to feasibility and verification in the supported playback implementation. Do not silently substitute approximate time jumps.
-3. **Bookmarks during replay:** The operator must be able to create a bookmark while viewing Instant Replay. The bookmark must identify the relevant event/media time in the replayed sequence, not merely the wall-clock time when the button is pressed. Keep the proposed retrieval window of 30 seconds before and 15 seconds after the bookmarked event. The implementation must account for post-roll footage becoming available after the event.
-4. **Retention/deletion:** Choose option C: no automatic retention-based or low-space deletion. The user manages recordings. Any deletion of recordings must require explicit user approval before it happens. The UI must make the selected items/scope clear and warn about low storage; do not delete automatically to recover space.
+3. **Bookmarks during replay — HISTORICAL / PARTLY SUPERSEDED:** The ability to bookmark during Instant Replay remains. The fixed 30-second pre-roll/15-second post-roll retrieval window was withdrawn by the later 2026-11-08 clarification; a bookmark is a marker into continuous recording, not a generated clip.
+4. **Retention/deletion — HISTORICAL / SUPERSEDED IN PART:** The prohibition on automatic retention-based or low-space deletion remains binding. The former assumption that the UI should support explicit deletion is superseded by the 2026-12-22 owner decision: no in-app delete function in first release. Manual file deletion outside the app is permitted by the user. No application workflow may delete recordings.
 5. **Two-camera synchronization:** Choose option A: attempt automatic synchronization and report measured alignment/uncertainty honestly. Do not claim a guaranteed numeric tolerance unless later validated and explicitly approved.
-6. **Network access:** Choose option C, subject to usability: local access should be straightforward by default, with the option to enable password protection. The security design must not add unnecessary friction to ordinary local operation; exact exposure defaults and authentication flow must be specified without compromising safety.
-7. **Tournament/mat scope:** NOT DECIDED. The owner did not understand the distinction in the earlier question. Explain the practical difference and obtain an explicit answer before freezing scope. Do not assume single-mat or multi-mat support.
+6. **Network access — HISTORICAL / SUPERSEDED BY 2026-12-22:** The current binding boundary is local-network-only; no direct internet exposure, cloud access or automatic router/NAT port mapping. Password protection is optional and disabled by default with a clear same-LAN warning. Host-firewall inbound rules require clear disclosure and active approval. Other LAN clients may view live/Instant Replay but may not perform operator/admin actions.
+7. **Tournament/mat scope — HISTORICAL / SUPERSEDED BY 2026-12-22:** One active tournament at a time per PC/mat is confirmed for first release. Completed recordings remain archived; a later tournament may be started. No simultaneous multi-tournament/multi-mat management on one PC. Supervisor remains optional.
 8. **PRISM usage:** PRISM is intended to run on the mobile device or camera that sends/streams video to JudoReplayKit; it is not requested as a desktop control/production dependency. Integration should therefore focus on receiving the stream from the mobile/camera source using free capabilities. Preserve protocol-level interoperability and the no-paid-dependency requirement. OBS remains a possible free PC/Linux test source/compatibility tool where relevant, not a requirement to run PRISM on Linux.
 9. **Performance:** The owner agrees that immediate replay, independent live/recording operation and straightforward return-to-live are functional requirements now, while exact numerical timing thresholds are established after practical tests on a defined reference setup.
 
@@ -676,7 +694,7 @@ The two cameras are placed in opposite corners of the competition area to captur
 Supervisor switching between mats is **nice-to-have only**. It must not complicate the project, delay delivery or degrade the primary per-mat referee workflow. It may be omitted from the initial release. Independent per-mat operation is the baseline; multi-mat/supervisor functionality is not a core release dependency.
 
 ### Live delay and local/free operation
-- The mat referee needs live camera viewing with a selectable delay, distinct from Instant Replay. Exact delay choices/default remain open.
+- **HISTORICAL / SUPERSEDED:** Live Delay choices are 1/2/3/4/5 seconds, default 2 seconds, and the 2026-12-22 owner clarified that these represent total camera-capture-to-visible-PC delay, not an additional buffer. The delay remains independent of Instant Replay look-back.
 - Windows and Linux easy installation are confirmed priorities; ChromeOS remains conditional/exploratory.
 - Core operation must work locally without ongoing internet, account, cloud, subscription or paid component dependency after installation.
 - Accept free PRISM mobile/camera streams using free supported features and OBS interoperability on Windows/Linux. PRISM is not a required desktop host dependency and must not be claimed as Linux desktop support.
@@ -712,7 +730,7 @@ This section supersedes earlier OPEN wording where it conflicts with the decisio
 ### Slow motion
 - **CONFIRMED:** Instant Replay must support slow-motion playback as well as normal playback, pause, seek and exact frame stepping.
 - **CONFIRMED:** Slow motion must not affect live viewing, live delay, ingest or continuous recording.
-- **OPEN:** Exact selectable slow-motion speed values and audio behavior; determine through implementation feasibility and practical review, then document clearly.
+- **OPEN (limited):** Exact selectable slow-motion speed values remain for practical testing. **SUPERSEDED:** Audio behavior is not an open quality requirement; slow-motion audio is explicitly non-priority and may be muted, degraded, interrupted or disabled.
 
 ### Live delay
 - **CONFIRMED:** Live Delay choices are **1, 2, 3, 4 and 5 seconds**, with **2 seconds as the default**.
@@ -722,7 +740,7 @@ This section supersedes earlier OPEN wording where it conflicts with the decisio
 ### Storage full / write failure
 - **CONFIRMED:** Warn about low storage and stop recording in a controlled manner before the destination is completely exhausted, using a safety margin established by practical testing.
 - **CONFIRMED:** Preserve existing recordings. Never automatically delete any recording, including the oldest recording.
-- **CONFIRMED:** Any deletion requires explicit user approval of the exact scope.
+- **SUPERSEDED for first-release UI:** No in-app deletion function is included in first release. The user may delete files manually outside the app. No automatic deletion or application-initiated deletion is permitted.
 - **DERIVED:** A controlled stop must leave completed recordings accessible and must mark/classify any incomplete tail segment honestly. No fixed reserve size is approved; establish it by testing on the supported storage/reference setup.
 
 These are product decisions and requirements only. They do not select a media server, protocol, database, codec/container, browser pipeline or other implementation technology. No code or environment changes are authorized by these decisions.
@@ -738,3 +756,21 @@ These explicit owner decisions supplement and, where stated, supersede earlier w
 4. **Slow motion:** Mandatory in first-release Instant Replay. Exact selectable speeds may be determined through practical testing. Slow-motion audio is explicitly non-priority; it may be muted, degraded, interrupted or disabled. No slow-motion audio-quality or continuity requirement applies. This does not weaken the separate exact one-decoded-frame forward/backward requirement.
 
 These are product decisions, not proof of implementation feasibility, test completion or architecture approval. They do not reopen or replace OD-1–OD-4.
+
+
+## Rev.9 owner decisions — 2026-12-22 consolidated Goal 1 clarifications
+
+This section records the complete owner-approved product/security boundary for the four clarifications resolved during Goal 1. It is authoritative over any conflicting historical wording above.
+
+1. **Tournament model:** One active tournament at a time per PC/mat. Storage is selected at tournament start; both cameras record continuously; completed recordings remain in the archive; another tournament may start afterward. No simultaneous management of multiple tournaments/mats on one PC in first release.
+2. **Local network and password:** Access is limited to the local network. No direct internet exposure and no cloud access. Password protection is optional and disabled by default. When disabled, the app must clearly warn that devices on the same LAN can access it.
+3. **Router versus host firewall:** No automatic router/NAT port mapping (including UPnP/NAT-PMP). A narrowly scoped inbound Windows/Linux host-firewall allow rule is permitted only after clear explanation of purpose, app/service, protocol/port(s), network scope and security implications, followed by active user approval. No silent, blanket or pre-approved rule; no Public-network/internet scope absent separate explicit approval. Least privilege, elevation, cancellation and removal lifecycle are Goal 3 design/test items.
+4. **LAN client permissions:** Other LAN clients may view live video and Instant Replay only. They may not start/stop tournaments, change configuration or administer recordings. Operator/admin actions are restricted to the local operator PC. Detailed enforcement and behavior with password disabled must be verified in Goal 3.
+5. **Live Delay meaning:** Values 1–5 seconds (default 2) mean total elapsed delay from camera capture to visible presentation on the PC, including camera, encoder, network, ingest/playback pipeline and browser. It is not an additional buffer. Numeric tolerance and measurement acceptance remain practical Goal 2 work; claims must reflect measured delay and uncertainty.
+6. **Live-time bookmark:** Mandatory in first release; points to the media/event time represented by the displayed Live Delay view, not button-press wall-clock time, and maps to corresponding media positions for both cameras. It is a marker into continuous recordings, not a clip; no fixed pre/post-roll.
+7. **Slow motion:** Mandatory in first-release Instant Replay. Exact speed choices are established through practical testing. Audio is non-priority and may be muted, degraded, interrupted or disabled.
+8. **Deletion:** No in-app recording deletion function/UI in first release. The user may manually delete files outside the application. JudoReplayKit must never automatically delete, retention-clean, overwrite or delete recordings during low-space handling, update, uninstall, recovery or archive maintenance. Storage exhaustion must result in warning and controlled stop with recordings preserved.
+9. **OD-1–OD-4 are binding and resolved:** OD-1 source tree C:\\JudoReplayKit_Rev9_Dev\\app, isolated from PoC1; OD-2 Go backend with SQLite WAL via pure-Go modernc.org/sqlite; OD-3 a verified patched MediaMTX release is required and v1.21.3 is rejected as Rev.9 baseline; OD-4 initial validation matrix is Windows 10/11 x64 and Ubuntu 22.04/24.04 x64 with Chrome/Chromium. Exact versions and technical verification remain outstanding where applicable; these decisions are not architecture implementation approval or evidence of tests passed.
+
+These are owner-approved product/technology-direction decisions, not evidence that implementation is complete or that Goals 2/3 have passed. Goal 1 remains subject to final consolidated owner approval.
+
