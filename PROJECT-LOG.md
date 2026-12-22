@@ -7771,3 +7771,16 @@ These are not answered clearly enough by the current approved wording. Do not in
 **Measurement and acceptance boundary:** The precise tolerance, measurement method, repeatability requirements and behavior when a selected total delay cannot be achieved remain to be established through practical Goal 2 testing on the defined reference setup. The UI and diagnostics must not imply that the selected total has been achieved unless measurements support that claim; report measured delay/uncertainty honestly. This clarification does not change the already-approved independence between Live Delay and the Instant Replay look-back interval.
 
 **Status:** This owner clarification is CLOSED. Remaining Goal 1 owner clarifications: LAN-client authority and whether the first release includes an explicit deletion UI. No requirements/decision source file has yet been revised to incorporate the consolidated corrections. Goal 1 remains open pending remaining owner answers, controlled document revision and explicit final approval. Goal 2/3 and integrated coding remain NOT STARTED / NOT AUTHORIZED.
+
+
+## 2026-12-22 — Goal 1 owner decision: LAN clients have restricted operational authority
+
+**Source:** Explicit owner answer to the Goal 1 clarification question about controls available to other devices accessing JudoReplayKit over the local network. The owner selected option **B**.
+
+**Decision:**
+- Other LAN clients may access the viewing functions (live video and Instant Replay) but must not receive the same operational authority as the local mat/operator PC.
+- Sensitive operational actions remain restricted to the local operator PC: starting/stopping tournaments and administering recordings. This includes preventing remote LAN clients from performing destructive or configuration-changing actions through the app.
+- This is a product permission boundary, not a claim that the detailed authentication/authorization implementation is already designed. Goal 3 must define and test enforcement, including behavior when optional password protection is disabled by default.
+- This decision does not change the existing local-network-only boundary, the approved optional-password default, or the approved warning that other devices on the LAN can access the app when password protection is off.
+
+**Status:** LAN-client authority clarification CLOSED. One Goal 1 owner clarification remains: whether the first release should include an explicit deletion UI. No requirements/decision source file has been changed by this entry. Goal 2/3 work and integrated application coding remain NOT STARTED / NOT AUTHORIZED.
