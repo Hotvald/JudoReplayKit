@@ -6971,3 +6971,39 @@ Perform a read-only workspace capacity/state check before creating any project f
 - Integrated Rev.9 application: **NOT BUILT / NOT VERIFIED AS EXISTING**.
 - Integrated M1 acceptance: **NOT STARTED / NOT PASSED**.
 - Production readiness: **NOT READY**.
+
+
+---
+
+## 2026-12-22 — Workspace capacity and source-root pre-creation check passed
+
+**Evidence source:** Owner-provided PowerShell 5.1 output from the read-only workspace check.
+
+### Observed results
+
+- C: free space: **113.57 GB**.
+- C: total capacity reported by the command: **231.90 GB**.
+- `C:\JudoReplayKit_Rev9_Dev`: present (the command successfully returned its directory metadata).
+- `C:\JudoReplayKit_Rev9_Dev\PoC1`: present (the command successfully returned its directory metadata).
+- `C:\JudoReplayKit_Rev9_Dev\app`: absent.
+- No directory was created or modified by this check.
+- The check did not access the contents of the protected D: directories and did not touch USB storage.
+
+### Decision / next action
+
+The workspace has sufficient free capacity for the next setup step. The owner previously approved creation of the isolated Rev.9 source tree at `C:\JudoReplayKit_Rev9_Dev\app` (OD-1). The next operation is to create **only that directory**, with a precondition that it must still be absent; if it unexpectedly exists by the time the command is run, stop and inspect rather than overwrite or clean it. PoC1 and all protected paths remain untouched.
+
+After creating the directory, verify its exact path and empty initial state. Then conduct the coordinated targeted review with Gemini, Mistral, DeepSeek and Claude against the same approved decisions and current dependency candidates before committing remaining implementation details. Reviewer feedback is advisory and does not reopen OD-1–OD-4.
+
+### Status
+
+- OD-1 through OD-4: **OWNER-APPROVED**.
+- Go 1.27.5: **INSTALLED; VERSION AND WINDOWS/AMD64 ENVIRONMENT VERIFIED**.
+- C: capacity check: **PASSED; 113.57 GB FREE**.
+- Workspace root and PoC1: **PRESENT**.
+- Clean Rev.9 source root: **ABSENT; CREATION IS NEXT OWNER-EXECUTED STEP**.
+- MediaMTX v1.23.0: **LEADING CANDIDATE; LOCAL INTEGRITY/COMPATIBILITY CHECK PENDING**.
+- SQLite: **CANDIDATE; PIN/LICENSE/BUILD/WAL TESTING PENDING**.
+- Integrated Rev.9 application: **NOT BUILT / NOT VERIFIED AS EXISTING**.
+- Integrated M1 acceptance: **NOT STARTED / NOT PASSED**.
+- Production readiness: **NOT READY**.
