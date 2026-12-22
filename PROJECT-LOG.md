@@ -6651,3 +6651,53 @@ A new AI or engineer reading this entry must understand that implementation may 
 - **Review handling:** Assess Gemini's claims against the actual source documents, the latest authoritative `PROJECT-LOG.md`, and available test evidence. Preserve the distinction between verified facts, reviewer claims/recommendations, unresolved technical questions, and owner decisions. Do not silently adopt proposed architecture or requirements.
 - **Current application status unchanged:** Integrated Rev.9 remains **NOT BUILT / NOT VERIFIED AS EXISTING**. Receipt of this reviewer text is not implementation or test evidence.
 
+
+
+---
+
+## 2026-12-22 — Gemini complete 29-page response received and initial independent assessment
+
+**Reviewer material received (2026-12-22):**
+- The owner supplied Gemini's response in three consecutive parts, identified as parts 1/3, 2/3 and 3/3. The complete supplied text runs from Section A through Section M, including the proposed source tree, M1–M6 implementation increments, M1 end-to-end demonstration, production roadmap and request for owner choices OD-1–OD-4.
+- This supersedes the earlier note that the pasted Gemini response was only a partial excerpt ending during Section M. The earlier note remains as a record of what was known at that earlier point; the response is now complete in the conversation.
+- No Claude response has yet been received. Gemini's proposal is not an approval by Gemini, Mistral, DeepSeek, ChatGPT, Claude, or the owner of a final architecture or production release.
+
+**Gemini proposal, summarized without adoption:**
+- Proposed M1 source root: `C:\JudoReplayKit_Rev9_Dev\app`.
+- Proposed backend: Go single binary, pure-Go SQLite driver, SQLite WAL.
+- Proposed media server: managed MediaMTX; Gemini suggests reusing v1.21.3 in loopback-only M1 and upgrading before LAN/production, with v1.22.1 named as target.
+- Proposed UI/media pipeline: embedded local web UI, direct video elements, hls.js/LL-HLS for live, /list + /get for M1 replay, then MP4Box.js + WebCodecs + OffscreenCanvas for exact frame stepping in M2.
+- Proposed sequence: M1 single-camera integrated vertical slice; M2 exact frame stepping/zoom; M3 Live Delay and live bookmarks; M4 two cameras/sync; M5 storage safe-stop/recovery; M6 real cameras, security, installers and release preparation.
+- All of the above remain reviewer recommendations pending evidence and any necessary owner decisions.
+
+**Initial independent review findings — not final architecture approval:**
+1. **Good project discipline:** Gemini correctly distinguishes the integrated app as not built/not verified, separates PoC component evidence from in-app acceptance, retains the no-auto-delete rule and protected D:\ paths, and proposes a testable vertical slice rather than claiming production readiness.
+2. **OD-1 (source path):** `C:\JudoReplayKit_Rev9_Dev\app` is consistent with the previously authorized isolated workspace and keeps application source separate from PoC1 evidence. This is a recommendation only; no source files have been created by this entry.
+3. **OD-2 (runtime):** Go + pure-Go SQLite is a plausible packaging/concurrency option, but Gemini's claims about binary size, build/release simplicity and driver behavior are not sufficient proof. Require a small architecture spike/benchmarks and pinned dependency/license verification before treating the choice as locked.
+4. **OD-3 (MediaMTX):** The security advisory GHSA-wfrm-qvx9-vhqc states that affected versions are <1.21.4 and patched versions are >=1.21.4; it recommends rotating potentially exposed credentials. This weakens the case for intentionally starting new M1 work on v1.21.3. Prefer evaluating an attested patched release for M1 rather than postponing the upgrade until LAN/production. The exact candidate release and its provenance/config compatibility must still be verified before use.
+5. **OD-4 (platform matrix):** Windows 10/11 x64 + Ubuntu 22.04/24.04 x64 + Chrome/Chromium is a proposed test matrix, not an owner-approved support commitment. Localhost is a reasonable initial security boundary, but must be reconciled with the eventual two-camera ingest/network model and the product's actual deployment environment.
+6. **Live Delay concern:** Gemini says hls.js `liveSyncDuration` covers the required 1–5 second range. hls.js documentation warns that values below roughly three segment durations are likely to cause playback stalls. With Gemini's proposed 1-second segment duration, the 1- and 2-second settings cannot be assumed stable. This needs a dedicated measured feasibility test/configuration design; a config parameter alone does not establish actual displayed delay.
+7. **Replay transport/seek concern:** The M1 proposal describes a streamed /get response and an HTML video replay, while the same review identifies missing Accept-Ranges and slow /get behavior on long segments. The exact transport contract, buffering strategy, seek semantics, cancellation, bounded memory and time-to-first-frame must be specified and tested. Do not silently regress to a whole-Blob download or claim responsive seek without evidence.
+8. **MediaMTX issue severity must be scoped accurately:** Issues #5550, #6465 and #6269 are real upstream reports, but their reproduction conditions and issue states matter. #5550 contains user-reported drift-reset/recording-loss cases; #6465 describes a specific fMP4/SRT/audio-before-IDR restart scenario on v1.21.2 and is marked done with linked #6644; #6269 is marked open and "more info needed". They are risk inputs, not proof that every stream or v1.22.1 deployment will fail. Validate the precise affected versions, fixes and reproduction conditions before labeling a risk confirmed for our target.
+9. **M1 scope inconsistency to resolve:** Gemini's M1 plan includes slow motion and persistent bookmarks, while some proposed implementation details are not fully specified (e.g. media-time mapping from extracted replay interval back to the original recording timeline, atomic/idempotent bookmark semantics, and how /get is seekable). Convert each M1 action into an explicit API contract and acceptance test before implementation.
+10. **Logging boundary:** The application should produce reproducible runtime/test evidence in its own logs. The developer/release process should update PROJECT-LOG.md with reviewed evidence; the running application should not be given uncontrolled responsibility to edit the Git repository's authoritative project log.
+11. **Architecture dependency order:** M2 exact frame stepping is a hard feasibility gate, not a feature to assume solved by choosing MP4Box.js/WebCodecs. Require an early isolated technical spike with burned-in frame numbers, CFR/VFR/B-frames, GOP boundaries, resource bounds and deterministic cleanup before committing the full implementation sequence.
+12. **No blanket architecture approval:** Gemini's proposal introduces multiple additional choices (RTMP ingest, LL-HLS settings, hls.js/MP4Box.js versions, database schema, browser support, UI layout, localhost-only control, storage polling interval, segment duration and recovery parser). They must be labeled as proposals and verified/approved at the appropriate gate; OD-1–OD-4 are not the only decisions that may matter.
+
+**Public-source checks performed during this initial assessment (2026-12-22):**
+- GitHub Security Advisory GHSA-wfrm-qvx9-vhqc: https://github.com/bluenviron/mediamtx/security/advisories/GHSA-wfrm-qvx9-vhqc
+- MediaMTX issue #5550 (time drift reports): https://github.com/bluenviron/mediamtx/issues/5550
+- MediaMTX issue #6465 (placeholder SPS/fMP4 case): https://github.com/bluenviron/mediamtx/issues/6465
+- MediaMTX issue #6269 (multiple PPS report; currently marked "more info needed"): https://github.com/bluenviron/mediamtx/issues/6269
+- MediaMTX configuration reference (LL-HLS segment/part settings and RAM/directory behavior): https://mediamtx.org/docs/references/configuration-file
+- hls.js API reference for `liveSyncDuration`, including the warning about too-low values: https://github.com/video-dev/hls.js/blob/master/docs/API.md
+- MP4Box.js memory-management guidance for `releaseUsedSamples`: https://github.com/gpac/mp4box.js/wiki/Memory-managment-in-MP4Box.js
+These public-source checks do not replace pinned-version source audits, reproducible tests or verification against the exact MediaMTX binary selected for Rev.9.
+
+**Current owner decisions and next actions:**
+- Existing authorization to create a clean isolated Rev.9 source tree remains in force. It is not necessary to ask the owner to authorize the source tree again.
+- Do not create the M1 source tree or begin coding until the necessary immediate implementation choices are confirmed or the owner explicitly delegates a constrained decision process. Do not treat Gemini's OD recommendations as already approved.
+- Prepare a concise decision brief for OD-1–OD-4 with evidence, risks and a recommended option for each; separate owner choices from implementation details that can be resolved through technical spikes.
+- Obtain Claude's independent review of Gemini's complete proposal if the owner supplies it; preserve any disagreement with Gemini rather than averaging conflicting claims.
+- Next technical gate should prioritize MediaMTX patched-version/provenance selection, M1 replay transport/seek contract, and an isolated M2 exact-frame feasibility spike plan. Keep the 1–5 second Live Delay requirement intact; test it rather than reducing it.
+- Integrated Rev.9 application remains **NOT BUILT / NOT VERIFIED AS EXISTING**. Integrated M1 acceptance remains **NOT STARTED / NOT PASSED**. Production remains **NOT READY**.
