@@ -6371,3 +6371,115 @@ Gemini, Mistral, and DeepSeek remain the previously consulted independent review
 5. Once the intended source location and scope are explicitly established, inventory that exact location read-only first, then prepare a minimal implementation proposal for review/approval before making changes.
 
 A person or AI taking over must treat the PoC1 directory as an existing test/tooling workspace—not as an existing integrated app—and must not infer that application source has been implemented merely because the media pipeline tests passed.
+
+
+## 2026-12-22 — Local read-only inventory of Rev.9 preparation folders and Desktop AI-review package
+
+### Purpose and scope
+
+This entry records the owner's latest read-only Windows PowerShell inventory, performed to determine whether the existing Rev.9 workspace or the already extracted Rev.9 preparation packages contain an integrated application source tree, and to classify the Desktop AI-review folder without opening or using historical source files.
+
+### Exact command scope and environment
+
+- Shell shown in the owner's transcript: Windows PowerShell, prompt `PS C:\Users\otval>`.
+- Read-only roots:
+  - `C:\JudoReplayKit_Rev9_Dev` (immediate children only in this command).
+  - `C:\JudoReplayKit_Rev9_Dev\JudoReplayKit_Rev9_PoC1_Preflight` (recursive).
+  - `C:\Users\otval\Desktop` (immediate children whose names match `JudoReplayKit` in the preceding command).
+  - `C:\Users\otval\Desktop\JudoReplayKit_AI_Review` (recursive).
+  - `C:\Users\otval\Downloads` (immediate children whose names match `JudoReplayKit` in the preceding command).
+  - `C:\Users\otval\Downloads\JudoReplayKit_Rev9_PoC1_Preflight_v0.1` (recursive).
+  - `C:\Users\otval\Downloads\JudoReplayKit_Rev9_PoC1_Tool_Setup_v0.1` (recursive).
+- Commands used `Get-ChildItem -Force`, recursive enumeration where specified, and selected metadata fields (Mode, Length, LastWriteTime, FullName/Name). No file contents were opened or executed.
+- No files or folders were created, changed, moved, copied, launched or deleted. No services or tests were run. The supplied commands did not inspect drive D: or any protected production/Rev.8/USB location.
+
+### Verified Rev.9 workspace and preparation-package findings
+
+The immediate children of `C:\JudoReplayKit_Rev9_Dev` were exactly:
+- `JudoReplayKit_Rev9_PoC1_Preflight` (directory; LastWriteTime 2026-11-16 16:11:12).
+- `PoC1` (directory; LastWriteTime 2026-11-17 17:38:55).
+
+The recursive contents of `C:\JudoReplayKit_Rev9_Dev\JudoReplayKit_Rev9_PoC1_Preflight` were:
+- `README.md` (3,579 bytes).
+- `scripts\00-PoC1-Preflight.ps1` (4,904 bytes).
+- `scripts` directory.
+No integrated application source or app project manifest appeared in this returned inventory.
+
+The already extracted Downloads folder `C:\Users\otval\Downloads\JudoReplayKit_Rev9_PoC1_Preflight_v0.1` contained:
+- `JudoReplayKit_Rev9_PoC1_Preflight\README.md` (3,579 bytes).
+- `JudoReplayKit_Rev9_PoC1_Preflight\scripts\00-PoC1-Preflight.ps1` (4,904 bytes).
+The already extracted Downloads folder `C:\Users\otval\Downloads\JudoReplayKit_Rev9_PoC1_Tool_Setup_v0.1` contained:
+- `README.md` (1,588 bytes).
+- `scripts\01-Download-PoC1-Tools.ps1` (5,939 bytes).
+These are preparation and tool-download materials, not an integrated Rev.9 application source tree. The folder listings show file names and metadata only; the file contents were not re-read in this inventory.
+
+### Desktop AI-review folder — historical Rev.8 classification
+
+The recursive inventory of `C:\Users\otval\Desktop\JudoReplayKit_AI_Review` showed two subfolders:
+
+1. `01_PROJECT_DOCUMENTATION`, containing:
+   - `AI-HANDOFF.md` (3,170 bytes).
+   - `DECISIONS.md` (2,731 bytes).
+   - `KNOWN-ISSUES.md` (4,076 bytes).
+   - `PROJECT-LOG.md` (50,893 bytes).
+   - `README.md` (626 bytes).
+   - `TEST-LOG.md` (40,544 bytes).
+2. `02_REV8_SOURCE`, containing:
+   - `app.js.backup_before_24h_20261107-140415.txt` (61,100 bytes).
+   - `app.js.backup_before_optionA_20261107-133909.txt` (61,107 bytes).
+   - `app.txt` (61,106 bytes).
+   - `Caddyfile.backup_20261106-162845.txt` (745 bytes).
+   - `Caddyfile.txt` (799 bytes).
+   - `COLLECTION-REPORT.txt` (1,284 bytes).
+   - `index.html` (18,284 bytes).
+   - `mediamtx-runtime.yml` (646 bytes).
+   - `README.txt` (2,182 bytes).
+   - `START-REV8-TEST.bat.txt` (117 bytes).
+   - `START-REV8-TEST.ps1.txt` (5,255 bytes).
+   - `STOP-REV8-TEST.bat.txt` (115 bytes).
+   - `STOP-REV8-TEST.ps1.txt` (2,091 bytes).
+
+The directory name `02_REV8_SOURCE`, filenames explicitly referring to REV8, and November 6–8, 2026 timestamps identify this as a historical Rev.8 review/source collection. The inventory did not inspect the contents, provenance, hashes, or runtime behavior of these files. Therefore it is not evidence of an approved Rev.9 source baseline and must not be used as one.
+
+**Preservation decision:** Do not open for implementation, execute, copy, import, modify, or promote any file from `C:\Users\otval\Desktop\JudoReplayKit_AI_Review\02_REV8_SOURCE` as part of Rev.9 work unless the owner explicitly authorizes a separately scoped historical-source review or migration. The existing protections for `D:\JudoReplayKit`, `D:\JudoReplayKit_Rev8_Test`, and `D:\JudoReplayKit_Arkiv` remain unchanged.
+
+### Other observed Desktop and Downloads candidates
+
+The Desktop JudoReplayKit-named immediate children included:
+- `JudoReplayKit_AI_Review` (directory).
+- `CREATE-JUDOREPLAYKIT-AI-PACKAGE.ps1` (16,893 bytes).
+- `JudoReplayKit_Rev8_Review_20261108-120408.zip` (244,208 bytes).
+
+The Downloads JudoReplayKit-named immediate children included:
+- Directories: `JudoReplayKit_Rev8_Review_SANITIZED_20261108 (1)`, `JudoReplayKit_Rev9_PoC1_Preflight_v0.1`, `JudoReplayKit_Rev9_PoC1_Tool_Setup_v0.1`, `JudoReplayKit_Storage_Update`, `JudoReplayKit_UI_Update`, and `JudoReplayKit_updated`.
+- Archives/scripts: `JudoReplayKit_BOM_SystemCheck_Fix.zip` (5,273 bytes), `JudoReplayKit_InstantReplay_Update.zip` (213,414 bytes), `JudoReplayKit_Recording_Setup_Repair.zip` (1,335 bytes), `JudoReplayKit_Rev8_Review_SANITIZED_20261108 (1).zip` (243,460 bytes), `JudoReplayKit_Rev8_Review_SANITIZED_20261108.zip` (243,460 bytes), `JudoReplayKit_Rev9_Focused_Gemini_Prompt_2026-11-18.txt` (8,114 bytes), `JudoReplayKit_Rev9_PoC1_Preflight_v0.1.zip` (7,893 bytes), `JudoReplayKit_Rev9_PoC1_Tool_Setup_v0.1.zip` (3,536 bytes), `JudoReplayKit_Rev9_PoC1_Tool_Setup_v0.2_REVIEW.ps1` (25,283 bytes), `JudoReplayKit_Rev9_PoC1_Tool_Setup_v0.3_REVIEW.ps1` (27,934 bytes), `JudoReplayKit_Storage_Update.zip` (10,611 bytes), `JudoReplayKit_UI_Fix_Download.zip` (202,121 bytes), `JudoReplayKit_UI_Stability_Update.zip` (202,490 bytes), `JudoReplayKit_UI_Update.zip` (201,270 bytes), and `JudoReplayKit_updated.zip` (94,207,423 bytes).
+
+These are filename/metadata observations only. Except for the two extracted Rev.9 preparation folders described above and the already documented ZIP-entry listings, no archive contents were inspected in this step. Names such as UI Update, updated, or InstantReplay do not establish revision, provenance, completeness, or approval. Treat these items as unclassified/historical candidates; do not extract, execute, copy, or import them into Rev.9 without a specific owner-approved review scope.
+
+### Consolidated source-discovery conclusion
+
+- **Verified:** The existing Rev.9 development root contains a PoC1 tooling/test workspace and a Preflight folder; the latter contains only its README and preflight script.
+- **Verified:** The two extracted Rev.9 preparation folders contain only Preflight and Tool Setup documentation/scripts.
+- **Verified:** The Desktop AI-review package has a clearly named `02_REV8_SOURCE` folder containing historical Rev.8 app/configuration files.
+- **Not found in inspected locations:** An integrated Rev.9 application source tree, application entry point, or Rev.9 app project manifest.
+- **UNKNOWN / NOT VERIFIED:** Other non-protected locations not included in the exact inventories above. This search does not establish that no Rev.9 source exists elsewhere on the computer, in cloud storage, or in an uninspected package.
+
+### Test status, reviewer status, and duplicate-test control
+
+This was a read-only filesystem inventory, not an application/media acceptance test. No existing PoC1 test result changes. Do not repeat completed MediaMTX/FFmpeg baseline tests. All in-app acceptance gates remain open as already recorded in the preceding audit entries.
+
+Gemini, Mistral, and DeepSeek remain the previously consulted independent reviewers. No new review was requested or received in this inventory. Their earlier findings remain advisory and do not authorize reuse of Rev.8 source, creation of a new source tree, framework selection, or architecture changes.
+
+### Exact next action and stop conditions
+
+1. Keep the existing PoC1 workspace intact; do not create another workspace.
+2. Do not use the Desktop `02_REV8_SOURCE` collection or any Rev.8/older update package as a Rev.9 source baseline.
+3. Do not inspect protected USB/production/Rev.8 paths.
+4. The remaining decision is whether the owner expects an existing integrated Rev.9 source in another specific, non-protected location, or explicitly approves creation of a clean isolated M1 app source tree under the existing `C:\JudoReplayKit_Rev9_Dev\PoC1` workspace.
+5. Until that decision is explicit, do not create source files, import code, select a framework, change configuration, or start implementation.
+6. If the owner identifies another source location, inventory only that exact non-protected location read-only first. Record filenames, sizes, timestamps, hashes and provenance before considering any use.
+7. If the owner approves a clean source tree, prepare a minimal implementation proposal and obtain approval for concrete files/technology before writing anything.
+
+### Handover check
+
+A new engineer/AI reading this entry can distinguish the existing Rev.9 test/tooling assets from the historical Rev.8 review package, knows the exact inspected paths and file inventory, understands what was and was not opened, knows why no source can be imported from the Rev.8 folder, and can proceed to the one remaining owner decision without repeating completed media tests or touching protected locations. Any unsearched location remains explicitly UNKNOWN / NOT VERIFIED.
