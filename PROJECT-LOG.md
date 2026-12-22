@@ -5791,3 +5791,15 @@ No deviation from the approved M1 scope is made by this entry. No claim is made 
 - No server restart, configuration change, recording modification, or new publisher start authorized or performed as part of this diagnostic step.
 - Next: read-only inspect listener/process state and the playback server's recent logs before deciding on any intervention.
 - Gemini, Mistral, and DeepSeek remain in the review context.
+
+
+## 2026-12-22 — MediaMTX long-running process state and Playback API timeout
+
+- Read-only process inspection confirmed the recording MediaMTX process (PID 7820) started 2026-11-18 20:53:38 and had an uptime of 33.57 days at the 2026-12-22 check; working set 26.12 MB.
+- Read-only process inspection confirmed the playback MediaMTX process (PID 11036) started 2026-11-18 21:14:32 and had an uptime of 33.56 days at the check; working set 27.25 MB.
+- Both expected listeners/processes were present during the check. These observations do not establish that long uptime caused the Playback API timeout.
+- Authenticated Playback API `/list` requests timed out (one initial request was interrupted; a subsequent request with an 8-second timeout reported "The operation has timed out"). No successful API response was obtained in this check.
+- The 120-second synthetic FFmpeg publisher (PID 16984, started 2026-12-22 10:28:52) was no longer running by the later process inspection. The recording folder had shown seven new segment files for `jrk-poc1` dated 2026-12-22, in addition to the two preserved 2026-11-18 files.
+- Current assessment: synthetic ingest and segment creation were observed; Playback API retrieval/active-segment availability and browser playback remain unverified. Long process uptime is a possible factor only, not a demonstrated root cause.
+- No MediaMTX process was stopped or restarted, no configuration was changed, and no recording was deleted or overwritten. A controlled restart is only a proposed diagnostic step and remains pending explicit owner approval.
+- Gemini, Mistral, and DeepSeek reviews remain part of the decision context. No architecture change has been approved.
