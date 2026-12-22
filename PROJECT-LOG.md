@@ -5780,3 +5780,14 @@ No deviation from the approved M1 scope is made by this entry. No claim is made 
 - No existing recording was reported overwritten or deleted. No configuration or architecture change made.
 - Next gate: query authenticated Playback API for the current time interval while publisher remains active, then test retrieval and actual browser playback if the API exposes a candidate segment.
 - Gemini, Mistral, and DeepSeek reviews remain in the decision context.
+
+
+## 2026-12-22 — Playback API query timed out
+
+- A read-only authenticated `/list` request for the completed synthetic recording interval (2026-12-22 10:28:45+01:00 to 10:31:00+01:00) failed with `The operation has timed out` after an 8-second client timeout.
+- A preceding request used a later interval (10:31:33 to 10:33:33) and produced no HTTP status or response body; it was interrupted/returned to the PowerShell prompt without a usable API result.
+- Therefore Playback API responsiveness and active-segment visibility are **not established**. This is not evidence that active segments are unsupported; server health/logs and request handling must be checked first.
+- Synthetic publisher PID 16984 had previously been observed running, with seven newly created recording segments. Its current state has not yet been rechecked.
+- No server restart, configuration change, recording modification, or new publisher start authorized or performed as part of this diagnostic step.
+- Next: read-only inspect listener/process state and the playback server's recent logs before deciding on any intervention.
+- Gemini, Mistral, and DeepSeek remain in the review context.
