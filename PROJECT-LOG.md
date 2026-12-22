@@ -7481,3 +7481,77 @@ The owner instructed that Mistral be skipped for the current Goal 1 review round
 - No requirements/decision documents were changed. Goal 1 remains open pending available reviews, cross-review reconciliation and explicit owner approval.
 
 Next action: send the unchanged Goal 1 Independent Review Package to DeepSeek, then Claude, and record each response separately.
+
+## 2026-12-22 — Goal 1 independent review received: Claude
+
+**Reviewer:** Claude  
+**Reviewer verdict:** NOT READY.  
+**Package coverage claimed:** Claude states that it reviewed the complete package in the supplied order: review brief, Requirements Draft v0.5, then DECISIONS.md.  
+**Review limitation disclosed by reviewer:** Claude says it is not a fresh reviewer because it had seen an earlier six-part package in this conversation. It also says H-05 and the MediaMTX version finding rely partly on its earlier web check. Claude cannot verify that other reviewers received identical bytes and did not receive PROJECT-LOG.md. No source documents were edited by Claude; no new tests are reported as executed.
+
+### BLOCKER / HIGH findings reported by Claude
+
+1. **B-01 — Document authority / OD-1–OD-4 / Section 13:** Claude says DECISIONS.md does not record OD-1–OD-4 consistently and Section 13 still lists backend language, database and media server as OPEN. It recommends recording the owner decisions and correcting Section 13. This overlaps Gemini's Section 13 contradiction finding. The exact document-authority claim must be checked against the current source documents before disposition; do not assume Claude's description is fully accurate.
+2. **H-01 — AT-036 conditional wording:** Same core issue as Gemini: mandatory live-time bookmarking is still phrased conditionally in the test.
+3. **H-02 — Host firewall interpretation:** Claude asks whether the prohibition on automatic port opening also forbids an installer adding host-firewall rules. It proposes visible consent for private-network firewall rules. This is an owner-clarification question, not an approved change. Existing owner decision prohibits automatic port opening and direct internet exposure; it does not yet expressly authorize installer-created firewall exceptions.
+4. **H-03 — Live Delay time base:** Claude says it is unclear whether 1–5 seconds means total camera-capture-to-visible delay or additional buffering. It proposes defining total end-to-end delay now and setting tolerance after tests. This needs owner clarification before being adopted.
+5. **H-04 — Crash/reboot/sleep recovery:** Claude identifies no explicit requirement for active-tournament recording after app crash or PC reboot, or for sleep/hibernation. It proposes automatic resume or a prominent action-required alert, gap recording, and preventing sleep during recording. These are proposed behaviors, not approved requirements.
+6. **H-05 — Automatic deletion/overwrite:** Claude notes INV-10 may be worded too narrowly and cites a MediaMTX recordDeleteAfter default of 1d. It proposes an absolute prohibition on automatic deletion and overwriting plus tests. The project already records the owner's hard rule that recordings must never be automatically deleted and that deletion requires explicit approval of exact scope. This finding therefore appears primarily to require reconciliation of existing owner intent with requirement wording and component defaults, not a new owner decision. The MediaMTX default/version assertion remains Claude-supplied and must be independently verified before technical reliance.
+7. **H-06 — Exact frame stepping:** Claude says Section 14's “if delivered as required by Section 5.3” makes exact stepping appear optional. Proposed wording removes the conditional phrase.
+8. **H-07 — Completed-tournament archive retrieval:** Claude says the requirements do not define how users browse/select completed tournaments and play recordings. It proposes listing completed tournaments and selecting camera/time/bookmark with replay, stepping and zoom controls. This may add UI scope and needs owner decision if not already implied by approved requirements.
+
+### MEDIUM / LOW findings reported by Claude
+
+- **M-01:** Define whether green/healthy status is per camera or combined, and ensure it reflects fresh visible frames.
+- **M-02:** Recording failure alerts should remain visible in every view, including replay overlay.
+- **M-03:** Define the time base for Replay press/end time and account for frames captured before the press but arriving later.
+- **M-04:** Clarify bookmark reference-view semantics when camera views are offset or one is stalled; Claude proposes saving available coverage while explicitly reporting missing coverage.
+- **M-05:** Clarify whether automatic alignment is mandatory or calibration is acceptable, and define an uncertainty-based pass rule.
+- **M-06:** Clarify whether audio is required for live and normal replay; this is separate from the already-decided non-priority status of slow-motion audio.
+- **M-07:** Clarify whether other LAN devices are supported full-replay clients or whether the mat PC is the only promised client. The existing LAN-access decision does not itself settle the supported client feature set.
+- **M-08:** Clarify whether LAN clients may stop tournaments or delete recordings, particularly with password protection disabled.
+- **M-09:** Make the security acceptance test concrete: default password state, visible warning, router port mapping, and documented exposed ports. This overlaps Gemini's AT-064 finding.
+- **M-10:** Number all requirements and map each to a test.
+- **M-11:** Ensure acceptance thresholds are approved before release acceptance, while not unnecessarily requiring all thresholds before coding.
+- **M-12:** Define maximum tournament/day duration and add a two-camera endurance test.
+- **M-13:** Add mouse-only operation as a derived requirement.
+- **M-14:** Improve AT-023 frame-identity evidence using frame-coded footage and boundary/VFR cases.
+- **M-15:** Ensure event ordering is robust to an incorrect or changing offline PC clock.
+- **L-01:** Add a complete v0.5 change summary.
+- **L-02:** Remove stale slow-motion audio “open” wording; no slow-motion audio requirement applies.
+- **L-03:** Mark superseded historical DECISIONS.md wording as superseded while retaining history.
+- **L-04:** Clarify whether release 1 includes a delete function; AT-044 currently may imply one.
+- **L-05:** Keep AT-037's two-client check as robustness-only or remove it if multi-client support is not required.
+
+### Claude's explicit “do not reopen” list
+
+Claude considers settled: replay overlay and return to live; look-back choices 5/10/15/20/30 seconds with default 15 and interval ending at Replay press; Live Delay choices 1–5 seconds default 2; exact one-decoded-frame stepping per camera without lockstep; mandatory slow motion with non-priority audio; mandatory live-time bookmarks mapped per camera without pre/post-roll; two cameras and one active tournament per PC; local-only network, optional password off by default with warning; no automatic deletion and controlled stop; no paid dependency and supervisor as optional.
+
+### Technical risks identified by Claude
+
+**Goal 2:** exact stepping with frame-coded material across OD-4 browsers and real phone footage; measured camera-to-screen Live Delay including stalls; simultaneous two-phone free PRISM ingest; repeated live-edge replay at segment boundaries while recording; bookmark mapping against a displayed coded frame; alignment checks at start and after long runs; H.264 decoding capability per browser build.
+
+**Goal 3:** verify patched MediaMTX version and checksum; inspect effective automatic-deletion configuration at every start; second-device port scan and per-OS firewall behavior; kill/reboot recovery; bookmark persistence after process kill/power loss; measured storage-stop reserve on a disposable volume; pinned dependencies and license inventory.
+
+Claude recommends a MediaMTX release at least v1.22.0 based on a claimed redirect vulnerability in earlier versions. Treat this as an unverified reviewer assertion until checked against authoritative release/security evidence and the actual candidate; it does not approve any MediaMTX version.
+
+### Initial cross-review assessment (not owner decisions)
+
+- Gemini and Claude independently identify the stale conditional AT-036, Section 13 technology OPEN contradiction, weak AT-064 security test, slow-motion audio wording, and missing v0.5 change summary.
+- Claude adds important candidate clarifications on firewall behavior, the definition of Live Delay, crash/reboot recovery, archive browsing, client authorization, and absolute deletion/overwrite behavior.
+- Claude's B-01 claim about OD-1–OD-4 being absent from DECISIONS.md requires direct source inspection; the project log already records OD-1–OD-4 as binding owner decisions, but that does not by itself prove the current DECISIONS.md or requirements document is internally complete.
+- Several Claude suggestions may add scope (archive browsing, host firewall automation, automatic restart behavior, mouse-only operation, full-day soak testing). They must not be inserted as requirements without owner approval or clear derivation from already approved requirements.
+- No reviewer recommendation has been adopted by this entry. No requirements or decision documents were changed. This is a record of Claude's report and an initial comparison only.
+
+### Goal 1 review status after Claude report
+
+- Gemini: RECEIVED — READY WITH MINOR CORRECTIONS.
+- Mistral: SKIPPED THIS ROUND — quota exhausted / unavailable; not a negative review or concurrence.
+- DeepSeek: AWAITING REVIEW.
+- Claude: RECEIVED — NOT READY.
+- Cross-review reconciliation: IN PROGRESS — Gemini and Claude reports received; DeepSeek pending.
+- Requirements corrections: NOT APPLIED.
+- Goal 1 owner approval: AWAITING.
+- Goal 2 and Goal 3: NOT STARTED; no integrated application coding authorized.
+
+**Next action:** Receive DeepSeek's report, then reconcile all findings against the actual Draft 0.5 and DECISIONS.md text, classify each as (a) correction needed to express an already approved requirement, (b) genuine owner decision needed, (c) technical verification/design task, or (d) out of scope/optional. Present only genuine owner questions to the user. Do not start Goal 2 or edit the requirements baseline before the review reconciliation and owner decisions are complete.
