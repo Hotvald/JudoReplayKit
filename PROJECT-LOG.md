@@ -5803,3 +5803,45 @@ No deviation from the approved M1 scope is made by this entry. No claim is made 
 - Current assessment: synthetic ingest and segment creation were observed; Playback API retrieval/active-segment availability and browser playback remain unverified. Long process uptime is a possible factor only, not a demonstrated root cause.
 - No MediaMTX process was stopped or restarted, no configuration was changed, and no recording was deleted or overwritten. A controlled restart is only a proposed diagnostic step and remains pending explicit owner approval.
 - Gemini, Mistral, and DeepSeek reviews remain part of the decision context. No architecture change has been approved.
+
+
+## 2026-12-22 — M1 Playback server restart and archived MP4 retrieval verified
+
+**Source:** User-provided PowerShell console logs and command output in the JudoReplayKit project conversation. **Environment:** Isolated Rev.9 PoC1 only. **Server version:** MediaMTX v1.21.3.
+
+### Controlled server restart
+
+- The user approved a controlled restart of the two isolated local MediaMTX servers after collecting their console logs.
+- Playback server (old PID 11036) was stopped first. Subsequent process and listener checks returned no process and no listener on port 19996.
+- Recording server (old PID 7820) was then stopped. Subsequent process and listener checks returned no process and no listener on port 18554.
+- Recording was restarted using the unchanged `PoC1/tests/mediamtx-local/mediamtx-test.yml`. Startup log at 10:43:18 confirmed MediaMTX v1.21.3 and RTSP listener `127.0.0.1:18554`; PowerShell confirmed listener PID **20316**.
+- Playback was restarted using the unchanged `PoC1/tests/mediamtx-local/mediamtx-playback.yml`. Startup log at 10:44:02 confirmed MediaMTX v1.21.3 and Playback listener `127.0.0.1:19996`; PowerShell confirmed listener PID **20300**.
+- No configuration changes were made as part of the restart.
+
+### Playback API and file retrieval
+
+- Authenticated `GET /list?path=jrk-poc1` for `2026-12-22T10:28:45+01:00` through `2026-12-22T10:31:00+01:00`, with a 10-second client timeout, returned **HTTP 200** after restart.
+- The response contained one recording:
+  - Start: `2026-12-22T10:28:52.942126+01:00`
+  - Duration: **119.530001 seconds**
+  - Returned media endpoint: local Playback `/get` URL for path `jrk-poc1`.
+- Authenticated retrieval from that returned `/get` URL returned **HTTP 200**.
+- The downloaded file was saved as:
+  `C:\\JudoReplayKit_Rev9_Dev\\PoC1\\logs\\M1-PlaybackGet-20261222-1045.mp4`
+- PowerShell reported file length **13,548,352 bytes** and LastWriteTime **2026-12-22 10:45:45**.
+- The credential itself is deliberately not recorded in this public log.
+
+### Assessment and remaining gates
+
+- **Verified:** After the controlled restart, the Playback API responded to the previously timing-out `/list` query and successfully returned the archived MP4 through `/get`.
+- The earlier timeout has not been reproduced after restart. The restart is temporally associated with restored responsiveness, but this alone does **not** prove that long uptime or a specific internal server condition was the root cause.
+- This test concerns a **completed/archived segment**. It does not establish retrieval from a segment while it is actively being recorded; the decisive active-segment test remains open.
+- MP4 container validity, stream metadata, full decode, and actual browser playback have not yet been verified for this newly downloaded file. HTTP 200 and file size alone do not prove a playable video.
+- No claim is made that the M1 active-segment replay gate has passed.
+- No recording was intentionally deleted or overwritten. No production, Rev.8, physical camera, firewall, PATH, registry, or unrelated service was touched.
+
+### Review continuity
+
+Gemini, Mistral and DeepSeek reviews remain in the project decision context. Their prior guidance remains unchanged: active-segment replay is the first decisive gate; browser playback must be tested separately; do not silently switch to a rolling-buffer architecture if the active-segment test fails.
+
+**Next step:** Inspect the downloaded MP4 with the existing PoC1 FFprobe executable and perform a full decode check; then separately plan the browser playback and active-segment tests. No architecture change is approved by this result.
