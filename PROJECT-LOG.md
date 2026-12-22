@@ -7684,3 +7684,65 @@ The report now counts as DeepSeek's independent review for this round, subject t
 **Cross-review status:** Three reviewer reports are now available (Gemini, Claude, DeepSeek). Mistral remains skipped. The focused source audit and cross-review reconciliation are still pending. No reviewer finding has been adopted as a requirement, no requirements/decision document has been edited, Goal 1 remains awaiting owner approval, and Goal 2/Goal 3 remain NOT STARTED. No integrated application coding is authorized.
 
 **Next action:** Audit the current Draft 0.5 and DECISIONS.md against the three reports, classify each finding by whether it corrects an already-approved requirement, needs an owner decision, belongs in later technical verification, or is optional/out of scope. Present genuine owner questions before changing the baseline.
+
+
+## 2026-12-22 — Goal 1 cross-review reconciliation: focused source audit completed
+
+**Scope actually checked:** Current GitHub main versions of REV9-REQUIREMENTS-DRAFT.md (v0.5), DECISIONS.md, and the existing Goal 1 review/source-check history in this log. This entry extends the earlier limited spot check; it does not repeat or replace that earlier evidence. No requirements or decision source file was edited in this audit.
+
+**Reviewer set:** Gemini, Claude and DeepSeek are independently received. DeepSeek's pasted report is confirmed by the owner as copied from DeepSeek despite its erroneous internal Reviewer: Claude header. Mistral remains skipped this round due to quota exhaustion.
+
+### A. Confirmed document corrections — express already-approved decisions; no new owner decision required
+
+1. **Draft 0.5 §13 technology OPEN list:** Still lists backend language, database and media server as OPEN. This conflicts with OD-1/OD-2 and the OD-3 constraint already established as owner decisions. Correct by removing those already-decided dimensions from OPEN; retain only genuinely unresolved implementation choices and exact verification work. OD-3 does not mean an arbitrary MediaMTX version is approved: the candidate must still be a verified patched release.
+2. **Draft 0.5 AT-036:** Still begins “If live-time bookmarking is supported”. This conflicts with the explicit 2026-12-22 mandatory first-release live-time bookmark decision. Rewrite as an unconditional test of the displayed Live Delay media/event timestamp and both camera mappings.
+3. **Draft 0.5 §14:** Exact one-decoded-frame stepping is phrased “if delivered as required by Section 5.3”. Remove conditional wording; retain the Goal 2 feasibility proof and owner-escalation rule if infeasible.
+4. **Draft 0.5 §16 resolved list:** OD-1–OD-4 are not individually listed in the “Resolved by owner” register, although the introduction says they remain authoritative. Add a concise explicit cross-reference/restatement so contributors cannot treat them as open. Do not renegotiate these decisions.
+5. **Draft 0.5 §16 slow-motion item 4:** Says exact speed choices/audio behavior remain open. Exact selectable speeds remain to be tested, but the 2026-12-22 owner decision explicitly makes slow-motion audio non-priority and imposes no audio-quality/continuity requirement. Correct the stale audio wording.
+6. **Draft 0.5 §18:** Still titled and written as a Draft 0.4 change summary. Add a distinct v0.5 change summary for the 2026-12-22 owner clarifications, without rewriting the historical v0.4 summary.
+7. **Draft 0.5 AT-064:** Current test does not explicitly verify the approved password-off default, visible same-LAN warning, password-on enforcement, local-network-only boundary, and absence of direct internet exposure/automatic port opening. Add those observable baseline checks; detailed listener/auth implementation and deeper security testing remain Goal 3.
+8. **Draft 0.5 AT-020:** Add an explicit cross-check that the replay logical interval still ends at Replay press time under more than one Live Delay setting, confirming independence. The exact frame-PTS inclusion/boundary method raised by DeepSeek is a test-design detail to define in Goal 2, not a new product decision.
+9. **Sequential tournament test:** The requirement for one active tournament at a time, preservation/retrieval of completed tournament A, then starting tournament B is already owner-approved and present in §6. Add a dedicated acceptance test (Gemini proposed AT-038; verify unused ID before insertion) rather than reopening scope.
+10. **Historical DECISIONS.md wording:** Retain the old 30s pre-roll/15s post-roll proposal and “tournament/mat scope: NOT DECIDED” as historical records, but visibly mark them superseded by the later 2026-11-08 clarification and 2026-12-22 final scope decision. Likewise annotate the old retention/deletion discussion: no automatic deletion is settled; a fixed retention duration remains unapproved/open. The 2026-11-08 Draft 0.4 approval is recorded in the requirements document and project history; add a clear cross-reference in DECISIONS.md so it is not mistaken as unapproved.
+11. **Live-edge AT-090:** Existing requirement already prohibits waiting for segment finalization and requires honest partial availability. Test wording should make the observable evidence explicit (replay presentation while source segment remains in progress; evidence that finalization was not a prerequisite; report actual available interval). Do not invent a numeric click-to-visible threshold; numeric target remains a later reference-rig decision.
+12. **AT-084 / visible presentation:** The current test already distinguishes decoded from visibly presented frames and names suitable evidence. Keep this existing test; do not add a duplicate merely because a reviewer suggested visible-presentation evidence.
+13. **Archive query states, health, time data, process lifecycle, diagnostics, uninstall/update preservation and failure recovery:** Existing §§6, 11, 12 and AT-032/080/082/085 already cover substantial portions of the suggested AT-093–AT-104 expansion. Do not blindly append a second large test suite. Map each requirement to existing tests first; add only genuinely uncovered test assertions, with detailed execution design in Goal 2/3.
+14. **No automatic deletion:** INV-10 and §10 already prohibit automatic deletion, require explicit approval for any deletion, and prohibit silent destination switch. Claude's concern is not a new owner decision. However, verify the selected MediaMTX candidate's effective recording-retention/deletion defaults and override them safely in Goal 3; do not rely on an unverified reviewer claim about a default.
+
+### B. Findings allocated to later technical work — not Goal 1 owner decisions
+
+- **AT-020 PTS boundary semantics:** Define a deterministic inclusion/exclusion rule for the logical replay interval and prove it with frame-coded material. Goal 2 test-design/implementation verification.
+- **AT-023 supported media/browser matrix:** The product OS/browser matrix OD-4 is fixed, but exact supported camera media formats/codecs/frame rates remain open. Define the actual supported media matrix before claiming AT-023 coverage; Goal 2.
+- **AT-090 timing:** Demonstrate first visible replay presentation from in-progress media without a finalization dependency. Record latency; approve numeric target only at the appropriate reference-environment gate.
+- **AT-012, AT-017, AT-043, AT-050/051:** Collect exploratory delay, alignment/drift and contention measurements first. Define sustained-run/load procedures and seek owner-approved numeric thresholds before release acceptance, not as a precondition to beginning code.
+- **AT-064 deep security:** Keep the owner-approved baseline checks in Goal 1 requirements. Listener binding, Origin/Host/CSRF, path traversal, auth/session design and per-OS network tests are Goal 3 verification.
+- **Crash/reboot/sleep recovery:** The requirements already require recovery behavior and honest state (§§6, 11, AT-032/085). Exact restart policy, gap representation, sleep handling and process recovery belong in Goal 3 design/testing unless a concrete product trade-off requires owner input.
+- **Archive browsing/UI:** Retrieval of continuous recordings and archive query states are already requirements. Exact navigation/UI layout is design work; do not expand scope to a new archive product without evidence it is necessary.
+- **Camera complementary coverage, PRISM/OBS versions, logs/timezone/error IDs, evidence fields, health-state combinations and owned-process lifecycle:** Map to existing requirements/tests and detail the verification method in Goal 2/3; do not create duplicate tests by default.
+
+### C. Genuine owner clarifications to obtain before final Goal 1 sign-off
+
+These are not answered clearly enough by the current approved wording. Do not infer answers or silently choose the more permissive behavior.
+
+1. **Host firewall rules:** Does “no automatic port opening” prohibit only automatic router/NAT port mapping (UPnP/NAT-PMP), or also automatic creation of inbound host-firewall allow rules on Windows/Linux? Safe interim interpretation: no router/NAT mapping and no internet exposure; do not silently create host-firewall exceptions. Ask owner whether a clearly disclosed, user-approved private-LAN firewall rule is acceptable/needed.
+2. **Meaning of Live Delay values:** Do 1–5 seconds mean total camera-capture-to-visible-PC delay, or an additional configurable buffer on top of inherent camera/encoder/network/browser latency? Numeric tolerance can remain deferred, but the meaning of the setting must be unambiguous.
+3. **LAN client authority:** When password protection is off and other same-LAN devices can access the app, are those devices intended to have the same operational controls as the mat PC, or should sensitive actions (start/stop tournament, configuration, deletion) be restricted to the local operator/authenticated session? Detailed authorization is Goal 3, but the intended product permission boundary needs owner direction.
+4. **Explicit deletion UI in first release:** Existing requirements say any deletion requires explicit approval, and AT-044 assumes an explicit deletion flow; they do not unambiguously say whether Rev.9 v1 must provide a delete function at all. Safest default is no delete UI in the first release unless the owner explicitly wants it.
+
+### D. Reviewer recommendations not adopted as scope changes
+
+- No automatic resume-after-crash, prevention of sleep, full-day endurance duration, mouse-only guarantee, multi-client full replay promise, mandatory general audio, new archive workflow, or additional UI feature is adopted solely from reviewer suggestion.
+- No new numeric latency/synchronization/storage thresholds are invented.
+- No new requirement is added merely to reach the suggested AT-093–AT-104 numbering range.
+- Exact MediaMTX version remains unapproved until Goal 2/3 evidence verifies a patched release and Goal 3 locks the candidate.
+
+### E. Goal 1 status after audit
+
+- Cross-review reconciliation: SOURCE AUDIT COMPLETE; owner clarifications pending.
+- Confirmed wording/test corrections: IDENTIFIED, NOT YET APPLIED.
+- Requirements and decision documents: UNCHANGED by this audit.
+- Goal 1: AWAITING OWNER DECISIONS AND FINAL CONSOLIDATED BASELINE APPROVAL.
+- Goal 2 / Goal 3: NOT STARTED.
+- Integrated Rev.9 application coding: NOT AUTHORIZED.
+
+**Next action:** Present the four owner clarifications in section C, obtain answers, then apply only the approved wording/test/documentation corrections as one controlled revision. Reuse this audit and existing test evidence; do not repeat the source audit unless a source revision or new blocker requires it.
