@@ -5953,3 +5953,17 @@ Gemini, Mistral and DeepSeek reviews remain in the project decision context. The
 - No application/configuration change was made. Gemini, Mistral and DeepSeek review context remains active. No production, Rev.8, physical camera or unrelated service was touched.
 
 **Next:** Confirm whether audio is audible and seeking works in this active-retrieval file, then proceed to the in-app replay controls (pause, seek and slow motion) without changing the approved architecture.
+
+
+## 2026-12-22 — Active-retrieval MP4: browser audio and seeking confirmed
+
+**Source:** User confirmation in the JudoReplayKit project conversation. **Environment:** Isolated Rev.9 PoC1.
+
+- Following the browser video confirmation, the user explicitly confirmed **yes** to both remaining checks for `PoC1/logs/M1-ActiveReplay-20261222.mp4`: the synthetic audio tone is audible, and seeking forward/backward works.
+- **Verified by user observation:** Browser playback of the active-retrieval MP4 includes visible video, audible audio and working seeking.
+- Combined with the active `/list` result, the downloaded file timestamp during the publisher's runtime, FFprobe exit code 0 and full FFmpeg decode exit code 0, this completes the standalone browser validation of the retrieved active-recording media file.
+- Qualification retained: the `/get` script printed `HTTP STATUS: 0`, not a valid HTTP status; therefore no HTTP 200 claim is made for that particular retrieval. The successful file creation, valid streams, full decode and browser playback provide the positive evidence.
+- **Still not verified:** replay controls inside the JudoReplayKit application (pause, seek and slow motion), bookmarks and persistence, configurable recording folder, dedicated no-auto-delete test, and two-camera behavior.
+- No code, configuration, architecture or services were changed for this confirmation. Gemini, Mistral and DeepSeek review context remains active. Production, Rev.8, physical cameras and unrelated services remain untouched.
+
+**Next M1 step:** Inspect the current Rev.9 PoC1 application files and launch/test procedure before exercising the in-app replay overlay and its pause, seek and slow-motion controls. Do not edit files or change configuration before inspection and approval.
