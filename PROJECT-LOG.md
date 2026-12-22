@@ -5845,3 +5845,18 @@ No deviation from the approved M1 scope is made by this entry. No claim is made 
 Gemini, Mistral and DeepSeek reviews remain in the project decision context. Their prior guidance remains unchanged: active-segment replay is the first decisive gate; browser playback must be tested separately; do not silently switch to a rolling-buffer architecture if the active-segment test fails.
 
 **Next step:** Inspect the downloaded MP4 with the existing PoC1 FFprobe executable and perform a full decode check; then separately plan the browser playback and active-segment tests. No architecture change is approved by this result.
+
+
+## 2026-12-22 — Downloaded archived MP4 stream metadata verified
+
+**Source:** User-provided FFprobe JSON output. **Environment:** Isolated Rev.9 PoC1. **File:** `PoC1/logs/M1-PlaybackGet-20261222-1045.mp4`.
+
+- FFprobe completed with no reported error and identified a valid MP4/MOV-family container (`mp42`; probe score 100), with **2 streams**.
+- Video stream: H.264/AVC, Constrained Baseline, `avc1`, 640x360, progressive, yuv420p, 30/1 nominal frame rate, duration **119.533322 s**, reported bitrate 802,838 bit/s.
+- Audio stream: AAC-LC, `mp4a`, 48,000 Hz, mono, duration **119.535083 s**, reported bitrate 96,426 bit/s.
+- Container duration: **119.539521 s**; size: **13,548,352 bytes**; overall bitrate: 906,702 bit/s.
+- The stream layout and duration are consistent with the previously observed approximately 120-second synthetic test recording and the `/list` duration of 119.530001 s.
+- **Verified at this stage:** FFprobe can parse the downloaded file and identify the expected H.264 video and AAC audio streams.
+- **Not yet verified:** Full packet/frame decode without errors, browser playback, active-segment retrieval, seek/pause/slow-motion behavior, or bookmark behavior. Metadata inspection alone is not a full integrity/decode test.
+- No source recording or configuration was changed. Gemini, Mistral and DeepSeek review context remains active. The M1 active-segment gate remains open.
+- **Next:** Run a full FFmpeg decode to a null output and capture its exit code and final summary; then test actual browser playback separately.
