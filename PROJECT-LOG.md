@@ -6566,3 +6566,58 @@ Treat the integrated M1 application as future work, not as a missing known artif
 ### Handover
 
 A new engineer/AI should begin from the existing PoC1 workspace and its verified media-pipeline evidence, understand that the integrated Rev.9 app is not known to have been built, avoid searching indefinitely for a presumed finished app, and obtain owner approval before creating the M1 application source.
+
+## 2026-12-22 — Owner authorization to begin the isolated Rev.9 application and next-step handover
+
+### Owner instruction and scope clarification
+
+The owner has now explicitly authorized beginning implementation in a clean, isolated Rev.9 application source tree. This authorization supersedes earlier entries that said a separate owner decision was still required merely to create that clean source tree.
+
+This authorization is limited to the isolated Rev.9 development workspace. It does **not** mean that every item in `REV9-REQUIREMENTS-DRAFT.md` is approved, that every open product decision has been resolved, or that a technology/framework/architecture choice may be silently treated as owner-approved. Any unresolved product behavior, scope change, material architecture choice, downgrade of a requirement, or change affecting protected installations still requires an explicit decision at the appropriate gate.
+
+### Verified baseline carried forward
+
+- The integrated Rev.9 application remains **NOT BUILT / NOT VERIFIED AS EXISTING**. The previously completed PoC1 work is a component/media-pipeline test baseline, not an integrated application.
+- Existing PoC1 workspace: `C:\JudoReplayKit_Rev9_Dev\PoC1`.
+- Development root: `C:\JudoReplayKit_Rev9_Dev`.
+- Do not repeat completed synthetic-media, FFmpeg/FFprobe, MediaMTX ingest/segment-recording, Playback API list/get, or browser MP4 playback/seek tests unless a concrete change or failure makes a targeted retest necessary.
+- Do not import or promote Rev.8 source or unclassified update archives as the Rev.9 baseline.
+- Protected locations remain untouched: `D:\JudoReplayKit`, `D:\JudoReplayKit_Rev8_Test`, and `D:\JudoReplayKit_Arkiv`. USB contents remain untouched unless separately authorized.
+- Preserve the requirement that replay must not interrupt live viewing or continuous recording; no automatic deletion; user-selected recording destination; persistent marker-only bookmarks; honest two-camera synchronization reporting; and exact decoded-frame stepping as a requirement rather than silently substituting approximate time seeking.
+- Gemini, Mistral, and DeepSeek remain independent reviewers. Their recommendations are advisory and do not replace owner decisions.
+
+### Documentation handover status
+
+The owner reports that the available project information has been copied into a single document for onward use by other AI reviewers. The contents of that newly assembled local document have not been independently inspected in this entry; this statement records the owner's report, not a verification of completeness.
+
+The project repository's existing `PROJECT-LOG.md` remains the canonical chronological history. This entry is additive: it does not erase the earlier record that implementation was previously on hold pending explicit authorization. Those earlier entries accurately describe the status at the time they were written.
+
+### Immediate next step
+
+Prepare and execute a controlled Rev.9 M1 implementation-start package in the isolated development root:
+
+1. Read the complete owner-supplied consolidated project document and the current repository documents before making technical recommendations. Identify its source date/version and flag any missing or conflicting sections rather than silently reconciling them.
+2. Produce a concise implementation-readiness matrix: confirmed requirements, unresolved owner decisions, technical hypotheses, prior PoC evidence, untested integrated-app behavior, and reviewer findings.
+3. Propose the smallest viable M1 application architecture and exact clean source-tree layout. For each technology choice, state why it is needed, alternatives considered, compatibility/licensing implications, and whether it is an implementation detail or requires owner approval.
+4. Preserve all requirements and list any proposed deviation separately. Do not silently downgrade exact frame stepping, camera synchronization, live/replay independence, persistence, storage safety, or offline/no-paid-dependency requirements.
+5. Present the implementation sequence and acceptance gates, including the first end-to-end vertical slice. Do not claim application functionality until it has been built and exercised.
+6. Keep implementation and tests inside the isolated Rev.9 development workspace. Record exact commands, paths, versions, hashes where useful, raw logs, expected/actual results, and pass/fail status.
+7. Obtain targeted Gemini, Mistral, and DeepSeek reviews at meaningful checkpoints; record each review separately and resolve disagreements using evidence or an explicit owner decision.
+8. Update this log and the relevant handoff/test/decision documents as work proceeds. Do not claim a GitHub update unless a successful commit is returned and verified.
+
+### Stop conditions
+
+Stop and ask the owner before: changing a confirmed product requirement; making an unresolved product decision on the owner's behalf; importing historical Rev.8 or unclassified archive code; modifying protected paths or USB contents; deleting recordings/data; exposing the UI beyond the approved network boundary; or making a material scope/architecture trade-off that affects user-visible behavior, security, licensing, or installation.
+
+### Current project status after this entry
+
+- Integrated Rev.9 application: **NOT BUILT / NOT VERIFIED AS EXISTING**.
+- Clean isolated Rev.9 source-tree creation/implementation start: **OWNER-AUTHORIZED**.
+- Detailed implementation architecture and any still-open product decisions: **NOT YET LOCKED / REQUIRE EVIDENCE OR OWNER DECISION**.
+- Existing PoC1 component evidence: remains valid only for the specific synthetic/local test conditions already recorded.
+- Integrated application acceptance: **NOT STARTED / NOT PASSED**.
+- Production readiness: **NOT READY**.
+
+### Handover acceptance
+
+A new AI or engineer reading this entry must understand that implementation may now begin in a clean isolated Rev.9 source tree, but must not mistake that authorization for blanket approval of all draft requirements or architecture choices. The first work is a traceable readiness/architecture/vertical-slice plan followed by controlled implementation and real acceptance testing—not another repetition of completed PoC1 baseline tests and not a claim that the final app already exists.
