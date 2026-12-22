@@ -7379,3 +7379,17 @@ This decision makes the first-release status stronger than the earlier wording â
 
 **Scope boundary:** This closes the product-requirement decision only. It does not claim implementation feasibility, completed code, or acceptance-test success. Technical feasibility and implementation are addressed in the approved subsequent goals and development/acceptance testing.
 
+
+
+## 2026-12-22 â€” Goal 1 owner decision: slow-motion audio is non-priority
+
+**Status:** Owner-approved first-release requirement clarification.
+
+The owner confirms that slow-motion playback remains mandatory in Instant Replay for the first release. Exact selectable slow-motion speeds may be established through practical implementation and testing.
+
+Audio during slow motion is explicitly not important and must not be prioritized. The product is acceptable if slow-motion audio is muted, degraded, interrupted or disabled. No slow-motion audio-quality or audio-continuity requirement is imposed by this decision.
+
+This does not weaken the separate exact frame-by-frame requirement: each frame-step action must move exactly one actual decoded frame forward or backward. Approximate time seeking is not an acceptable substitute.
+
+This decision clarifies product priority and acceptance scope; it does not claim that slow motion or exact frame stepping has been implemented or technically validated.
+
