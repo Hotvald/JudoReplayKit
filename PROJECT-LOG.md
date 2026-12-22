@@ -7784,3 +7784,17 @@ These are not answered clearly enough by the current approved wording. Do not in
 - This decision does not change the existing local-network-only boundary, the approved optional-password default, or the approved warning that other devices on the LAN can access the app when password protection is off.
 
 **Status:** LAN-client authority clarification CLOSED. One Goal 1 owner clarification remains: whether the first release should include an explicit deletion UI. No requirements/decision source file has been changed by this entry. Goal 2/3 work and integrated application coding remain NOT STARTED / NOT AUTHORIZED.
+
+
+## 2026-12-22 — Goal 1 owner decision: no in-app deletion function in first release
+
+**Source:** Explicit owner answer to the final pending Goal 1 clarification. The owner selected option **A** and clarified: “man kan altid slette dem manuelt i mappen” (recordings can always be deleted manually in the folder).
+
+**Decision:**
+- Rev.9 first release must not provide an in-app delete function or UI for deleting recordings.
+- Users who intentionally want to remove recordings may do so manually outside JudoReplayKit, using the normal file-management tools for the storage folder.
+- This does not weaken the existing absolute prohibition on automatic deletion, automatic retention cleanup, silent overwrite or destructive space-recovery behavior. JudoReplayKit must not delete recordings automatically, including to free space.
+- The application must preserve and report storage/recording state honestly; low-space handling remains warning followed by controlled recording stop with existing recordings preserved.
+- Any future in-app deletion capability is outside first-release scope and would require a separately approved scope change. This decision does not authorize the application to delete files as part of uninstall, update, recovery or archive maintenance.
+
+**Status:** All four owner clarifications identified in the Goal 1 cross-review audit are now CLOSED: host-firewall rule consent, total capture-to-display meaning of Live Delay, restricted LAN-client operational authority, and no in-app deletion UI in first release. This closes the outstanding owner-clarification round only; Goal 1 is not yet approved/closed. The previously audited wording/test corrections still need to be applied in a controlled revision to the requirements and decision documents, followed by verification and explicit owner approval of the consolidated Goal 1 baseline. Goal 2/3 work and integrated application coding remain NOT STARTED / NOT AUTHORIZED.
