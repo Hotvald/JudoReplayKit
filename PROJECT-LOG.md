@@ -1,6 +1,6 @@
 # JudoReplayKit — Project Log
 
-Last updated: 2026-11-17
+Last updated: 2026-12-22
 
 ## Purpose
 
@@ -6168,3 +6168,103 @@ If any answer is no, the handover is incomplete. Resolve the documentation gap b
 - Keep PROJECT-LOG.md as the entry point and authoritative chronological handover. Companion documents must be explicitly identified and linked, with their purpose explained.
 - Do not claim that the project is fully documented merely because an update was committed. Apply the handover quality gate above.
 - This owner directive supersedes any weaker or less complete documentation practice.
+
+
+## 2026-12-22 — GitHub source-discovery audit and handover-state reconciliation
+
+**Source:** Direct read-only inspection of the GitHub repository through the connected GitHub integration, plus the user-provided local Desktop/Documents/Downloads inventory and ZIP-entry listings in this project conversation.  
+**Repository/ref inspected:** `Hotvald/JudoReplayKit`, `main`.  
+**Scope:** Documentation and source-discovery audit only. No repository source files were created, edited or deleted by the inspection. No local files, USB contents, services, configurations, processes or recordings were changed. No tests were rerun.
+
+### 1. Repository and branch findings — verified 2026-12-22
+
+- The repository's default branch is `main`.
+- A read-only branch search returned `main` as the only branch; the follow-up page contained no additional branches. No separate Rev.9 source branch was found.
+- The latest repository commits inspected include:
+  - `4f5afbe875d1ab64fbd6f5a643b8ec8193a5e7ba` — `Record mandatory self-contained project handover requirement` (2026-12-22 15:00:22 UTC).
+  - `002710c46b6dfe4a273834f70d1b9cde61831744` — `Add current project status and canonical storage index` (2026-12-22 14:58:21 UTC).
+  - `189d8e1638a60ec441070c2e9bfa33fe144486db` — `Audit project history and establish duplicate-test prevention register` (2026-12-22 10:05:04 UTC).
+- GitHub code search on the default branch for `app.js`, `index.html`, and `Rev9` returned no matching files.
+- The repository's documented purpose and README identify it as the shared project documentation repository. Its root contains the project documentation, not a checked-in integrated Rev.9 application source tree.
+- **Conclusion:** GitHub currently provides the shared project history and decisions, but no located Rev.9 application source or alternate branch. This does not prove that no source exists anywhere outside this repository; it only closes the GitHub repository/branch discovery performed here.
+
+### 2. Companion-document authority and unresolved status distinction
+
+The following current documents were read from `main` as required by the AI handoff: `README.md`, `PROJECT-LOG.md`, `AI-HANDOFF.md`, `KNOWN-ISSUES.md`, `TEST-LOG.md`, `DECISIONS.md`, `REV9-REQUIREMENTS-DRAFT.md`, and `REV9-THREE-WAY-COMPARISON.md`.
+
+- `KNOWN-ISSUES.md` and `TEST-LOG.md` are explicitly Rev.8 historical records. They must not be used as evidence that Rev.9 app behavior has passed.
+- `REV9-THREE-WAY-COMPARISON.md` is a comparative/advisory review, not implementation approval.
+- `REV9-REQUIREMENTS-DRAFT.md` version 0.4 still explicitly states **DRAFT — NOT APPROVED FOR IMPLEMENTATION**. Its acceptance tests are initially NOT RUN and it does not approve an implementation technology or architecture.
+- `DECISIONS.md` records confirmed product requirements but leaves implementation choices such as installer, service supervision, network defaults, authentication and storage-full implementation open.
+- The 2026-12-22 owner-approved M1 scope entry in this project log authorizes preparation/implementation of the isolated M1 PoC1 test package within the Rev.9 workspace. It must not be misrepresented as approval of Draft 0.4, a production release, a final architecture, or changes to Production/Rev.8/USB. Any ambiguity about a proposed app-source implementation beyond that M1 test-package scope must be resolved with the owner before proceeding.
+- The earlier `Last updated` header was stale even though later dated entries and commits existed. This header is corrected to 2026-12-22 by this commit; the chronological dated entries remain the evidence trail.
+
+### 3. Source-discovery status — consolidated
+
+**Verified locations and roles**
+- Rev.9 development workspace: `C:\JudoReplayKit_Rev9_Dev`.
+- Rev.9 PoC1 workspace: `C:\JudoReplayKit_Rev9_Dev\PoC1`.
+- MediaMTX executable: `C:\JudoReplayKit_Rev9_Dev\PoC1\tools\installed\mediamtx\mediamtx.exe`.
+- Recording config: `C:\JudoReplayKit_Rev9_Dev\PoC1\tests\mediamtx-local\mediamtx-test.yml`.
+- Playback config: `C:\JudoReplayKit_Rev9_Dev\PoC1\tests\mediamtx-local\mediamtx-playback.yml`.
+- Synthetic PoC1 recordings: `C:\JudoReplayKit_Rev9_Dev\PoC1\tests\mediamtx-local\recordings\jrk-poc1`.
+- PoC1 logs: `C:\JudoReplayKit_Rev9_Dev\PoC1\logs`.
+- Shared project documentation: `https://github.com/Hotvald/JudoReplayKit`, default branch `main`.
+
+**Inspected but not application source**
+- `C:\Users\otval\Downloads\JudoReplayKit_Rev9_PoC1_Preflight_v0.1.zip`: contains only `JudoReplayKit_Rev9_PoC1_Preflight/README.md` and `scripts/00-PoC1-Preflight.ps1`.
+- `C:\Users\otval\Downloads\JudoReplayKit_Rev9_PoC1_Tool_Setup_v0.1.zip`: contains only `README.md` and `scripts/01-Download-PoC1-Tools.ps1`.
+- Neither archive was extracted. Both are preparation/tooling packages, not an integrated app source package.
+- Desktop/Downloads Rev.8 review archives and older UI/update packages contain historical app files, but no evidence establishes them as an approved Rev.9 source baseline. They remain historical/candidate material only and must not be copied, launched or promoted to Rev.9 without explicit owner approval and source review.
+- The local recursive inventory previously performed in `C:\JudoReplayKit_Rev9_Dev` found no integrated app source files in the searched source extensions. The search was read-only.
+- The user-folder search covered Desktop, Documents and Downloads only. Other locations outside those searched roots remain **UNKNOWN / NOT VERIFIED**.
+
+**Current conclusion:** An integrated, approved Rev.9 application source tree and exact launch procedure remain **NOT FOUND / NOT VERIFIED**. No app source may be assumed from Rev.8 files or from the PoC1 media-server test configuration.
+
+### 4. Preservation boundaries — reaffirmed
+
+- `D:\JudoReplayKit` — protected production/legacy installation; do not launch, copy, edit, move, overwrite or repurpose.
+- `D:\JudoReplayKit_Rev8_Test` — protected Rev.8 test installation; do not launch, copy, edit, move, overwrite or repurpose.
+- `D:\JudoReplayKit_Arkiv` — historical USB archive; do not alter.
+- USB was previously identified as drive `D:` with volume label `UNTITLED`. USB presence does not authorize inspection or use beyond the already recorded inventory.
+- No credentials, tokens, private keys or passwords may be copied into this public log. A playback credential was exposed in the conversation and must be treated as compromised; rotate it before use beyond the isolated loopback PoC, with owner approval and without reusing it in production.
+
+### 5. Test status and duplicate-test control
+
+The completed Rev.9 PoC1 media tests and still-open application acceptance gates are recorded in the preceding 2026-12-22 audit entry in this file. That register remains authoritative:
+- Do not rerun synthetic encode/decode, baseline RTSP recording, Playback authentication/list, archived retrieval, FFprobe/full decode, or standalone MP4 browser playback without a documented retest trigger.
+- Standalone MP4 playback/seek is not an in-app replay test.
+- No in-app live/replay overlay, in-app pause/seek/slow motion, durable bookmarks, configurable storage workflow, two-camera sync, or end-to-end live delay has been demonstrated.
+- Any proposed retest must identify the specific still-open acceptance gate and explain what new evidence it supplies that prior tests did not.
+
+### 6. AI reviewer handover
+
+- Gemini, Mistral and DeepSeek remain independent reviewers whose previous findings are retained in the dated project history and comparative review.
+- Their prior agreement on testing active-segment replay first, preserving live/recording independence, durable timestamped bookmarks, configurable recording storage, and deferring exact decoded-frame stepping to a separately validated M2 path remains context—not a blanket approval of implementation details.
+- No new review from any of the three reviewers was performed as part of this GitHub discovery audit. Do not claim new approval or consensus.
+- The owner remains the decision authority. Reviewer recommendations do not authorize scope or architecture changes.
+
+### 7. Exact next action and stop conditions
+
+**Next task:** Resolve the missing Rev.9 application source. The GitHub search is complete for the repository's current branch set; there is no second branch or matching app source to inspect there.
+
+**Safe next action:** Before creating or importing source, establish whether the owner wants the integrated M1 test application source created as a new, clean, isolated source tree under the already approved `C:\JudoReplayKit_Rev9_Dev\PoC1` workspace, or whether another existing non-protected location is expected to contain the approved source. Do not search protected USB folders or historical Rev.8 payloads as a shortcut.
+
+**Stop conditions:**
+- Do not create files, select a framework, select a new architecture, import old app code, or change configuration merely to fill the source gap.
+- Do not treat Draft 0.4 as approved.
+- If the intended source location or scope is unclear, stop and obtain the owner's explicit decision.
+- Once the source location and scope are confirmed, inventory that exact isolated location read-only, document its files/versions/hashes, and only then prepare the smallest implementation plan for owner review/approval.
+
+### 8. Handover acceptance check
+
+A new engineer/AI reading this log and the explicitly linked companion documents can now determine:
+- which repository/branch was checked and that no Rev.9 app source was found there;
+- which local paths are verified work areas, tooling, test configuration, recordings, logs, historical packages or protected installations;
+- which Rev.9 PoC1 tests have passed and which application acceptance gates remain open;
+- why prior tests must not be repeated;
+- which requirements are owner-confirmed versus still-draft/open;
+- which AI reviewers contributed previously and that no new review occurred in this audit;
+- the exact next decision required before any source creation/import.
+
+Any fact outside the inspected roots or evidence above remains explicitly **UNKNOWN / NOT VERIFIED**. This entry does not claim that every possible external location has been searched.
