@@ -7875,3 +7875,111 @@ These are not answered clearly enough by the current approved wording. Do not in
 - Goal 3: **NOT STARTED**.
 - Integrated Rev.9 application coding: **NOT AUTHORIZED**.
 - Reviewers: Gemini, DeepSeek and Claude reviewed v0.5; Mistral was skipped this round due to quota exhaustion. No reviewer is represented as having reviewed or approved v0.6.
+
+
+## 2026-12-22 — Goal 2 started: evidence audit and critical-risk gap register
+
+**Authorization:** Goal 1 was explicitly approved and closed by the owner on 2026-12-22 (see the immediately preceding owner-approval entry). Goal 2 is the next authorized stage. This entry starts Goal 2 and records a read-only evidence audit; it does not authorize Goal 3, integrated Rev.9 application coding, or changes to protected installations/archives/USB.
+
+**Scope is limited to the approved Goal 2 items:**
+- FG-1: replay from an actively written recording, reusing existing PoC1 M1 ActiveReplay evidence and testing only the gaps.
+- FG-2: demonstrate exactly one actual decoded frame forward/backward; ordinary time seeking is not acceptable.
+- MediaMTX: identify and verify a patched release candidate; v1.21.3 remains rejected as the Rev.9 baseline.
+
+### 1. Sources inspected in this audit
+
+- Current `PROJECT-LOG.md` in repository `Hotvald/JudoReplayKit`, including the dated PoC1 setup/test history, M1 ActiveReplay evidence, M1/M2 boundary, duplicate-test prevention register, Goal 1 approval and reviewer context.
+- `TEST-LOG.md` (confirmed by its own title and contents to be Rev.8 historical testing; it is not Rev.9 PoC1 evidence).
+- `AI-HANDOFF.md`, `KNOWN-ISSUES.md`, repository root inventory, and the approved Requirements Draft 0.6 / `DECISIONS.md` status.
+- Official public MediaMTX release listing and official GitHub security advisories, checked 2026-12-22. URLs and findings are recorded below.
+
+This is a documentation/evidence audit only. No local PoC files, binaries, processes, services, configurations, recordings, protected folders or USB contents were accessed or modified by this audit. No test was rerun.
+
+### 2. FG-1 — existing evidence to retain (do not repeat)
+
+**PoC1 workspace and recorded artifact paths:**
+- Isolated workspace: `C:\JudoReplayKit_Rev9_Dev`.
+- PoC1 workspace: `C:\JudoReplayKit_Rev9_Dev\PoC1`.
+- M1 active replay output: `C:\JudoReplayKit_Rev9_Dev\PoC1\logs\M1-ActiveReplay-20261222.mp4`.
+- Local test recording config: `C:\JudoReplayKit_Rev9_Dev\PoC1\tests\mediamtx-local\mediamtx-test.yml`.
+- Local playback config: `C:\JudoReplayKit_Rev9_Dev\PoC1\tests\mediamtx-local\mediamtx-playback.yml`.
+- Recording listener used: `127.0.0.1:18554`; Playback listener used: `127.0.0.1:19996`; RTSP path: `jrk-poc1`.
+- MediaMTX version used by the recorded PoC1 tests: v1.21.3. This is historical test evidence only and is expressly not an approved Rev.9 baseline.
+
+**Previously completed tests — reuse their evidence:**
+1. Synthetic MP4 encode, FFprobe inspection and full FFmpeg decode passed (2026-11-17).
+2. Synthetic RTSP/TCP publishing and MediaMTX recording/segment creation passed (2026-11-18). Two H.264/AAC MP4 segments were inspected and fully decoded.
+3. Isolated Playback server configuration/startup, authentication boundary (anonymous HTTP 401; authenticated HTTP 200) and `/list` passed (2026-11-18).
+4. Authenticated archived `/get` returned a non-empty MP4; FFprobe and full decode subsequently passed (2026-11-18).
+5. On 2026-12-22, a 90-second synthetic RTSP publisher (testsrc2 640x360/30fps plus AAC test tone) was used. While it was active, authenticated Playback `/list` returned one entry with duration 14.391642666 s. The corresponding `/get` output file was created with size 1,638,498 bytes and LastWriteTime 10:54:46, during the publisher's 90-second run. FFprobe identified H.264 640x360 and AAC 48 kHz mono, duration 14.408126 s; FFprobe exit code 0; full FFmpeg decode exit code 0.
+6. The owner then confirmed browser playback of that same M1 active-retrieval file: visible video, audible synthetic audio, and forward/backward time seeking all worked.
+7. Important evidence limitation: the retrieval script printed `HTTP STATUS: 0`, which is not an HTTP status. Do not claim HTTP 200 for this M1 `/get`. The output file, media metadata, full decode and owner-confirmed browser playback are the evidence. The publisher was confirmed running before the `/get` attempt, and file LastWriteTime fell within its runtime, but the history does not preserve a separate publisher-running check after the full `/get` operation.
+
+**FG-1 gap register — still unproven:**
+- No evidence that the publisher/recording remained active for the full duration of the `/get` transfer and browser replay; timing supports this but is not a direct continuity measurement.
+- No before/during/after recording-file-size or segment-growth series tied to the replay operation.
+- No simultaneous application live-view plus replay-overlay demonstration; the PoC1 result is standalone browser playback of the retrieved MP4.
+- No test that the requested replay interval ends exactly at Replay-button press time and remains independent of the selected Live Delay.
+- No verified deterministic handling of a partially available live-edge interval or explicit user-visible disclosure of the actually available interval.
+- No active-replay boundary test around a segment/part transition.
+- No integrated application cancellation/timeout/disconnect behavior; there is no verified integrated Rev.9 app source tree in the approved workspace.
+- No two-camera replay test. The M1 active-retrieval test used one synthetic stream.
+
+**Do not rerun:** synthetic MP4 encode/decode, baseline RTSP recording/segment creation, archived Playback authentication/list/get, archived media probe/decode, or the already completed M1 active-retrieval media probe/decode/browser playback as generic checks. A future test must target a named gap above and add evidence that the prior test did not produce.
+
+### 3. FG-2 — exact decoded-frame stepping evidence status
+
+- No PoC1 test result found in the inspected project history demonstrates exactly one decoded frame forward and exactly one decoded frame backward.
+- The archived MP4 browser checks prove normal playback and temporal seeking only. They are not frame-step evidence.
+- The earlier Rev.8 source audit explicitly found an approximate 1/30-second fallback when neighboring recorded frame timestamps were unavailable. That Rev.8 finding is historical and does not prove Rev.9 behavior; it reinforces why approximate time seeking must not be accepted as FG-2 evidence.
+- The M1/M2 scope record explicitly deferred exact decoded-frame stepping to M2 and required a WebCodecs-based or otherwise validated replaceable replay path. The current approved Goal 2 scope now requires a concrete demonstration, not an architecture proposal.
+- No source-code candidate or exact-frame implementation is being treated as proven. No integrated Rev.9 app source tree has been located/verified in the approved workspace, so an integrated-app frame-step test cannot currently be run.
+
+**FG-2 gap register:**
+1. Establish a deterministic frame-coded test asset with unique visible frame IDs and known frame presentation timestamps; include at minimum CFR material and a separately identified VFR case if the chosen supported media scope includes VFR.
+2. Select/prepare a disposable, isolated test harness that can expose decoded-frame identity rather than relying on currentTime deltas.
+3. Demonstrate forward stepping from a known frame N to N+1, and backward stepping from N+1 to N, with repeated operations and no skipped/duplicated frame IDs.
+4. Include seek-to-position followed by frame-step, and exercise keyframe/GOP and B-frame boundaries.
+5. Record browser/runtime/tool versions, exact test asset properties, decoded frame IDs/PTS before and after each action, and visible presentation evidence.
+6. Determine whether the proof is a standalone feasibility harness or an integrated Rev.9 application test. Do not describe a standalone harness as integrated acceptance.
+7. If exact backward stepping cannot be demonstrated in the chosen approach, report the blocker and alternatives to the owner; do not silently downgrade the requirement.
+
+No frame-step test was run in this audit.
+
+### 4. MediaMTX — current external candidate status (not selected)
+
+**Historical PoC status:** PoC1 uses MediaMTX v1.21.3, which remains explicitly rejected as the Rev.9 baseline under OD-3. Its earlier PoC results remain valid historical evidence for that exact version/configuration only.
+
+**Current public-source check on 2026-12-22:**
+- Official MediaMTX GitHub release listing identifies v1.22.1 as the latest release shown, published 2026-12-03, with a verified signed release commit and a published GitHub Attestations verification procedure.
+- Official advisory GHSA-wfrm-qvx9-vhqc states that versions before v1.21.4 exposed several secret fields through Control API configuration responses; patched version is v1.21.4 or later.
+- GitHub Advisory Database entry CVE-2026-144967 describes an open-redirect issue affecting MediaMTX before v1.22.0; the referenced upstream fix is in v1.22.0.
+- Therefore v1.22.1 is the current **candidate for verification**, not an owner-approved or locally verified Rev.9 baseline. These sources do not prove that the candidate binary has been downloaded, its attestation/checksum verified locally, its configuration is compatible, or its JudoReplayKit workflow has passed regression testing.
+
+**Required candidate verification before selection:**
+1. Confirm exact official v1.22.1 release/tag/commit and asset for the target OS/architecture.
+2. Verify the downloaded binary/archive against the official published checksum and GitHub Attestation; record exact asset name, SHA-256, attestation result and tool version. Fail closed on missing/failed verification.
+3. Review the full relevant advisory set and release notes against the selected candidate, including the credential-redaction and open-redirect fixes above.
+4. Inspect the exact candidate configuration schema and defaults relevant to RTSP ingest, recording, fMP4/segments, Playback API, authentication, listener binding, retention/deletion and process behavior.
+5. Perform a bounded regression against the approved Rev.9 PoC1 test workflow in an isolated disposable location, only after test scope and local state are inspected. Preserve existing PoC1 evidence; do not overwrite or modify existing PoC1 binaries/configs/recordings without explicit approval.
+6. Confirm the candidate supports the active-recording FG-1 workflow and does not introduce a regression in the already demonstrated API/file behavior.
+7. Record license/provenance information and any configuration/API incompatibility. No version is selected until this evidence is complete and the owner approves the baseline.
+
+**Public source URLs:**
+- Official releases: https://github.com/bluenviron/mediamtx/releases
+- GHSA-wfrm-qvx9-vhqc (Control API credential disclosure): https://github.com/bluenviron/mediamtx/security/advisories/GHSA-wfrm-qvx9-vhqc
+- CVE-2026-144967 (open redirect before v1.22.0): https://github.com/advisories/GHSA-gm3v-h5h9-9g2h
+- Official security advisories: https://github.com/bluenviron/mediamtx/security/advisories
+
+### 5. Goal 2 status and authorization
+
+- Goal 1: **APPROVED – CLOSED** (owner approval 2026-12-22; no reopening).
+- Goal 2: **IN PROGRESS** — read-only evidence audit completed; critical gaps registered; FG-1, FG-2 and MediaMTX candidate verification remain open.
+- FG-1: **PARTIALLY SUPPORTED BY EXISTING PoC1 EVIDENCE; NOT CLOSED**.
+- FG-2: **NOT DEMONSTRATED; NOT CLOSED**.
+- MediaMTX v1.22.1: **CURRENT EXTERNAL CANDIDATE ONLY; NOT DOWNLOADED/LOCALLY VERIFIED/SELECTED/OWNER-APPROVED**.
+- Goal 3: **NOT STARTED / NOT AUTHORIZED**.
+- Integrated Rev.9 application coding: **NOT AUTHORIZED**.
+- No tests were rerun, no code/configuration was changed, and no protected installation, archive or USB was accessed or modified by this audit.
+
+**Next action:** Before any new test, inspect the current local PoC1 directory and exact tool/config/process state read-only, then prepare the smallest FG-1 gap-test and FG-2 exact-frame demonstration plan. Do not repeat completed checks. Do not download/install/swap MediaMTX or alter PoC1 files until the exact local state and a safe non-overwriting test location are established. Continue to keep Gemini, Mistral, DeepSeek and Claude review context available; reviewer proposals remain advisory and do not replace owner decisions.
