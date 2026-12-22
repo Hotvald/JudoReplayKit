@@ -7360,3 +7360,22 @@ Goal 1 remains IN PROGRESS. The two decisions above close only their respective 
 
 ### Approval boundary
 The owner approved the three-goal plan and the two specific Goal 1 decisions above on 2026-12-22. No approval is implied for unresolved Goal 1 items, Goal 2, Goal 3, implementation details not stated above, or application coding.
+
+
+## 2026-12-22 — Goal 1 owner decision: mandatory live-time bookmarks
+
+**Status:** Owner-approved requirement for Rev.9 first release.
+
+The owner explicitly selected option A: live-time bookmarking is mandatory in the first release, not merely a desirable feature that may be deferred.
+
+Requirements:
+- A user can create a bookmark directly from the live-delay view while the cameras are recording.
+- The bookmark references the media/event timestamp represented by the frame currently shown in the live-delay view, not the wall-clock time when the button is pressed.
+- The shared event/reference timestamp is mapped to the corresponding media positions for both cameras.
+- A bookmark is a reference/pointer into the continuous recordings, not a separately generated clip; no fixed pre-roll or post-roll is implied.
+- Technical difficulty does not authorize silently removing or deferring this requirement. Any concrete blocker must be documented and presented to the owner for an explicit decision.
+
+This decision makes the first-release status stronger than the earlier wording “retain if practical.” The earlier wording is superseded for this requirement by the explicit owner approval on 2026-12-22. Other bookmark semantics already recorded in DECISIONS.md remain unchanged.
+
+**Scope boundary:** This closes the product-requirement decision only. It does not claim implementation feasibility, completed code, or acceptance-test success. Technical feasibility and implementation are addressed in the approved subsequent goals and development/acceptance testing.
+
