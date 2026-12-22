@@ -164,9 +164,9 @@ Multi-mat supervisor management is not required for the initial release. Any lat
 - **DERIVED:** Camera 1 and Camera 2 have separate connection, frame-arrival, live-presentation and recording states.
 - **DERIVED:** “No signal” may appear only when that camera's live source is genuinely unavailable. A replay error or stale UI timer must not falsely cover a valid live picture.
 - **DERIVED:** Live and replay images/states must be unmistakably distinguishable.
-- **CONFIRMED:** Live Delay choices are **1, 2, 3, 4 and 5 seconds**, with **2 seconds as the default**. Live Delay is independent of Instant Replay look-back.
+- **CONFIRMED:** Live Delay choices are **1, 2, 3, 4 and 5 seconds**, with **2 seconds as the default**. These values represent total elapsed time from camera capture to visible presentation on the PC, including camera, encoder, network, ingest/playback pipeline and browser latency; they are not an additional buffer. Live Delay is independent of Instant Replay look-back.
 - **DERIVED:** When both delayed camera views are shown, align them using the measured per-camera timing model and communicate offset/uncertainty honestly; do not claim unsupported synchronization accuracy.
-- **OPEN:** Maximum acceptable live delay and measurement point (camera capture to visible PC presentation). Establish numeric targets only on a defined reference setup.
+- **OPEN:** Numeric tolerance, repeatability and achievable maximum-delay thresholds. Establish targets only on a defined reference setup; report measured delay and uncertainty honestly.
 - **OPEN:** Supported camera/mobile platforms, source apps, resolutions, frame rates, orientations, codecs and audio.
 
 ### 4.2 Interoperability and free streaming tools
@@ -400,13 +400,13 @@ All tests start **NOT RUN**. A test is not passed until run against a Rev.9 cand
 - **AT-035 Bookmark UI:** Create marker without opening drawer; compact control remains accessible and confirmation is truthful.
 - **AT-036 Live bookmark mapping (mandatory):** Create a bookmark from the Live Delay view. Verify it identifies the media/event time represented by the frame/view actually displayed to the operator, not button-press wall-clock time, and stores the corresponding mapped media positions for both cameras. Record mapping offset and uncertainty honestly. This test is unconditional; live-time bookmarking is a first-release requirement.
 - **AT-037 Bookmark retry/concurrency:** Duplicate/retried requests and two clients do not create ambiguous or lost markers.
+- **AT-038 Sequential tournaments:** Complete tournament A, verify both camera recordings and bookmarks remain retrievable in the archive, then start tournament B using its selected storage location. Verify A remains intact and retrievable, B records independently, and the UI/workflow permits only one active tournament per PC/mat.
 
 ### Storage and resilience
 - **AT-040 Low storage:** Use a disposable volume; warning appears at defined, owner-approved threshold.
 - **AT-041 Disk full/write stall:** Verify no automatic deletion, no false recording-healthy status, safe stop/alert and preservation of finalized data.
 - **AT-042 Destination removed:** Remove disposable storage; app detects failure and does not silently switch or delete.
 - **AT-043 Read/write contention:** Sustain two-camera recording while replay reads older media; verify bounded contention and no recording interruption.
-- **AT-038 Sequential tournaments:** Complete tournament A, verify both camera recordings and bookmarks remain retrievable in the archive, then start tournament B using its selected storage location. Verify A remains intact and retrievable, B records independently, and the UI/workflow permits only one active tournament per PC/mat.
 - **AT-044 In-app deletion exclusion:** Verify the first-release UI exposes no recording-delete function or deletion action. Confirm manual file deletion is outside JudoReplayKit and that no application cleanup, update, uninstall or recovery path deletes user recordings.
 
 ### Synchronization
@@ -480,6 +480,7 @@ The following Goal 1 items are **closed by explicit owner decisions dated 2026-1
 
 - No mandatory supervisor dashboard or cross-mat switching.
 - No automatic deletion or oldest-recording cleanup.
+- No in-app recording deletion function or UI in the first release; users may manually delete files outside JudoReplayKit using ordinary file-management tools.
 - No generated fixed-length bookmark clips or automatic bookmark pre/post-roll.
 - No required cloud account, cloud relay, subscription, paid plugin or premium streaming-tool tier.
 - No requirement to run PRISM on the PC/Linux host.
