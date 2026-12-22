@@ -8040,3 +8040,16 @@ No frame-step test was run in this audit.
 - Git provenance cannot be checked on this machine because Git CLI is unavailable in the current PowerShell environment. Do not install Git or alter PATH as part of this audit without a separate need and approval.
 - Goal 2 remains **IN PROGRESS**. Existing PoC1 evidence remains valid and is not to be repeated. FG-1 and FG-2 remain open; no tests were run in this inspection.
 - Next action remains to prepare the smallest targeted FG-1 gap-test and FG-2 exact-decoded-frame feasibility demonstration, while separately verifying a patched MediaMTX candidate in a non-overwriting disposable location. Before any such test or download, inspect exact local paths, available tools and test-state constraints. No existing PoC1 executable/configuration/recording is to be overwritten.
+
+
+## 2026-12-22 — Clarification: creation of OD-1 app directory was previously owner-approved
+
+**Correction to interpretation of the preceding inventory entry:** The existence/creation of `C:\JudoReplayKit_Rev9_Dev\app` is not an unexplained or unauthorized directory change.
+
+- The owner explicitly approved all four Goal 3 owner decisions, including **OD-1**, on **2026-12-22 at approximately 18:17 UTC**.
+- OD-1 expressly establishes the new Rev.9 source-tree location as `C:\JudoReplayKit_Rev9_Dev\app`, isolated from PoC1 and the protected Rev.8/production/archive locations.
+- The owner approval covers the directory/source-tree location and architecture. It does **not** authorize integrated application coding before Goals 2 and 3 are completed and Goal 3 is expressly approved.
+- The PowerShell CreationTime/LastWriteTime of 19:37:21 on 2026-12-22 is consistent with the previously approved directory being created after the OD-1 decision. The exact actor/process that created it is not established by the available evidence and is not needed to establish owner authorization.
+- The latest read-only inventory confirms the approved directory currently exists but is empty. Therefore the accurate status is: **OD-1 location approved and directory created; source files/application implementation not yet present**.
+- The prior entry's wording that the directory is “not an application source tree” is accurate as a description of its current contents, but must not be read as suggesting its creation was unauthorized or unexpected.
+- No change to Goal 2/Goal 3 gates: Goal 2 remains **IN PROGRESS**; Goal 3 remains **NOT STARTED / NOT AUTHORIZED**; integrated application coding remains **NOT AUTHORIZED**.
