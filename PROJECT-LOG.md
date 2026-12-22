@@ -7137,3 +7137,129 @@ Do not ask reviewers to approve implementation based only on the earlier short p
 - Gemini/Mistral/DeepSeek: **prior findings exist and must be preserved with attribution**.
 - Claude: **no review response yet recorded**.
 - Integrated Rev.9 application: **NOT BUILT**.
+
+
+---
+
+## 2026-12-22 — Samlet teknisk syntese af fire AI-reviewere
+
+**Udløsende handling:** Ejeren bad om en samlet sammenligning af reviewmaterialet fra Gemini, Mistral, DeepSeek og Claude samt opdatering af denne projektlog.
+
+**Status og kildegrundlag:** Ejeren har oplyst, at alle fire AI-reviewere har leveret svar. Denne syntese bruger den seneste Claude-mærkede tekniske rapport, som i samtalen først blev fremsendt under betegnelsen DeepSeek og derefter igen som Gemini i to dele; særskilt registrerede tidligere Mistral- og DeepSeek-reviewfund; den seneste rapportdel med faseplan, teststrategi, risici, foreslåede ejerafklaringer og anbefaling om feasibility-gates; samt verificerede projekt- og PoC1-statusoplysninger, der allerede er registreret i denne log.
+
+**VIGTIG ATTRIBUTIONSANOMALI:** Den rapport, der blev sendt som DeepSeek, angiver internt “Reviewer: Claude”. Den efterfølgende rapport, der blev sendt som Gemini (del 1 og 2), har samme Claude-angivelse og ser indholdsmæssigt ud til at være en gentagelse af samme rapport. Disse to indsendelser tælles derfor ikke som to uafhængige tekniske bekræftelser. Rapportens indhold registreres som én Claude-mærket rapport med uafklaret indsendelses-/forfatterproveniens. Ejerens oplysning om, at alle fire AI'er har svaret, fastholdes; den tilgængelige rapporttekst giver dog ikke sikker dokumentation for, at alle fire svar kan attribueres entydigt. Ingen reviewer-identitet udledes af skrivestil.
+
+### 1. Samlet konklusion
+
+Reviewmaterialet støtter **ikke** arkitekturlås, fuld implementeringsstart eller en påstand om produktionsparathed. Den forsvarlige næste tekniske fase er en afgrænset, evidensbaseret feasibility- og baseline-verifikation, før de første integrerede Rev.9-funktioner bygges videre.
+
+Dette er ikke en afvisning af OD-1 til OD-4. De fire ejerbeslutninger står uændret og er ikke til afstemning:
+- OD-1: isoleret Rev.9 source tree C:\JudoReplayKit_Rev9_Dev\app.
+- OD-2: Go-backend og SQLite WAL via pure-Go modernc.org/sqlite.
+- OD-3: verificeret patched MediaMTX-release; v1.21.3 er ikke godkendt baseline.
+- OD-4: Windows 10/11 x64 og Ubuntu 22.04/24.04 x64 med Chrome/Chromium som første valideringsmatrix.
+
+### 2. Samlet konvergens
+
+1. **Aktiv optagelse/live-edge replay er en kritisk feasibility-gate.** PoC1 viser MediaMTX-optagelse og Playback API-adgang, også mens publisher/optagelse er aktiv, men det beviser ikke den integrerede Rev.9-brugeroplevelse, korrekt intervaludsnit, lav latenstid, cancellation eller uafhængig replay-overlay.
+2. **Præcis frame stepping er ikke bevist.** Kravet er én faktisk decoded frame frem eller tilbage. Almindelig tidsbaseret seek eller tilnærmet stepping er ikke en acceptabel erstatning. MP4Box.js/WebCodecs, native decoded-frame-cache og eventuelle alternative løsninger skal demonstreres mod samme testmateriale.
+3. **Live Delay 1–5 sekunder skal måles reelt.** En UI-indstilling eller antaget LL-HLS-konfiguration er ikke evidens. Segment-/partstørrelser, browserbuffering, stabilitet og faktisk vist forsinkelse skal måles.
+4. **To-kamera-synkronisering og bookmark-mapping kræver eksplicit tidsmodel.** Ét fælles event-referencepunkt skal mappes til kameraernes egne mediepositioner; offset, drift og usikkerhed skal rapporteres ærligt.
+5. **Bookmark-persistens og dataintegritet er centrale.** Fejl ved database-/filadgang må ikke ligne en tom, succesfuldt indlæst bookmark-liste. Markører skal overleve genstart og pege på korrekt medietid.
+6. **Storage safety og recovery skal implementeres og testes.** Ingen automatisk sletning. Kontrolleret stop før diskudtømning, bevarelse af færdige optagelser og tydelig håndtering af ufuldstændige slutsegmenter.
+7. **Windows/Linux-installation, offline-drift, afhængigheder og licenser skal verificeres.** Versionsnumre og kompatibilitetsudsagn er ikke godkendt alene, fordi de står i en rapport.
+8. **Sikkerhed og robusthed skal behandles som konkrete implementeringskrav.** Risikoområder omfatter path traversal, XSS, CSRF/Origin/Host-kontrol, request-/body-grænser, secrets i logs, netværksadskillelse og afbrudte/langvarige streams.
+
+### 3. Særskilte reviewerbidrag
+
+**Mistral — tidligere særskilt registrerede fund:**
+- Betinget GO alene til en isoleret PoC; ikke GO til arkitekturlås eller fuld implementering.
+- Fremhævede skrøbelighed ved mpv som løsning på præcis frame-backstep.
+- Pegede på MediaMTX fMP4/live-edge-feasibility og behovet for aktiv-segment-test.
+- WebCodecs kræver sikker browserkontekst og en realistisk build-/toolchain-vurdering.
+- recordDeleteAfter: 0s blev fremhævet som nødvendig kontrol i den tidligere MediaMTX-konfiguration; den konkrete Rev.9-konfiguration skal stadig verificeres.
+- Windows har ikke en direkte ionice-ækvivalent; H.265 blev frarådet som første baseline.
+- Anbefalede sammenlignende PoC frem for at antage, at én afspilningsarkitektur løser alle krav.
+
+**DeepSeek — tidligere særskilt registrerede fund:**
+- Betinget GO med aktiv-segment-test som afgørende gate før UI-implementering.
+- Krævede reel browser-playback-/seek-verifikation.
+- Pegede på bookmark-tidsstempler og persistens, konfigurerbar storage og WebCodecs-kompatibel arkitektur som mangler/risici.
+- M1-scopeudvidelser kræver ejerens godkendelse.
+- FFmpeg-licenspåstande skal kontrolleres mod den konkrete build-konfiguration; generelle udsagn om LGPL/GPL er utilstrækkelige.
+- PoC1-evidens må ikke forveksles med integreret Rev.9-accept.
+
+**Gemini — arkitektur- og fundmateriale registreret i projektet:**
+- Foreslog Go-server, SQLite WAL, MediaMTX og indlejret web-UI med faseopdelt M1–M6-plan.
+- F1–F22 omfatter blandt andet bookmark-datafejl, replay-API/intervalsemantik, Blob-hukommelsesforbrug og cancellation, manglende timeouts/disconnect-håndtering, forkert bookmark-/kameramapping, stored XSS, manglende resp.ok-kontrol, recording-destination-rekonfiguration, scanning/health, path/body/CSRF/Origin-sikkerhed, port-/path-/auth-mismatch, storage-monitor/safe-stop, Live Delay, iframe-design, frame stepping, zoom/pan/workflow, sync/drift, UI-statusindikatorer, install/lifecycle samt licens-/runtimeåbne spørgsmål.
+- F1–F22 er **ikke bekræftede kodefejl i den aktuelle Rev.9-app**. Kildekoden er ikke fremlagt/bygget; de skal behandles som reviewpåstande og risici, indtil de er kontrolleret mod implementering eller reproducerbare tests.
+- Gemini-planens risiko for at udskyde bekræftede kernekrav til senere faser er relevant. En faseplan må ikke gøre første brugbare version kravmæssigt ringere uden ejerbeslutning.
+
+**Claude-mærket rapport / rapport indsendt under flere labels:**
+- Konkluderer, at Rev.9 ikke er implementeret eller produktionsklar.
+- Identificerer FG-1 aktiv-recording replay/live-edge, FG-2 præcis decoded-frame stepping, FG-3 Live Delay, FG-4 kamera-synkronisering, FG-5 bookmark-mapping/persistens, FG-6 storage/recovery og FG-7 installation/offline som væsentlige feasibility-/acceptanceområder.
+- Bemærker, at rapportgrundlaget ikke omfattede fuld kildekodegennemgang eller fuld dokumentgennemgang; derfor er kravsporbarheden begrænset.
+- Alle konkrete numeriske tærskler foreslået i rapporten (eksempelvis replay inden for 1 sekund, frame tolerance, sync-offset/drift og Live Delay-tolerance) er **reviewerforslag**, ikke ejerbeslutninger.
+- Rapportens anbefaling om kategori D / feasibility før fuld implementering er rådgivende, ikke en ny ejerbeslutning.
+
+### 4. Tekniske uenigheder og vurdering
+
+- **Frame stepping:** Ingen af de registrerede forslag kan godkendes på arkitekturargument alene. MP4Box.js/WebCodecs, mpv og native decoded-frame-cache er løsningskandidater, ikke dokumenterede løsninger. Kravet forbliver præcis én faktisk decoded frame.
+- **Replay fra aktiv optagelse:** PoC1 reducerer usikkerheden om MediaMTX' grundlæggende optagelse og Playback API, men beviser ikke hele Rev.9 replay-kontrakten. En afgrænset test skal måle tilgængelighed, korrekt interval, seek, samtidighed og afbrydelse.
+- **Live Delay:** LL-HLS-konfiguration kan ikke i sig selv dokumentere 1–5 sekunders faktisk delay. Browserens faktiske præsentation og stall-rate skal måles på målplatformene.
+- **MediaMTX-version:** v1.23.0 er kun en kandidat fra reviewmaterialet. Den er ikke verificeret lokalt eller godkendt som baseline. v1.21.3 forbliver afvist som Rev.9-baseline. OD-3 står fast.
+- **FFmpeg/licenser:** Den konkrete binary/build-konfiguration og distributionsmodel skal undersøges; hverken “alt LGPL” eller “alt GPL” må antages.
+- **Gemini F1–F22:** Skal gennemgås mod faktisk kildekode, når den findes. De må hverken ignoreres eller registreres som bekræftede fejl uden evidens.
+
+### 5. Reviewerforeslåede ejerafklaringer — ikke godkendte beslutninger
+
+Følgende blev foreslået i reviewmaterialet, men er fortsat åbne og må ikke implementeres som ejerbeslutninger uden godkendelse:
+- Acceptabel tolerance for faktisk Live Delay.
+- Slow-motion-hastigheder og lydadfærd.
+- Zoom-interaktion og eventuel reset ved kameraskift.
+- Standard for UI/control API-adgang: loopback/LAN, password og netværksgrænser.
+- Storage-advarselsreserve/-tærskel udtrykt i GB eller estimeret optagetid.
+
+Reviewernes numeriske acceptance-forslag må ikke automatisk blive bindende. De skal fremlægges som konkrete forslag med konsekvenser, målemetode og anbefaling til ejeren.
+
+### 6. Feasibility- og testprioritet
+
+Før integreret feature-implementering anbefales følgende rækkefølge:
+
+1. **FG-1 — aktiv optagelse/live-edge replay:** dokumentér API-kontrakt for interval/list/get, delvis tilgængelighed, streaming, seek, cancellation, timeout og fortsat live/recording.
+2. **FG-2 — præcis decoded-frame stepping:** brug kendt testvideo med synlige frame-ID'er og dæk CFR/VFR, GOP-grænser og B-frames. Demonstrér frem/tilbage én faktisk decoded frame i begge retninger.
+3. **FG-3 — Live Delay:** mål faktisk valgt delay 1–5 sekunder og stabilitet på den fastlagte Windows/Linux-browsermatrix.
+4. **FG-4/5 — synkronisering og bookmarks:** test fælles event-reference, kamera-specifik mapping, genstart/persistens, offset/drift og rapporteret usikkerhed.
+5. **FG-6 — storage/recovery:** test lav diskplads, kontrolleret stop, proces-/strømafbrydelse og bevarelse/klassifikation af segmenter.
+6. **FG-7 — installation/offline:** ren installation, første opstart, drift uden internet, opdatering/rollback og afinstallation på OD-4-platformene.
+
+De præcise beståelsesgrænser for gates skal defineres og godkendes før testen. Reviewernes foreslåede tal er ikke automatisk vedtaget.
+
+### 7. Statuskorrektion og projektets aktuelle faktum
+
+Denne post erstatter ikke historiske poster, men korrigerer deres forældede “afventer fire reviews”-status for denne reviewrunde:
+- Fire reviewerbesvarelser: **EJEREN OPLYSER MODTAGET**.
+- Reviewerproveniens: **DELVIST UKLAR** på grund af Claude-label i rapporter indsendt som DeepSeek og Gemini samt tilsyneladende dubletindhold.
+- Samlet syntese: **REGISTRERET HER**.
+- OD-1–OD-4: **OWNER-APPROVED; UNCHANGED**.
+- Go 1.27.5: **INSTALLED; VERSION AND WINDOWS/AMD64 ENVIRONMENT VERIFIED**.
+- C:\JudoReplayKit_Rev9_Dev\app: **CREATED AND VERIFIED EMPTY** ved seneste ejerleverede kontrol.
+- PoC1: **EXISTING; PREVIOUS TESTS RECORDED; NOT EQUIVALENT TO INTEGRATED REV.9**.
+- MediaMTX v1.23.0: **CANDIDATE ONLY; NOT LOCALLY VERIFIED OR APPROVED AS BASELINE**.
+- modernc.org/sqlite v1.64.0: **CANDIDATE ONLY; NOT PINNED, LICENSE-AUDITED, BUILT OR WAL-TESTED**.
+- Integrated Rev.9 application: **NOT BUILT / NOT VERIFIED AS EXISTING**.
+- Integrated M1 acceptance: **NOT STARTED / NOT PASSED**.
+- Production readiness: **NOT READY**.
+- Draft 0.4: **NOT APPROVED FOR IMPLEMENTATION**.
+- Ingen kode, beskyttede D:-mapper eller USB er ændret som led i denne review-syntese.
+
+### 8. Næste handlinger
+
+1. Bevar denne syntese som beslutningsgrundlag; genåbn ikke OD-1–OD-4.
+2. Afklar reviewerproveniens ved at kontrollere de oprindelige Gemini-, DeepSeek- og Claude-samtaler, hvis der senere skal tilskrives selvstændige rapporter. Indtil da bevares den nuværende usikkerhed.
+3. Opret en konkret testprotokol for FG-1 og FG-2 først; definér målinger og foreslåede tærskler separat fra ejerbeslutninger.
+4. Verificér den konkrete MediaMTX-kandidat, checksum, release-/sikkerhedsstatus og licens før baseline-lock.
+5. Start ikke featureimplementering ud fra en antagelse om, at feasibility-gates er bestået.
+6. Fortsæt med at opdatere denne log efter hver væsentlig test, beslutning og afvigelse.
+
+**Beslutningsstatus:** Dette er en teknisk syntese af rådgivende reviews. Den godkender ikke Draft 0.4, fastlægger ikke nye produktejerkrav og ændrer ikke OD-1–OD-4.
