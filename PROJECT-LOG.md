@@ -7746,3 +7746,17 @@ These are not answered clearly enough by the current approved wording. Do not in
 - Integrated Rev.9 application coding: NOT AUTHORIZED.
 
 **Next action:** Present the four owner clarifications in section C, obtain answers, then apply only the approved wording/test/documentation corrections as one controlled revision. Reuse this audit and existing test evidence; do not repeat the source audit unless a source revision or new blocker requires it.
+
+
+## 2026-12-22 — Goal 1 owner clarification: host firewall rules
+
+**Source:** Explicit owner answer in the project conversation to the question: “May JudoReplayKit create an inbound rule in the PC's Windows/Linux firewall if it first gives a clear explanation and receives active approval?” Owner answer: **Yes.**
+
+**Decision recorded:**
+- JudoReplayKit may create a narrowly scoped inbound host-firewall allow rule on Windows/Linux only after clearly explaining what will be allowed, why it is needed, the relevant application/service, protocol/port(s), network scope and security implications, and receiving the user's active approval.
+- This is not permission for silent, implicit, blanket or pre-approved firewall changes. No rule may be created merely because the application is installed or launched.
+- The existing boundaries remain unchanged: local-network-only access; no direct internet exposure; no cloud access; no automatic router/NAT port mapping (including UPnP/NAT-PMP); password remains optional/off by default with the approved LAN warning.
+- Exact rule scope, least-privilege implementation, privilege elevation, cancellation behavior, removal/disable lifecycle and verification are technical design/test work for Goal 3. A rule must not be broader than necessary and must not apply to Public networks or internet sources unless separately and explicitly approved by the owner.
+
+**Status:** The host-firewall owner clarification is CLOSED. The other three owner clarifications from the Goal 1 source audit (meaning of Live Delay values, LAN-client authority, and whether release 1 includes a delete UI) remain pending. No requirements or decision source file was changed in this entry; no Goal 2/3 work or coding is authorized.
+
